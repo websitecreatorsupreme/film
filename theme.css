@@ -113,3 +113,14 @@ header .top{justify-content:flex-start}
 #p-body{padding-top:0}
 .p-sticky{margin-left:0}
 #p-toast{border-radius:16px;max-width:min(420px,calc(100vw - 24px))}
+
+/* ---- modales : fond flouté, boîte plus opaque (pas de flou imbriqué, qui ne fonctionne pas) ---- */
+#p-dlg,#dlg{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%)}
+#p-dlg .box,#dlg .box{background:rgba(24,24,26,.9);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* ---- fiche détaillée : affiche à gauche, infos à droite ---- */
+.p-dhead{display:flex;gap:16px;align-items:flex-start}
+.p-dposter{flex:none;width:clamp(110px,34%,200px);margin:0}
+.p-dposter .p-poster{border-radius:10px;cursor:default}
+.p-dinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.p-dinfo h3{margin:0;font-size:21px;line-height:1.2}
+.p-dnote{font-size:15px;line-height:1.55;margin-top:4px}

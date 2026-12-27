@@ -789,18 +789,21 @@ function openPosters(){
 }
 function openDetail(f){
   const st=filmState(f[0]);
-  const {dlg,box}=dlgBox();
+  const {dlg,box}=dlgBox(true);
   const cs=castOf(f[0]);
   const idIn=h('input',{type:'text',placeholder:'Numéro ou lien TMDB',inputmode:'text'});
   const fixMsg=h('div',{class:'p-mute'});
-  box.append(h('div',{class:'p-dposter'},posterEl(f,true)),
-    h('h3',null,f[1]),h('div',{class:'p-mute'},metaLine(f)),
-    cs.length&&cs[0]!=='Collectif'?h('div',{class:'p-mute'},'Avec '+cs.join(', ')):null,
-    courOf(f[0]).length?h('div',{class:'p-mute'},courOf(f[0]).map(k=>COURL[k]).filter(Boolean).join(', ')):null,
-    h('div',null,filmTags(f),moodTags(f)),
-    h('div',{style:'font-size:14px;line-height:1.5'},f[7]||'Pas de fiche pour ce film.'),
+  box.append(
+    h('div',{class:'p-dhead'},
+      h('div',{class:'p-dposter'},posterEl(f,true)),
+      h('div',{class:'p-dinfo'},
+        h('h3',null,f[1]),h('div',{class:'p-mute'},metaLine(f)),
+        cs.length&&cs[0]!=='Collectif'?h('div',{class:'p-mute'},'Avec '+cs.join(', ')):null,
+        courOf(f[0]).length?h('div',{class:'p-mute'},courOf(f[0]).map(k=>COURL[k]).filter(Boolean).join(', ')):null,
+        h('div',null,filmTags(f),moodTags(f)),
+        h('div',{class:'p-dnote'},f[7]||'Pas de fiche pour ce film.'))),
     h('div',{class:'p-row'},
-      h('button',{type:'button',class:'primary',onclick:()=>{dlg.classList.remove('on');openDlg(f)}},target?('Choisir pour le '+dayLabel(target.day)):'Programmer…'),
+      h('button',{type:'button',class:'primary',onclick:()=>{dlg.classList.remove('on');openDlg(f)}},target?('Choisir pour le '+dayLabel(target.day)):'Programmer'),
       st.seen?h('button',{type:'button',onclick:()=>{dlg.classList.remove('on');unmarkSeen(f[0])}},'Pas vu'):h('button',{type:'button',onclick:()=>{dlg.classList.remove('on');openSeenDlg(f)}},'Vu ✓'),
       h('span',{class:'p-sp'}),h('button',{type:'button',onclick:()=>dlg.classList.remove('on')},'Fermer')),
     tmdbKey?h('details',null,h('summary',{class:'p-mute'},'Ce n’est pas la bonne affiche ?'),
@@ -841,7 +844,7 @@ function filmCard(f,opt){
   if(opt.quick){
     acts.append(h('button',{type:'button',class:'primary',onclick:()=>scheduleFilm(f[0],opt.quick)},'Ce soir ('+dayLabel(opt.quick)+')'));
   }else{
-    acts.append(h('button',{type:'button',class:'primary',onclick:()=>openDlg(f)},target?('Choisir pour le '+dayLabel(target.day)):'Programmer…'));
+    acts.append(h('button',{type:'button',class:'primary',onclick:()=>openDlg(f)},target?('Choisir pour le '+dayLabel(target.day)):'Programmer'));
   }
   if(st.seen)acts.append(h('button',{type:'button',onclick:()=>unmarkSeen(f[0])},'Pas vu'));
   else acts.append(h('button',{type:'button',onclick:()=>openSeenDlg(f)},'Vu ✓'));
@@ -1442,7 +1445,7 @@ function route(){
   const prog=page!=='tierlist';
   document.body.classList.toggle('v-programme',prog);
   document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.p===page;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  document.title=pg[1]+' · Ciné';
+  document.title=pg[1];
   if(prog)tab=pg[2];
   computeRanks();
   if(prog){render()}
