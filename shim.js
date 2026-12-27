@@ -10,7 +10,7 @@
   const seeding=(async()=>{
     if(Object.keys(store).length)return;
     try{
-      const r=await fetch('seed.json',{cache:'no-cache'});if(!r.ok)return;
+      const r=await fetch((document.body&&document.body.dataset.page?'../':'')+'seed.json',{cache:'no-cache'});if(!r.ok)return;
       const d=await r.json();if(!d||d.kind!=='cine-backup')return;
       Object.keys(d.planning||{}).forEach(k=>{store['planning/'+k]=d.planning[k]});
       if(d.tierlist)store['tierlist/state']={tiers:d.tierlist.tiers,n:d.tierlist.n,at:Date.now()};

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ciné">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="icon" href="../icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tierlist et programme cinéma</title>
+<link rel="stylesheet" href="../programme.css?v=202612272324">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Une salle sombre, des fiches en papier crème; une colonne de rangs au-dessus, la pile des films en bas. */
+  --bg:#17131a; --panel:#211b27; --ink:#f0e9dc; --mute:#a79fb0; --line:#3a2f43;
+  --paper:#efe6d6; --paper-ink:#1d171f; --accent:#e2b34f; --doc:#5aa0c8;
+  --display:"Bodoni Moda",Georgia,"Times New Roman",serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body data-page="ce-soir">
+<style>
+header{flex:none;padding:12px 20px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:24px;margin:0;font-weight:700;letter-spacing:.2px}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;color:var(--mute)}
+.meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:14.5px;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:#241a05;border-color:var(--accent);font-weight:700}
+#bar{min-height:46px;border:1px dashed var(--line);border-radius:8px;padding:7px 10px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mute)}
+#bar.on{border:1px solid var(--accent);background:rgba(226,179,79,.08);color:var(--ink)}
+#bar .t{font-weight:700;font-size:16.5px}
+#bar .c{color:var(--mute)}
+#bar .nt{font-size:14px;line-height:1.4;margin-top:4px;color:var(--ink);opacity:.92;max-height:7.2em;overflow-y:auto}
+#bar.on{align-items:flex-start}
+#bar .hint{font-size:12.5px;color:var(--accent);margin-top:3px}
+#bar .x{margin-left:auto;flex:none}
+#save{font-size:13px}
+</style>
+<nav id="nav" aria-label="Pages"></nav>
+<header>
+  <div class="top">
+    <h1>Tierlist cinéma</h1>
+    <div class="meta"><span>Classés <b id="done">0</b> / <b id="total">0</b></span><span id="save"></span>
+      <button id="hidesn" type="button">Masquer les films vus</button>
+      <button id="sync" type="button" title="Reconstruit le programme à venir à partir de ton classement">Synchroniser avec le calendrier</button>
+      <button id="exp" class="primary" type="button">Voir mon classement</button></div>
+  </div>
+  <div id="bar"></div>
+</header>
+
+<style>
+#tiers{flex:1;min-height:0;overflow-y:auto;padding:12px 18px 16px;-webkit-overflow-scrolling:touch}
+.tier{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);margin-bottom:8px;min-height:68px}
+.lab{flex:none;width:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
+.lab .n{font-family:var(--display);font-size:33px;font-weight:700;line-height:1}
+.lab .k{font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;line-height:1.15}
+.list{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-content:flex-start;min-height:66px}
+.list:empty::before{content:"Dépose les films ici";color:var(--mute);font-size:13px;align-self:center;opacity:.6}
+.armed .lab{outline:2px solid var(--accent);outline-offset:-3px}
+</style>
+<main id="tiers"></main>
+
+<style>
+#poolwrap{flex:none;height:38%;min-height:170px;border-top:2px solid var(--line);background:#120f15;display:flex;flex-direction:column}
+#poolwrap.big{height:72%}
+.ph{flex:none;display:flex;align-items:center;gap:8px;padding:8px 18px;flex-wrap:wrap}
+.ph h2{margin:0;font-family:var(--display);font-size:17.5px;font-weight:600;margin-right:auto}
+.ph h2 span{font-family:var(--body);font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
+input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 9px;width:150px;min-width:0}
+#pool{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 16px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;-webkit-overflow-scrolling:touch}
+.legend{font-size:12px;color:var(--mute);padding:0 18px 4px;flex:none}
+</style>
+<section id="poolwrap">
+  <div class="ph"><h2>À classer<span id="pc"></span></h2>
+    <input id="q" type="search" placeholder="Chercher un film" aria-label="Chercher un film">
+    <button id="big" type="button">Agrandir</button></div>
+  <div class="legend">DOC = documentaire (toujours jumelé avec une fiction) · ✦ = ajouté à la liste d’attente · 2 séances = film coupé en deux</div>
+  <div id="pool"></div>
+</section>
+
+<style>
+.chip{background:var(--paper);color:var(--paper-ink);border-radius:5px;padding:5px 8px 5px 8px;max-width:210px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-left:4px solid #b9ad97;line-height:1.2;touch-action:manipulation}
+.chip .t{font-size:14.5px;font-weight:700;display:block}
+.chip .c{font-size:12px;opacity:.72;display:block;margin-top:1px}
+.chip.doc{border-left:4px solid var(--doc)}
+.chip.wait{border-left-color:var(--accent)}
+.chip.doc.wait{border-left-color:var(--doc)}
+.chip.sel{outline:3px solid var(--accent);outline-offset:1px}
+.chip .tag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.4px;background:var(--paper-ink);color:var(--paper);border-radius:3px;padding:1px 4px;margin-left:5px;vertical-align:1px}
+.ghost{opacity:.35}
+.dragging{opacity:.95;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.hide{display:none!important}
+#tip{position:fixed;z-index:40;max-width:min(340px,calc(100vw - 24px));background:#2a2231;color:var(--ink);border:1px solid var(--accent);border-radius:8px;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.6);pointer-events:none;display:none}
+#tip.on{display:block}
+#tip .tt{font-family:var(--display);font-weight:700;font-size:17.5px;line-height:1.2}
+#tip .tm{font-size:12.5px;color:var(--accent);margin:3px 0 6px}
+#tip .tn{font-size:14.5px;line-height:1.45}
+#dlg{position:fixed;inset:0;background:rgba(10,7,12,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#dlg.on{display:flex}
+#dlg .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:min(640px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;padding:14px}
+#dlg h3{margin:0;font-family:var(--display);font-size:20px}
+#dlg textarea{flex:1;min-height:240px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;font:12.5px/1.45 var(--body)}
+#dlg .row{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+#dlg .msg{margin-right:auto;font-size:13px;color:var(--mute)}
+</style>
+<div id="prog"></div>
+<div id="tip" role="tooltip"></div>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="box">
+  <h3 id="dt">Mon classement</h3>
+  <textarea id="out" readonly></textarea>
+  <div class="row"><span class="msg" id="cmsg"></span><button id="cp" class="primary" type="button">Copier</button><button id="cl" type="button">Fermer</button></div>
+</div></div>
+
+<script src="../shim.js?v=202612272324"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<link rel="stylesheet" href="../theme.css?v=202612272324">
+<script src="../catalog.js?v=202612272324"></script>
+<script>
+if(typeof FILMS==='undefined'){document.body.textContent='Catalogue introuvable (catalog.js). Recharge la page.';throw new Error('catalog')}
+const TIERS=[["Tout de suite","#ffffff"],["Très envie","#e4e4e4"],["Envie","#cbcbcb"],["Plutôt envie","#b2b2b2"],["Curieuse","#999999"],["Neutre","#808080"],["Plus tard","#676767"],["Un jour","#505050"],["Peu envie","#3a3a3a"],["Tout au fond","#262626"]];
+const $=s=>document.querySelector(s);
+const byId=new Map(), chips=new Map();
+let sel=null, lastDrag=0, auto=true, ready=false, dbh=null, stamp=0, timer=null;
+
+function lum(h){const v=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function fmtDur(d){if(!d)return '';const h=Math.floor(d/60),m=d%60;return h?(h+' h'+(m?' '+String(m).padStart(2,'0'):'')):(m+' min')}
+function meta(f){return [f[2],f[3],f[8]?('environ '+fmtDur(f[8])):'durée à vérifier'].join(' · ')+(f[5]?' · 2 séances':'')+(f[4]?' · documentaire':'')}
+function mk(f){
+  const [id,ti,cr,y,doc,split,wait,note,dur,pre]=f;
+  const d=document.createElement('div');d.className='chip'+(doc?' doc':'')+(wait?' wait':'');d.dataset.id=id;
+  const t=document.createElement('span');t.className='t';t.textContent=ti;
+  if(doc){const g=document.createElement('span');g.className='tag';g.textContent='DOC';t.appendChild(g)}
+  if(wait){const g=document.createElement('span');g.textContent=' ✦';t.appendChild(g)}
+  const c=document.createElement('span');c.className='c';c.textContent=cr+' · '+y+(split?' · 2 séances':'');
+  d.append(t,c);d.dataset.q=(ti+' '+cr+' '+y).toLowerCase();return d;
+}
+const pool=$('#pool'), tiersEl=$('#tiers'), lists=[];
+FILMS.forEach(f=>{byId.set(f[0],f);const c=mk(f);chips.set(f[0],c);pool.appendChild(c)});
+TIERS.forEach(([cap,col],i)=>{
+  const row=document.createElement('div');row.className='tier';
+  const lab=document.createElement('div');lab.className='lab';lab.style.background=col;lab.style.color=lum(col)>.3?'#1d171f':'#fff';
+  const n=document.createElement('div');n.className='n';n.textContent=i+1;
+  const k=document.createElement('div');k.className='k';k.textContent=cap;lab.append(n,k);
+  const l=document.createElement('div');l.className='list';l.dataset.tier=i;
+  row.append(lab,l);tiersEl.appendChild(row);lists.push(l);
+});
+$('#total').textContent=FILMS.length;
+
+function counts(){
+  const placed=lists.reduce((a,l)=>a+l.children.length,0);
+  $('#done').textContent=placed;
+  const n=pool.querySelectorAll('.chip').length;
+  $('#pc').textContent=n?(n+' restants'):'tout est classé';
+}
+function ids(l){return [...l.children].map(c=>+c.dataset.id)}
+function snapshotState(){return {tiers:lists.map(ids),at:stamp,n:FILMS.length}}
+window.__tlState=snapshotState;
+function tlChanged(){try{window.dispatchEvent(new Event('tl-state'))}catch(e){}}
+function changed(){
+  stamp=Date.now();counts();tlChanged();
+  const s=snapshotState();
+  try{localStorage.setItem('tierlist-v1',JSON.stringify(s))}catch(e){}
+  clearTimeout(timer);timer=setTimeout(saveDb,700);
+}
+async function saveDb(){
+  if(!dbh||!ready){ $('#save').textContent=dbh?'Sauvegarde en attente':'Enregistré sur cet appareil'; return}
+  try{await dbh.doc('tierlist/state').set({tiers:snapshotState().tiers.map(a=>a.join(',')),at:stamp,n:FILMS.length});$('#save').textContent='Enregistré'}
+  catch(e){$('#save').textContent='Enregistré sur cet appareil'}
+}
+function insertPool(c){
+  const id=+c.dataset.id;
+  const next=[...pool.children].find(x=>x!==c&&+x.dataset.id>id);
+  pool.insertBefore(c,next||null);
+}
+function applyState(s){
+  if(!s||!s.tiers)return;
+  const seen=new Set();
+  s.tiers.forEach((a,i)=>{
+    const arr=Array.isArray(a)?a:String(a).split(',').filter(Boolean).map(Number);
+    arr.forEach(id=>{const c=chips.get(id);if(c&&i<lists.length&&!seen.has(id)){seen.add(id);lists[i].appendChild(c)}});
+  });
+  const known=s.n||302;
+  for(let k=FILMS.length-1;k>=0;k--){const f=FILMS[k];if(f[0]>=known&&f[9]>=0&&!seen.has(f[0])){const c=chips.get(f[0]);seen.add(f[0]);lists[f[9]].insertBefore(c,lists[f[9]].firstChild)}}
+  chips.forEach((c,id)=>{if(!seen.has(id)&&c.parentNode!==pool)insertPool(c)});
+  counts();tlChanged();
+}
+function bar(){
+  const b=$('#bar');b.innerHTML='';
+  if(!sel){b.className='';b.textContent='Survole un film (ou touche-le) pour lire sa fiche. Touche ensuite un rang, ou fais-le glisser dans un rang (appui long sur téléphone).';return}
+  const f=byId.get(+sel.dataset.id);b.className='on';
+  const w=document.createElement('div');
+  const t=document.createElement('div');t.className='t';t.textContent=f[1];
+  const c=document.createElement('div');c.className='c';c.textContent=meta(f);
+  w.append(t,c);
+  const hint=document.createElement('div');hint.className='c hint';hint.textContent='Touche un rang pour le placer';w.appendChild(hint);
+  if(f[7]){const nn=document.createElement('div');nn.className='nt';nn.textContent=f[7];w.appendChild(nn)}
+  const x=document.createElement('button');x.className='x';x.type='button';x.textContent='Annuler';x.addEventListener('click',e=>{e.stopPropagation();select(null)});
+  w.style.flex='1';w.style.minWidth='0';
+  b.append(w,x);
+}
+function select(c){
+  if(sel)sel.classList.remove('sel');
+  sel=c;if(sel)sel.classList.add('sel');
+  document.querySelectorAll('.tier').forEach(t=>t.classList.toggle('armed',!!sel));
+  bar();
+}
+function nextInPool(c){
+  let n=c.nextElementSibling;while(n&&n.classList.contains('hide'))n=n.nextElementSibling;
+  if(!n){n=c.previousElementSibling;while(n&&n.classList.contains('hide'))n=n.previousElementSibling}
+  return n;
+}
+function place(c,list){
+  const wasPool=c.parentNode===pool;
+  const nxt=wasPool?nextInPool(c):null;
+  if(list===pool)insertPool(c);else list.appendChild(c);
+  changed();
+  if(auto&&wasPool&&list!==pool&&nxt){select(nxt);nxt.scrollIntoView({block:'nearest'})}else select(null);
+}
+document.addEventListener('click',e=>{
+  if(Date.now()-lastDrag<350)return;
+  if(e.target.closest('#dlg')||e.target.closest('header'))return;
+  const chip=e.target.closest('.chip');
+  if(chip){select(chip===sel?null:chip);return}
+  const tier=e.target.closest('.tier');
+  if(tier&&sel){place(sel,tier.querySelector('.list'));return}
+  if(sel&&e.target.closest('#poolwrap')&&!e.target.closest('input,button')){
+    if(sel.parentNode===pool)select(null);else place(sel,pool);
+  }
+});
+const opts={group:'films',animation:140,delay:220,delayOnTouchOnly:true,touchStartThreshold:6,forceFallback:true,fallbackOnBody:true,fallbackTolerance:4,ghostClass:'ghost',dragClass:'dragging',scroll:true,bubbleScroll:true,scrollSensitivity:70,scrollSpeed:14,
+  onStart:()=>{hideTip();select(null)},onEnd:()=>{lastDrag=Date.now();changed()}};
+[pool,...lists].forEach(l=>Sortable.create(l,opts));
+
+const tip=$('#tip');
+function hideTip(){tip.classList.remove('on')}
+function showTip(chip){
+  const f=byId.get(+chip.dataset.id);if(!f)return;
+  tip.innerHTML='';
+  const a=document.createElement('div');a.className='tt';a.textContent=f[1];
+  const b=document.createElement('div');b.className='tm';b.textContent=meta(f);
+  const c=document.createElement('div');c.className='tn';c.textContent=f[7]||'Pas de fiche pour ce film.';
+  tip.append(a,b,c);tip.classList.add('on');
+  const r=chip.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;
+  let x=Math.min(Math.max(8,r.left),innerWidth-w-8);
+  let y=r.bottom+8;if(y+hh>innerHeight-8)y=Math.max(8,r.top-hh-8);
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+if(matchMedia('(hover:hover)').matches){
+  document.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('.chip');if(c&&!document.querySelector('.dragging'))showTip(c)});
+  document.addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('.chip');if(c)hideTip()});
+  document.addEventListener('scroll',hideTip,true);
+}
+$('#q').addEventListener('input',e=>{
+  const v=e.target.value.trim().toLowerCase();
+  pool.querySelectorAll('.chip').forEach(c=>c.classList.toggle('hide',!!v&&!c.dataset.q.includes(v)));
+});
+$('#big').addEventListener('click',()=>{const w=$('#poolwrap');w.classList.toggle('big');$('#big').textContent=w.classList.contains('big')?'Réduire':'Agrandir'});
+
+function exportText(){
+  let n=0;const out=[];
+  out.push('TIERLIST — '+$('#done').textContent+' films classés sur '+FILMS.length);
+  out.push('Dans un rang, l’ordre va de gauche (plus motivant) à droite. Le rang final compte deux films par numéro.');out.push('');
+  lists.forEach((l,i)=>{
+    const a=ids(l);out.push('== '+(i+1)+' · '+TIERS[i][0]+' ('+a.length+') ==');
+    a.forEach(id=>{n++;const f=byId.get(id);out.push(Math.ceil(n/2)+'. '+f[1]+' ('+f[2]+', '+f[3]+')'+(f[4]?' [doc]':'')+(f[5]?' [2 séances]':''))});
+    out.push('');
+  });
+  const rest=[...pool.querySelectorAll('.chip')].map(c=>byId.get(+c.dataset.id));
+  if(rest.length){out.push('== Pas encore classés ('+rest.length+') ==');rest.forEach(f=>out.push(f[1]+' ('+f[2]+', '+f[3]+')'))}
+  return out.join('\n');
+}
+window.addEventListener('pagehide',()=>{if(timer){clearTimeout(timer);timer=null;saveDb()}});
+$('#sync').addEventListener('click',()=>{if(window.__progSync)window.__progSync()});
+$('#exp').addEventListener('click',()=>{$('#out').value=exportText();$('#cmsg').textContent='';$('#dlg').classList.add('on')});
+$('#cl').addEventListener('click',()=>$('#dlg').classList.remove('on'));
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').classList.remove('on')});
+$('#cp').addEventListener('click',async()=>{
+  const ta=$('#out');
+  try{await navigator.clipboard.writeText(ta.value);$('#cmsg').textContent='Copié.'}
+  catch(e){ta.removeAttribute('readonly');ta.focus();ta.select();$('#cmsg').textContent='Sélectionne tout et copie à la main.'}
+});
+
+/* chargement : appareil d'abord, puis base partagée si plus récente */
+try{const s=JSON.parse(localStorage.getItem('tierlist-v1')||'null');if(s){stamp=s.at||0;applyState(s)}}catch(e){}
+counts();bar();
+(async()=>{
+  try{
+    if(typeof claude==='undefined')return;
+    const db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),12000))]);
+    if(!db){$('#save').textContent='Enregistré sur cet appareil';return}
+    dbh=db;
+    const snap=await Promise.race([db.doc('tierlist/state').get(),new Promise((_,j)=>setTimeout(()=>j(new Error('t')),10000))]);
+    if(snap.exists){
+      const d=snap.data();
+      if((d.at||0)>stamp){stamp=d.at||0;applyState({tiers:d.tiers,n:d.n})}
+      ready=true;
+    }else if(!(snap.metadata&&snap.metadata.fromCache)){ready=true}
+    $('#save').textContent=ready?'Enregistré':'Enregistré sur cet appareil';
+    if(ready&&stamp>0)saveDb();
+  }catch(e){$('#save').textContent='Enregistré sur cet appareil'}
+})();
+</script>
+<script src="../programme.js?v=202612272324"></script>
+</body>
+</html>
