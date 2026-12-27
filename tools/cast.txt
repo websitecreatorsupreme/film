@@ -1,0 +1,419 @@
+0:Max Schreck
+1:Alla Nazimova
+2:Buster Keaton
+3:Emil Jannings,Gösta Ekman
+4:George O'Brien,Janet Gaynor
+5:Brigitte Helm,Alfred Abel
+6:Clara Bow,Buddy Rogers,Richard Arlen
+7:Maria Falconetti
+8:Marion Davies
+9:Joan Crawford,Anita Page
+10:Louise Brooks
+11:Clara Bow,Fredric March
+12:Pierre Batcheff,Simone Mareuil
+13:Marlene Dietrich,Emil Jannings
+14:Gaston Modot,Lya Lys
+15:Enrique Rivero,Lee Miller
+16:Marlene Dietrich,Gary Cooper
+17:Hertha Thiele,Dorothea Wieck
+18:Peter Lorre
+19:Marlene Dietrich,Cary Grant
+20:Olga Baclanova,Wallace Ford
+21:Jean Harlow
+22:Marlene Dietrich,Anna May Wong
+23:Barbara Stanwyck
+24:Jean Harlow
+25:Miriam Hopkins,Gary Cooper,Fredric March
+26:Hedy Lamarr
+27:Ruth Chatterton,George Brent
+28:Greta Garbo,John Gilbert
+29:Jean Dasté
+30:Michel Simon,Dita Parlo
+31:Marlene Dietrich,John Lodge
+32:Janet Gaynor,Fredric March
+33:Charles Boyer,Hedy Lamarr
+34:Arletty,Louis Jouvet,Annabella
+35:Arletty,Fernandel,Michel Simon
+36:Marcel Dalio,Nora Gregor,Jean Renoir
+37:Clark Gable,Hedy Lamarr
+38:Joan Fontaine,Laurence Olivier
+39:Orson Welles
+40:Humphrey Bogart,Ingrid Bergman
+41:Arletty,Alain Cuny,Jules Berry
+42:Maya Deren
+43:Barbara Stanwyck,Fred MacMurray
+44:Humphrey Bogart,Lauren Bacall
+45:Gene Tierney,Cornel Wilde
+46:Arletty,Jean-Louis Barrault
+47:Rita Hayworth,Glenn Ford
+48:Jean Marais,Josette Day
+49:Humphrey Bogart,Lauren Bacall
+50:Hedy Lamarr,George Sanders
+51:Deborah Kerr,Kathleen Byron
+52:Rita Hayworth,Orson Welles
+53:Moira Shearer
+54:Joseph Cotten,Orson Welles,Alida Valli
+55:Gloria Swanson,William Holden
+56:Jean Marais,María Casares
+57:Toshiro Mifune,Machiko Kyō
+58:Java,Lucien Lecas
+59:Moira Shearer,Robert Rounseville
+60:Gene Kelly,Debbie Reynolds
+61:Machiko Kyō,Masayuki Mori
+62:Danielle Darrieux,Charles Boyer,Vittorio De Sica
+63:Harriet Andersson,Lars Ekborg
+64:Chishū Ryū,Setsuko Hara
+65:James Dean,Natalie Wood
+66:Robert Mitchum,Lillian Gish
+67:Simone Signoret,Véra Clouzot
+68:Elizabeth Taylor,Rock Hudson,James Dean
+69:Max von Sydow,Gunnar Björnstrand
+70:Elizabeth Taylor,Paul Newman
+71:James Stewart,Kim Novak
+72:Emmanuelle Riva,Eiji Okada
+73:Jean-Pierre Léaud
+74:Elizabeth Taylor,Katharine Hepburn,Montgomery Clift
+75:Monica Vitti,Lea Massari
+76:Marcello Mastroianni,Anita Ekberg
+77:Max von Sydow
+78:Jean Cocteau,Jean-Pierre Léaud
+79:Édith Scob,Pierre Brasseur
+80:Anthony Perkins,Janet Leigh
+81:Edgar Morin,Jean Rouch
+82:Delphine Seyrig,Giorgio Albertazzi
+83:Audrey Hepburn,George Peppard
+84:Natalie Wood,Warren Beatty
+85:Corinne Marchand
+86:Jeanne Moreau,Oskar Werner,Henri Serre
+87:Davos Hanich,Hélène Chatelain
+88:Jean-Claude Brialy
+89:Anna Karina
+90:Elizabeth Taylor,Richard Burton,Rex Harrison
+91:Marcello Mastroianni,Claudia Cardinale
+92:Burt Lancaster,Alain Delon,Claudia Cardinale
+93:Bruce Byron
+94:Anna Karina,Sami Frey,Claude Brasseur
+95:Peter Sellers,George C. Scott
+96:Catherine Deneuve,Nino Castelnuovo
+97:Jean-Paul Belmondo,Anna Karina
+98:David Hemmings,Vanessa Redgrave
+99:Jitka Cerhová,Ivana Karbanová
+100:Jean-Pierre Léaud,Chantal Goya
+101:Bibi Andersson,Liv Ullmann
+102:John Saxon,Basil Rathbone,Dennis Hopper
+103:Elizabeth Taylor,Richard Burton
+104:Warren Beatty,Faye Dunaway
+105:Bob Dylan,Joan Baez
+106:Anne Wiazemsky,Jean-Pierre Léaud
+107:Dustin Hoffman,Anne Bancroft,Katharine Ross
+108:Catherine Deneuve,Françoise Dorléac,Gene Kelly
+109:Jacques Tati
+110:Elizabeth Taylor,Marlon Brando
+111:Mireille Darc,Jean Yanne
+112:Keir Dullea,Gary Lockwood
+113:Elizabeth Taylor,Richard Burton
+114:Elizabeth Taylor,Mia Farrow,Robert Mitchum
+115:Barbra Streisand,Omar Sharif
+116:Malcolm McDowell
+117:Max von Sydow,Liv Ullmann
+118:Jeanne Moreau
+119:Jimi Hendrix,Janis Joplin,Otis Redding
+120:Mia Farrow,John Cassavetes
+121:Sofiko Chiaureli
+122:Shirley MacLaine
+123:Jim Morrison
+124:The Rolling Stones
+125:James Fox,Mick Jagger,Anita Pallenberg
+126:Barbara Loden
+127:Mark Frechette,Daria Halprin
+128:Ruth Gordon,Bud Cort
+129:Klaus Kinski
+130:Liza Minnelli,Joel Grey
+131:Harriet Andersson,Liv Ullmann,Ingrid Thulin
+132:Marlon Brando,Al Pacino
+133:Margit Carstensen,Hanna Schygulla
+134:Valeri Kozinets
+135:Alejandro Jodorowsky
+136:François Truffaut,Jacqueline Bisset
+137:Julie Christie,Donald Sutherland
+138:Jack Nicholson,Faye Dunaway
+139:Parvaneh Massoumi
+140:Nigel Davenport,Michael Murphy
+141:Gena Rowlands,Peter Falk
+142:Ryan O'Neal,Marisa Berenson
+143:Delphine Seyrig
+144:Donald Sutherland,Karen Black
+145:Sissy Spacek,Piper Laurie
+146:Robert De Niro,Jack Nicholson
+147:Diane Keaton,Woody Allen
+148:Jack Nance
+149:Jessica Harper,Alida Valli
+150:Fabrice Luchini
+151:Ingrid Bergman,Liv Ullmann
+152:Sigourney Weaver
+153:Treat Williams,John Savage
+154:Hanna Schygulla
+155:Klaus Kinski,Isabelle Adjani
+156:Alexandre Kaïdanovski
+157:Bette Midler
+158:Toyah Willcox,Heathcote Williams
+159:John Hurt,Anthony Hopkins
+160:Chris Parker
+161:Jack Nicholson,Shelley Duvall
+162:Trini Alvarado,Robin Johnson
+163:Black Flag,X,Circle Jerks
+164:Harrison Ford,Rutger Hauer
+165:Piotr Kamler
+166:Jean-Marc Bory
+167:Diane Lane,Laura Dern,Ray Winstone
+168:Susan Berman,Brad Rijn
+169:Honey,Adele Bertei
+170:Pernilla Allwin,Bertil Guve
+171:Catherine Deneuve,David Bowie,Susan Sarandon
+172:Harry Dean Stanton,Nastassja Kinski
+173:Talking Heads,David Byrne
+174:Madonna,Rosanna Arquette
+175:Sandrine Bonnaire
+176:Béatrice Dalle,Jean-Hugues Anglade
+177:Isabella Rossellini,Kyle MacLachlan,Dennis Hopper
+178:Gary Oldman,Chloe Webb
+179:Collectif
+180:Bruno Ganz,Solveig Dommartin
+181:James Wilby,Hugh Grant,Rupert Graves
+182:Robin Williams
+183:Hossain Sabzian
+184:Willi Ninja,Pepper LaBeija
+185:Nicolas Cage,Laura Dern
+186:Cora Lee Day,Alva Rogers
+187:Irène Jacob
+188:River Phoenix,Keanu Reeves
+189:Gong Li
+190:Tilda Swinton
+191:Sheryl Lee,Kyle MacLachlan
+192:Leslie Cheung,Gong Li
+193:Fabrice Luchini,Pascal Greggory
+194:Holly Hunter,Harvey Keitel,Anna Paquin
+195:Juliette Binoche
+196:Petr Čepek
+197:Armin Mueller-Stahl
+198:Ethan Hawke,Julie Delpy
+199:Vincent Cassel,Hubert Koundé
+200:Frances McDormand,William H. Macy
+201:Homayoun Ershadi
+202:Bill Pullman,Patricia Arquette
+203:Stephen Fry,Jude Law
+204:Johnny Depp,Benicio del Toro
+205:Ulrich Thomsen
+206:Jeff Bridges,John Goodman
+207:Nicolas Cage
+208:Ewan McGregor,Jonathan Rhys Meyers,Toni Collette
+209:Denis Lavant,Michel Subor
+210:Tom Cruise,Nicole Kidman
+211:Tom Cruise,Julianne Moore
+212:Kirsten Dunst,James Woods
+213:Kate Hudson,Billy Crudup,Frances McDormand
+214:Maggie Cheung,Tony Leung
+215:Nien-Jen Wu
+216:Thora Birch,Scarlett Johansson,Steve Buscemi
+217:John Cameron Mitchell
+218:Naomi Watts,Laura Harring
+219:Gael García Bernal,Diego Luna
+220:Renée Zellweger,Catherine Zeta-Jones,Richard Gere
+221:Bill Murray,Scarlett Johansson
+222:Song Kang-ho
+223:Jim Carrey,Kate Winslet
+224:Heath Ledger,Jake Gyllenhaal
+225:Michael Pitt
+226:Ivana Baquero,Sergi López
+227:Kirsten Dunst,Jason Schwartzman
+228:Cate Blanchett,Christian Bale,Heath Ledger
+229:Daniel Day-Lewis,Paul Dano
+230:Chiara Mastroianni,Catherine Deneuve
+231:Patti Smith
+232:Ari Folman
+233:Tahar Rahim,Niels Arestrup
+234:Jim Morrison,The Doors
+235:Thanapat Saisaymar
+236:Kirsten Dunst,Charlotte Gainsbourg
+237:Jean Dujardin,Bérénice Bejo
+238:Brad Pitt,Jessica Chastain,Sean Penn
+239:Leila Hatami,Peyman Moaadi
+240:Denis Lavant,Édith Scob,Kylie Minogue
+241:Joaquin Phoenix,Scarlett Johansson
+242:Agata Trzebuchowska,Agata Kulesza
+243:Oscar Isaac,Carey Mulligan
+244:Toni Servillo
+245:Scarlett Johansson
+246:Anne Dorval,Antoine-Olivier Pilon
+247:Cate Blanchett,Rooney Mara
+248:Janis Joplin
+249:Jafar Panahi
+250:Kim Min-hee,Kim Tae-ri
+251:Mahershala Ali,Trevante Rhodes
+252:Adam Driver
+253:Sandra Hüller,Peter Simonischek
+254:Nahuel Pérez Biscayart,Adèle Haenel
+255:Hedy Lamarr
+256:Timothée Chalamet,Armie Hammer
+257:Daniel Kaluuya
+258:Saoirse Ronan,Laurie Metcalf
+259:Daniel Day-Lewis,Vicky Krieps
+260:Agnès Varda,JR
+261:Joan Jett,Kathleen Hanna
+262:Yoo Ah-in,Steven Yeun
+263:Joanna Kulig,Tomasz Kot
+264:Elisabeth Moss
+265:Toni Collette
+266:Olivia Colman,Emma Stone,Rachel Weisz
+267:Yalitza Aparicio
+268:Lily Franky,Sakura Andō
+269:Antonio Banderas,Penélope Cruz
+270:Florence Pugh
+271:Frances McDormand
+272:Adam Driver,Marion Cotillard
+273:Hidetoshi Nishijima
+274:Benedict Cumberbatch,Kirsten Dunst
+275:Joséphine Sanz,Gabrielle Sanz
+276:Lou Reed,John Cale
+277:Agathe Rousselle,Vincent Lindon
+278:Paul Mescal,Frankie Corio
+279:Jafar Panahi
+280:Park Hae-il,Tang Wei
+281:Michelle Yeoh,Stephanie Hsu
+282:Kayije Kagame,Guslagie Malanda
+283:Cate Blanchett
+284:Sandra Hüller
+285:Greta Lee,Teo Yoo
+286:Emma Stone,Mark Ruffalo,Willem Dafoe
+287:Kōji Yakusho
+288:Mikey Madison
+289:Chat
+290:Soheila Golestani,Missagh Zareh
+291:Tommaso Ragno,Roberta Rovelli
+292:Oscar Isaac,Jacob Elordi,Mia Goth
+293:Jessie Buckley,Paul Mescal
+294:Guillaume Marbeck,Zoey Deutch
+295:Sergi López
+296:Hanna Heckt,Lea Drinda
+297:Joel Edgerton,Felicity Jones
+298:Vahid Mobasseri
+299:Renate Reinsve,Stellan Skarsgård
+300:Julia Garner,Josh Brolin
+301:Anna Biller
+302:Bette Davis,Joan Crawford
+303:David Bowie,Candy Clark
+304:Joan Crawford,Robert Montgomery
+305:Alla Larionova
+306:Hadhoum Ben Abdallah
+307:Catherine Spaak,Gabriele Ferzetti
+308:José Ferrer,Zsa Zsa Gabor
+309:Richard Dreyfuss,Ron Howard,Cindy Williams
+310:Victoria Abril,Carmen Maura
+311:Rod La Rocque,Vera Reynolds
+312:Emilie Verhamme,Boris Gamthenga
+313:Leonard Whiting,Olivia Hussey
+314:Leonardo DiCaprio,Claire Danes
+315:Peter Ustinov,Bette Davis,Mia Farrow
+316:Bette Davis,Olivia de Havilland
+317:Joan Crawford,Sterling Hayden,Mercedes McCambridge
+318:Bette Davis,Anne Baxter
+319:Marlene Dietrich,Cesar Romero
+320:Anna Karina,Jean-Claude Brialy,Jean-Paul Belmondo
+321:Juliet Berto,Dominique Labourier
+322:Catherine Deneuve,Jean Marais
+323:Jaroslava Schallerová
+324:Jane Fonda,John Phillip Law
+325:Tura Satana,Haji
+326:Nicole Kidman,Ewan McGregor
+327:David Bowie
+328:Laura Dern
+329:Catherine Deneuve
+330:Alice Guy
+331:Georges Méliès
+334:Nanouk
+335:Rudolf Klein-Rogge
+336:Zasu Pitts,Gibson Gowland
+337:Jean Börlin,Man Ray
+338:Aleksandr Antonov
+339:Charlie Chaplin
+340:Buster Keaton
+341:Albert Dieudonné
+343:Mikhaïl Kaufman
+344:Charlie Chaplin,Virginia Cherrill
+345:Paul Muni,Ann Dvorak
+346:Fay Wray,Robert Armstrong
+347:Claudette Colbert,Clark Gable
+348:Charlie Chaplin,Paulette Goddard
+349:Jean Gabin,Erich von Stroheim
+350:Adriana Caselotti
+351:Jean Gabin,Michèle Morgan
+352:John Wayne,Claire Trevor
+353:Judy Garland
+354:Charlie Chaplin,Paulette Goddard
+355:Humphrey Bogart,Mary Astor
+356:Pierre Fresnay,Ginette Leclerc
+357:Celia Johnson,Trevor Howard
+358:James Stewart,Donna Reed
+359:Howard Vernon,Nicole Stéphane
+360:Danielle Darrieux,Jean Gabin,Simone Simon
+361:Yves Montand,Charles Vanel
+362:Jacques Tati
+363:James Stewart,Grace Kelly
+364:Marlon Brando,Eva Marie Saint
+365:Henrik Malberg,Birgitte Federspiel
+366:John Wayne,Natalie Wood
+367:François Leterrier
+368:Victor Sjöström,Ingrid Thulin
+369:Kirk Douglas
+370:Charlton Heston,Orson Welles,Marlene Dietrich
+371:Jeanne Moreau,Maurice Ronet
+372:Cary Grant,Eva Marie Saint
+373:Marilyn Monroe,Jack Lemmon,Tony Curtis
+374:Tippi Hedren,Rod Taylor
+375:Lil Dagover,Walter Janssen
+376:Rudolf Klein-Rogge
+377:Edward G. Robinson,Joan Bennett
+378:Glenn Ford,Gloria Grahame
+379:Buster Keaton
+380:Buster Keaton
+381:Harold Lloyd
+382:Miriam Hopkins,Kay Francis,Herbert Marshall
+383:Greta Garbo,Melvyn Douglas
+384:Katharine Hepburn,Cary Grant
+385:Elsa Lanchester,Boris Karloff
+386:Joan Crawford,Ann Blyth
+387:Ginger Rogers,Joan Blondell
+388:Soledad Miranda,Jack Taylor
+389:Renate Reinsve
+390:Louis Garrel,Ludivine Sagnier,Chiara Mastroianni
+391:Gloria Swanson
+392:Gloria Swanson,Walter Byron
+393:Gloria Swanson
+394:Katharine Hepburn,Cary Grant
+395:Katharine Hepburn,Colin Clive
+396:Veronica Lake,Fredric March
+397:Alan Ladd,Veronica Lake
+398:Katharine Hepburn,Cary Grant,James Stewart
+399:Katharine Hepburn,Ginger Rogers
+400:Tallulah Bankhead
+401:Tallulah Bankhead,Charles Laughton
+402:Twiggy
+403:Fred Williams,Soledad Miranda
+404:Jean-Claude Brialy
+405:Marie-José Nat
+406:Patrick Jouané
+407:Jean-Claude Aimini,Stefania Sabatini
+408:Bernard Menez,Danièle Croisy
+409:Pierre Richard,Jean Lefebvre
+410:Bernard Menez,Luce Rodriguez
+411:Alexandra Stewart
+412:Yves Montand
+413:Divine,Mink Stole
+414:Sacha Guitry,Jacqueline Delubac
+415:Anna Biller
+416:Clint Eastwood,Jessica Walter,Donna Mills
+417:Jane Fonda,Dolly Parton,Lily Tomlin,Dabney Coleman
+418:Maggie Smith,Robert Stephens,Pamela Franklin,Celia Johnson,Gordon Jackson
+419:Rachel Roberts,Anne-Louise Lambert,Helen Morse,Dominic Guard
+420:Vincent Price,Ian Ogilvy,Hilary Dwyer,Rupert Davies
+421:Jean-Louis Trintignant,Jean-Pierre Cassel,Romy Schneider,Jane Birkin
