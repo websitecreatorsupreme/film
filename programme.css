@@ -70,7 +70,7 @@ body.v-programme #prog{display:flex}
 #p-toast.on{display:flex}
 .p-out{width:100%;min-height:200px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;font:12px/1.4 monospace}
 @media (max-width:520px){.p-it .tm{width:68px}}
-.p-filters input[type=search]{grid-column:1/-1}
+.p-filters input[type=search]{grid-column:1/-1;width:100%}
 
 .p-night.p-today{border-color:var(--accent,#e8b84b);box-shadow:0 0 0 1px var(--accent,#e8b84b) inset}
 .p-night.p-today>.p-row>b{color:var(--accent,#e8b84b)}

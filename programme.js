@@ -815,9 +815,8 @@ function filmTile(f){
     h('div',{class:'p-info'},
       h('div',{class:'tt',onclick:()=>openDetail(f)},f[1]),
       h('div',{class:'mm'},f[2]+' · '+f[3]),
-      h('div',{class:'mm'},(f[8]?fmtDur(f[8]):'durée ?')+(f[5]?' · 2 séances':'')),
+      h('div',{class:'mm'},f[8]?fmtDur(f[8]):'durée ?'),
       cs.length&&cs[0]!=='Collectif'?h('div',{class:'mm'},cs.slice(0,3).join(', ')):null,
-      h('div',{class:'tags'},filmTags(f)),
       acts));
 }
 function filmCard(f,opt){
