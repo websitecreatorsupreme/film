@@ -130,7 +130,7 @@ function filmState(id){
   return {seen:any&&all, partlySeen:seen&&!all, scheduled:next, seenOn, any, split:!!f[5]};
 }
 function title(f){return f[1]}
-function status(t){statusTxt=t;const e=$('#p-status');if(e)e.textContent=t}
+function status(t){statusTxt=t;if(/Échec|indisponible|Hors ligne/.test(t||''))toast(t)}
 
 /* ---------- planning : persistance ---------- */
 function monthDoc(mk){
@@ -952,51 +952,67 @@ function nightTags(f){
   if(isSilent(f))t.push(h('span',{class:'p-tag'},'muet'));
   return t.concat(moodTags(f));
 }
-function renderNight(day,compact){
+const LOCK_SVG={
+  closed:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  open:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>'
+};
+function lockButton(day,n){
+  const locked=n.items.every(isLocked);
+  const b=h('button',{type:'button',class:'p-lockbtn',onclick:()=>toggleLock(day)});
+  const ic=h('span',{class:'p-ic'});ic.innerHTML=locked?LOCK_SVG.closed:LOCK_SVG.open;
+  b.append(ic,locked?'Déverrouiller':'Verrouiller cette soirée');
+  return b;
+}
+function renderNight(day,active){
   const n=plan[day];
-  const wrap=h('div',{class:'p-night'+(compact?' p-compact':'')+(day===today()?' p-today':'')});
   const isPast=day<today();
-  wrap.append(h('div',{class:'p-row'},
+  const wrap=h('div',{class:'p-night'+(active?' p-active':'')+(day===today()?' p-today':''),'data-day':day,
+    onclick:e=>{if(active)return;if(e.target.closest('button,input,select,a,label,textarea,.p-poster'))return;selectNight(day,wrap)}});
+  wrap.append(h('div',{class:'p-row p-nhead'},
     h('b',{class:'p-nd'},dayLabel(day,true)+(day===today()?' (ce soir)':'')),
     h('span',{class:'p-sp'}),
-    compact?h('button',{type:'button',onclick:()=>{curDay=day;render();const b=body();if(b)b.scrollTop=0}},'Ouvrir'):null,
-    n?h('span',{class:'p-row',style:'flex-wrap:nowrap'},h('label',{class:'p-mute',for:'p-t0-'+day},'Début'),h('input',{type:'time',id:'p-t0-'+day,value:n.t0||DEFAULT_T0,onchange:e=>setT0(day,e.target.value)})):null));
-  if(!isPast&&day===today()){
+    active&&n?h('span',{class:'p-row',style:'flex-wrap:nowrap'},h('label',{class:'p-mute',for:'p-t0-'+day},'Début'),h('input',{type:'time',id:'p-t0-'+day,value:n.t0||DEFAULT_T0,onchange:e=>setT0(day,e.target.value)})):null));
+  if(active&&!isPast&&day===today()){
     const cur=n&&n.cap!=null?n.cap:null;
     const seg=h('div',{class:'p-capbar'},h('span',{class:'p-mute'},'Nombre de films :'));
     [[null,'Auto'],[0,'0'],[1,'1'],[2,'2'],[3,'3']].forEach(([v,l])=>seg.append(h('button',{type:'button',class:'p-mood'+(cur===v?' on':''),'aria-pressed':cur===v?'true':'false',onclick:()=>{if(cur!==v)setCap(day,v)}},l)));
     wrap.append(seg);
   }
   if(!n||!n.items.length){
-    wrap.append(h('div',{class:'p-mute',style:'padding:10px 0'},n&&n.cap===0?'Jour sans film.':'Rien de prévu ce jour-là.'));
+    wrap.append(h('div',{class:'p-mute',style:'padding:6px 0'},n&&n.cap===0?'Jour sans film.':'Rien de prévu.'));
   }else{
     layout(day).forEach(x=>{
       const it=x.it;
-      const acts=h('div',{class:'acts'},
-        h('button',{type:'button',onclick:()=>toggleItem(day,it)},it.seen?'Pas vu':'Vu ✓'),
-        h('button',{type:'button',onclick:()=>moveItem(day,it,-1),'aria-label':'Monter',title:'Monter'},'↑'),
-        h('button',{type:'button',onclick:()=>moveItem(day,it,1),'aria-label':'Descendre',title:'Descendre'},'↓'),
-        !it.seen&&it.f!=null?h('button',{type:'button',onclick:()=>{target={day:day,replace:{i:x.i}};goTab('catalog')}},'Remplacer'):null,
-        h('button',{type:'button',onclick:()=>openMoveDlg(day,it)},'Déplacer'),
-        h('button',{type:'button',onclick:()=>removeItem(day,it)},'Retirer'));
       const f=it.f!=null?byId.get(it.f):null;
       const cs=f?castOf(f[0]):[];
       const withCast=f?[cs.length&&cs[0]!=='Collectif'?'Avec '+cs.join(', '):'',courOf(f[0]).map(k=>COURL[k]).filter(Boolean).join(', ')].filter(Boolean).join(' · '):'';
-      const nt=f?h('div',{class:'p-nt'+(compact?' hide':'')},f[7]||'Pas de fiche pour ce film.'):null;
+      let acts=null,nt=null,tags=null;
+      if(active){
+        acts=h('div',{class:'acts'},
+          h('button',{type:'button',onclick:()=>toggleItem(day,it)},it.seen?'Pas vu':'Vu ✓'),
+          h('button',{type:'button',onclick:()=>moveItem(day,it,-1),'aria-label':'Monter',title:'Monter'},'↑'),
+          h('button',{type:'button',onclick:()=>moveItem(day,it,1),'aria-label':'Descendre',title:'Descendre'},'↓'),
+          !it.seen&&it.f!=null?h('button',{type:'button',onclick:()=>{target={day:day,replace:{i:x.i}};goTab('catalog')}},'Remplacer'):null,
+          h('button',{type:'button',onclick:()=>openMoveDlg(day,it)},'Déplacer'),
+          h('button',{type:'button',onclick:()=>removeItem(day,it)},'Retirer'));
+        if(f){nt=h('div',{class:'p-nt'},f[7]||'Pas de fiche pour ce film.');tags=h('div',{class:'p-tg'},nightTags(f))}
+      }
       wrap.append(h('div',{class:'p-it film'+(it.seen?' seen':'')},
         f?h('div',{class:'pc'},miniPoster(f)):null,
         h('div',{class:'bd'},
           h('div',{class:'p-time'},fmtMin(x.s)+' – '+fmtMin(x.e)),
-          h('div',{class:'tt',style:compact&&f?'cursor:pointer':null,onclick:compact&&f?()=>nt.classList.toggle('hide'):null},itemTitle(it)),
+          h('div',{class:'tt'},itemTitle(it)),
           h('div',{class:'p-mute'},itemSub(it)),
           f&&withCast?h('div',{class:'p-mute'},withCast):null,
-          f?h('div',{class:'p-tg'},nightTags(f)):null,nt,acts)));
+          tags,nt,acts)));
     });
   }
-  wrap.append(h('div',{class:'p-row',style:'margin-top:12px'},
-    h('button',{type:'button',class:'p-soft',onclick:()=>openAddDlg(day)},'Ajouter un film'),
-    !compact&&n&&n.items.length?h('button',{type:'button',onclick:()=>toggleLock(day)},n.items.every(isLocked)?'🔒 Soirée verrouillée (déverrouiller)':'Verrouiller cette soirée'):null,
-    !compact&&n&&n.items.length?h('button',{type:'button',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'Décaler cette soirée et les suivantes (+1 jour)'):null));
+  if(active){
+    wrap.append(h('div',{class:'p-row',style:'margin-top:14px'},
+      h('button',{type:'button',class:'p-soft',onclick:()=>openAddDlg(day)},'Ajouter un film'),
+      n&&n.items.length?lockButton(day,n):null,
+      n&&n.items.length?h('button',{type:'button',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'Décaler cette soirée et les suivantes (+1 jour)'):null));
+  }
   return wrap;
 }
 /* modale « Ajouter un film » : petit catalogue, recherche, filtres, sélection multiple */
@@ -1107,24 +1123,30 @@ function renderCatchup(){
   if(miss.length>8)wrap.append(h('div',{class:'p-mute'},'… et '+(miss.length-8)+' autres.'));
   return wrap;
 }
-let upN=10;
+/* un clic sur une soirée la sélectionne, sans bouger le défilement */
+function selectNight(day,el){
+  const b=body();const before=el?el.getBoundingClientRect().top:null;
+  curDay=day;render();
+  if(b&&before!=null){const nel=b.querySelector('.p-night[data-day="'+day+'"]');if(nel)b.scrollTop+=nel.getBoundingClientRect().top-before}
+}
+function scrollToNight(day,smooth){
+  const b=body();const nel=b&&b.querySelector('.p-night[data-day="'+day+'"]');
+  if(nel)nel.scrollIntoView({block:'start',behavior:smooth?'smooth':'auto'});
+}
+function jumpTo(day){curDay=day;render();scrollToNight(day,false)}
 function renderTonight(){
   const root=h('div');
-  const nav=h('div',{class:'p-row',style:'margin-bottom:10px'},
-    h('button',{type:'button',onclick:()=>{curDay=addDays(curDay,-1);render()},'aria-label':'Jour précédent'},'‹'),
-    h('input',{type:'date',value:curDay,id:'p-cd',onchange:e=>{if(/^\d{4}-\d\d-\d\d$/.test(e.target.value)){curDay=e.target.value;ideas=null;render()}}}),
-    h('button',{type:'button',onclick:()=>{curDay=addDays(curDay,1);render()},'aria-label':'Jour suivant'},'›'),
-    h('button',{type:'button',onclick:()=>{curDay=today();render()}},'Aujourd’hui'));
-  root.append(nav);
+  const start=curDay<today()?curDay:today();
+  const bar=h('div',{class:'p-sticky p-row'},
+    h('input',{type:'date',value:curDay,min:start,id:'p-cd','aria-label':'Aller à une date',onchange:e=>{const v=e.target.value;if(/^\d{4}-\d\d-\d\d$/.test(v)&&v>=start)jumpTo(v)}}),
+    h('button',{type:'button',onclick:()=>jumpTo(today())},'Aujourd’hui'));
+  root.append(bar);
   const c=renderCatchup();if(c)root.append(c);
-  root.append(renderNight(curDay,false));
-  const dates=Object.keys(plan).sort();const last=dates.length?dates[dates.length-1]:curDay;
-  const nxt=h('div',null);
-  let d=addDays(curDay,1),k=0;
-  while(d<=last&&k<upN){nxt.append(renderNight(d,true));d=addDays(d,1);k++}
-  if(d<=last)nxt.append(h('button',{type:'button',onclick:()=>{upN+=14;render()}},'Afficher les soirs suivants'));
-  if(k===0)nxt.append(h('div',{class:'p-mute'},'Rien de programmé après ce jour.'));
-  root.append(nxt);
+  const dates=Object.keys(plan).sort();
+  let last=dates.length?dates[dates.length-1]:curDay;if(curDay>last)last=curDay;if(last<today())last=today();
+  const list=h('div',{class:'p-nights'});
+  for(let d=start;d<=last;d=addDays(d,1))list.append(renderNight(d,d===curDay));
+  root.append(list);
   return root;
 }
 
@@ -1173,7 +1195,7 @@ function openFilters(F,onChange){
   dlg.classList.add('on');
 }
 function renderCatalog(){
-  const root=h('div');
+  const root=h('div',{style:'padding-top:16px'});
   if(target){
     root.append(h('div',{class:'p-panel p-warn p-row'},
       h('span',null,target.replace?'Choisis le film qui remplace le précédent, pour le '+dayLabel(target.day,true)+'.':'Choisis un film pour le '+dayLabel(target.day,true)+'.'),
@@ -1181,7 +1203,7 @@ function renderCatalog(){
   }
   const q=h('input',{type:'search',id:'p-q',placeholder:'Chercher un titre, un cinéaste…',value:filt.q,'aria-label':'Chercher',oninput:e=>{filt.q=e.target.value;clearTimeout(q._t);q._t=setTimeout(renderList,150)}});
   const fb=h('button',{type:'button',id:'p-fb',onclick:()=>openFilters(filt,()=>{renderList();const b=$('#p-fb');if(b)b.textContent=filtLabel()})},filtLabel());
-  root.append(h('h2',null,'Catalogue'),
+  root.append(
     h('div',{class:'p-row p-bar'},q,fb,h('button',{type:'button',onclick:()=>openPosters()},'Affiches')),
     h('div',{id:'p-count',class:'p-mute',style:'margin:8px 0'}),h('div',{id:'p-list',class:'p-grid'}));
   return root;
@@ -1200,25 +1222,32 @@ function renderList(){
 /* ---------- onglet « Calendrier » ---------- */
 function calScroll(){
   const b=body();if(!b)return;
-  const el=b.querySelector('.p-cal.today');
-  if(el)el.scrollIntoView({block:'center'});else b.scrollTop=0;
+  const el=b.querySelector('.p-cal[data-day="'+addDays(today(),-2)+'"]')||b.querySelector('.p-cal.today');
+  if(el)el.scrollIntoView({block:'start'});else b.scrollTop=0;
+}
+function updateYear(){
+  const b=body();const bar=b&&b.querySelector('.p-calbar');if(!bar)return;
+  const lab=b.querySelector('#p-year');if(!lab)return;
+  const y=bar.getBoundingClientRect().bottom;
+  const rows=b.querySelectorAll('.p-cal');
+  let lo=0,hi=rows.length-1,res=null;
+  while(lo<=hi){const m=(lo+hi)>>1;if(rows[m].getBoundingClientRect().bottom>y){res=rows[m];hi=m-1}else lo=m+1}
+  if(res)lab.textContent=res.dataset.day.slice(0,4);
 }
 function renderCal(){
   const root=h('div');
-  const [y,m]=calMonth.split('-').map(Number);
-  const shift=k=>{const d=new Date(y,m-1+k,1);calMonth=d.getFullYear()+'-'+pad(d.getMonth()+1);render();calScroll()};
-  const entries=allEntries();
-  const upcoming=entries.filter(x=>x.day>=today()&&!x.it.seen).length;
-  const seenN=new Set();Object.values(plan).forEach(n=>n.items.forEach(it=>{if(it.seen&&it.f!=null)seenN.add(it.f)}));
-  const unsch=unscheduledRanked().length;
-  root.append(h('h2',null,'Calendrier'),
-    h('div',{class:'p-mute',style:'margin-bottom:8px'},upcoming+' séances à venir · '+seenN.size+' films vus · '+unsch+' films classés pas encore programmés'),
-    h('div',{class:'p-row',style:'margin-bottom:10px'},h('button',{type:'button',class:'primary',onclick:openSync},'Synchroniser avec mon classement'),h('button',{type:'button',onclick:openExport},'Exporter')),
-    h('div',{class:'p-row',style:'margin-bottom:8px'},
-      h('button',{type:'button',onclick:()=>shift(-1)},'‹'),h('b',null,MONTHS[m-1]+' '+y),h('button',{type:'button',onclick:()=>shift(1)},'›')));
-  const days=new Date(y,m,0).getDate();
-  for(let d=1;d<=days;d++){
-    const day=calMonth+'-'+pad(d);
+  const days=Object.keys(plan).sort();
+  const first=days.length&&days[0]<today()?days[0]:today();
+  const lastD=days.length&&days[days.length-1]>today()?days[days.length-1]:today();
+  const s=first.slice(0,7)+'-01';
+  const [ey,em]=lastD.split('-').map(Number);
+  const e=ey+'-'+pad(em)+'-'+pad(new Date(ey,em,0).getDate());
+  root.append(h('div',{class:'p-sticky p-row p-calbar'},
+    h('b',{id:'p-year',class:'p-year'},first.slice(0,4)),h('span',{class:'p-sp'}),
+    h('button',{type:'button',class:'primary',onclick:openSync},'Synchroniser'),
+    h('button',{type:'button',onclick:openExport},'Exporter')));
+  const list=h('div');
+  for(let day=s;day<=e;day=addDays(day,1)){
     const n=plan[day];
     const f=h('div',{class:'f'});
     if(n&&n.items.length)layout(day).forEach((x,i)=>{
@@ -1226,12 +1255,11 @@ function renderCal(){
       f.append(h('span',{class:x.it.seen?'s':''},itemTitle(x.it)));
     });else f.append(n&&n.cap===0?'Pas de film':(n&&n.cap!=null?'Libre pour '+n.cap+' film'+(n.cap>1?'s':''):'—'));
     if(n&&n.cap!=null&&n.items.length)f.append(h('span',{class:'p-tag',style:'margin-left:6px'},n.cap+' film'+(n.cap>1?'s':'')));
-    root.append(h('div',{class:'p-cal'+(day===today()?' today':'')+(n&&n.items.length?'':' empty'),onclick:()=>{curDay=day;goTab('tonight')}},h('div',{class:'d'},dayLabel(day)),f));
+    list.append(h('div',{class:'p-cal'+(day===today()?' today':'')+(n&&n.items.length?'':' empty'),'data-day':day,onclick:()=>{curDay=day;goTab('tonight')}},h('div',{class:'d'},dayLabel(day)),f));
   }
+  root.append(list);
   return root;
 }
-
-/* ---------- onglet « Exporter » ---------- */
 function openExport(){
   const {dlg,box}=dlgBox(true);
   box.append(renderExport(),h('div',{class:'p-row'},h('span',{class:'p-sp'}),h('button',{type:'button',class:'primary',onclick:()=>dlg.classList.remove('on')},'Fermer')));
@@ -1318,8 +1346,10 @@ function render(){
   if(tab==='tonight')root.append(renderTonight());
   else if(tab==='catalog'){root.append(renderCatalog());renderList()}
   else root.append(renderCal());
-  if(tab==='cal'&&lastTab!=='cal'&&calMonth===today().slice(0,7))calScroll();
+  if(tab==='cal'&&lastTab!=='cal')calScroll();
+  else if(tab==='tonight'&&lastTab!=='tonight'){if(curDay>today())scrollToNight(curDay,false);else root.scrollTop=0}
   else if(tab!=='catalog')root.scrollTop=sc;
+  if(tab==='cal'){root.onscroll=()=>requestAnimationFrame(updateYear);updateYear()}else root.onscroll=null;
   lastTab=tab;
   saveNav();
   markChipsSeen();
@@ -1420,7 +1450,6 @@ function route(){
 function buildNav(){
   const nav=$('#nav');if(!nav)return;nav.textContent='';
   PAGES.forEach(([slug,label])=>nav.append(h('a',{href:pageHref(slug),'data-p':slug},label)));
-  nav.append(h('span',{class:'p-status',id:'p-status'},statusTxt));
 }
 function init(){
   restoreNav();

@@ -9,7 +9,7 @@
 <link rel="icon" href="../icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tierlist et programme cinéma</title>
-<link rel="stylesheet" href="../programme.css?v=202612272324">
+<link rel="stylesheet" href="../programme.css?v=202612272342">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -52,8 +52,7 @@ button.primary{background:var(--accent);color:#241a05;border-color:var(--accent)
 <nav id="nav" aria-label="Pages"></nav>
 <header>
   <div class="top">
-    <h1>Tierlist cinéma</h1>
-    <div class="meta"><span>Classés <b id="done">0</b> / <b id="total">0</b></span><span id="save"></span>
+    <div class="meta"><span>Classés <b id="done">0</b> / <b id="total">0</b></span><span id="save" hidden></span>
       <button id="hidesn" type="button">Masquer les films vus</button>
       <button id="sync" type="button" title="Reconstruit le programme à venir à partir de ton classement">Synchroniser avec le calendrier</button>
       <button id="exp" class="primary" type="button">Voir mon classement</button></div>
@@ -71,6 +70,7 @@ button.primary{background:var(--accent);color:#241a05;border-color:var(--accent)
 .list:empty::before{content:"Dépose les films ici";color:var(--mute);font-size:13px;align-self:center;opacity:.6}
 .armed .lab{outline:2px solid var(--accent);outline-offset:-3px}
 </style>
+<div id="tlwrap">
 <main id="tiers"></main>
 
 <style>
@@ -85,11 +85,11 @@ input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:v
 </style>
 <section id="poolwrap">
   <div class="ph"><h2>À classer<span id="pc"></span></h2>
-    <input id="q" type="search" placeholder="Chercher un film" aria-label="Chercher un film">
-    <button id="big" type="button">Agrandir</button></div>
+    <input id="q" type="search" placeholder="Chercher un film" aria-label="Chercher un film"></div>
   <div class="legend">DOC = documentaire (toujours jumelé avec une fiction) · ✦ = ajouté à la liste d’attente · 2 séances = film coupé en deux</div>
   <div id="pool"></div>
 </section>
+</div>
 
 <style>
 .chip{background:var(--paper);color:var(--paper-ink);border-radius:5px;padding:5px 8px 5px 8px;max-width:210px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-left:4px solid #b9ad97;line-height:1.2;touch-action:manipulation}
@@ -124,13 +124,13 @@ input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:v
   <div class="row"><span class="msg" id="cmsg"></span><button id="cp" class="primary" type="button">Copier</button><button id="cl" type="button">Fermer</button></div>
 </div></div>
 
-<script src="../shim.js?v=202612272324"></script>
+<script src="../shim.js?v=202612272342"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-<link rel="stylesheet" href="../theme.css?v=202612272324">
-<script src="../catalog.js?v=202612272324"></script>
+<link rel="stylesheet" href="../theme.css?v=202612272342">
+<script src="../catalog.js?v=202612272342"></script>
 <script>
 if(typeof FILMS==='undefined'){document.body.textContent='Catalogue introuvable (catalog.js). Recharge la page.';throw new Error('catalog')}
-const TIERS=[["Tout de suite","#ffffff"],["Très envie","#e4e4e4"],["Envie","#cbcbcb"],["Plutôt envie","#b2b2b2"],["Curieuse","#999999"],["Neutre","#808080"],["Plus tard","#676767"],["Un jour","#505050"],["Peu envie","#3a3a3a"],["Tout au fond","#262626"]];
+const TIERS=[["Tout de suite","#c8553d"],["Très envie","#d9803f"],["Envie","#dba94a"],["Plutôt envie","#b3b04d"],["Curieuse","#7fae6a"],["Neutre","#58a39a"],["Plus tard","#4f8fb5"],["Un jour","#6a7bb8"],["Peu envie","#8a71a8"],["Tout au fond","#6e6a78"]];
 const $=s=>document.querySelector(s);
 const byId=new Map(), chips=new Map();
 let sel=null, lastDrag=0, auto=true, ready=false, dbh=null, stamp=0, timer=null;
@@ -267,7 +267,6 @@ $('#q').addEventListener('input',e=>{
   const v=e.target.value.trim().toLowerCase();
   pool.querySelectorAll('.chip').forEach(c=>c.classList.toggle('hide',!!v&&!c.dataset.q.includes(v)));
 });
-$('#big').addEventListener('click',()=>{const w=$('#poolwrap');w.classList.toggle('big');$('#big').textContent=w.classList.contains('big')?'Réduire':'Agrandir'});
 
 function exportText(){
   let n=0;const out=[];
@@ -313,6 +312,6 @@ counts();bar();
   }catch(e){$('#save').textContent='Enregistré sur cet appareil'}
 })();
 </script>
-<script src="../programme.js?v=202612272324"></script>
+<script src="../programme.js?v=202612272342"></script>
 </body>
 </html>
