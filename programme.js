@@ -691,6 +691,134 @@ function filmTags(f){
   return t;
 }
 function metaLine(f){return f[2]+' · '+f[3]+' · '+(f[8]?fmtDur(f[8]):'durée à vérifier')+(f[5]?' · 2 séances':'')}
+/* ---------- affiches (TMDB) ---------- */
+let posters={},tmdbKey='',posterErr='';
+try{tmdbKey=localStorage.getItem('tmdb-key')||'';posters=JSON.parse(localStorage.getItem('posters-v1')||'{}')||{}}catch(e){}
+const IMG='https://image.tmdb.org/t/p/';
+function savePosters(){try{localStorage.setItem('posters-v1',JSON.stringify(posters))}catch(e){}}
+function tmdbFetch(path,params){
+  const u=new URL('https://api.themoviedb.org/3'+path);
+  Object.entries(params||{}).forEach(([k,v])=>u.searchParams.set(k,v));
+  const o={};
+  if(tmdbKey.length>40)o.headers={Authorization:'Bearer '+tmdbKey,accept:'application/json'};else u.searchParams.set('api_key',tmdbKey);
+  return fetch(u,o).then(r=>{if(r.status===401)throw new Error('401');if(!r.ok)throw new Error('http '+r.status);return r.json()});
+}
+async function findPoster(f){
+  const year=f[3];
+  const q=f[1].replace(/\s*\([^)]*\)\s*/g,' ').trim();
+  const tries=[{query:q,year,language:'fr-FR'},{query:q,language:'fr-FR'},{query:q,year,language:'en-US'},{query:q,language:'en-US'}];
+  for(const t of tries){
+    const r=await tmdbFetch('/search/movie',Object.assign({include_adult:'false'},t));
+    const ok=(r.results||[]).filter(x=>x.poster_path&&x.release_date&&Math.abs(+x.release_date.slice(0,4)-year)<=1);
+    if(ok.length)return {p:ok[0].poster_path,t:ok[0].id};
+  }
+  return null;
+}
+const pq=[],pBusy=new Set();let pRun=0;
+function wantPoster(f,cb){
+  if(!tmdbKey||posters[f[0]]||pBusy.has(f[0]))return;
+  pBusy.add(f[0]);pq.push({f,cb});pump();
+}
+function pump(){
+  while(pRun<3&&pq.length){
+    const j=pq.shift();pRun++;
+    (async()=>{
+      try{const r=await findPoster(j.f);posters[j.f[0]]=r||{n:1};savePosters();posterErr='';j.cb&&j.cb()}
+      catch(e){if(String(e.message)==='401'){posterErr='La clé TMDB est refusée. Vérifie-la ou colles-en une autre.';pq.length=0;pBusy.clear()}else posterErr='TMDB ne répond pas pour le moment.'}
+      pBusy.delete(j.f[0]);pRun--;pump();
+    })();
+  }
+}
+function posterEl(f,big){
+  const box=h('div',{class:'p-poster'});
+  const fill=()=>{
+    const e=posters[f[0]];box.textContent='';
+    if(e&&e.p){const im=h('img',{src:IMG+(big?'w500':'w342')+e.p,alt:'Affiche de '+f[1],loading:'lazy'});im.onerror=()=>{box.textContent='';box.append(ph())};box.append(im)}
+    else box.append(ph());
+  };
+  const ph=()=>h('div',{class:'p-ph'},h('b',null,f[1]),h('span',null,f[3]));
+  fill();
+  if(!(posters[f[0]])&&tmdbKey){
+    box._f=f;box._fill=fill;
+    if(window.IntersectionObserver){posterObs().observe(box)}else wantPoster(f,fill);
+  }
+  return box;
+}
+let _pobs=null;
+function posterObs(){
+  if(!_pobs)_pobs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){_pobs.unobserve(en.target);wantPoster(en.target._f,en.target._fill)}}),{rootMargin:'300px'});
+  return _pobs;
+}
+function posterBar(){
+  const bar=h('div',{class:'p-panel',style:'margin:8px 0'});
+  const found=()=>FILMS.filter(f=>posters[f[0]]&&posters[f[0]].p).length;
+  const lost=()=>FILMS.filter(f=>posters[f[0]]&&posters[f[0]].n).length;
+  const credit=h('div',{class:'p-mute',style:'margin-top:8px;font-size:11px'},'Affiches : TMDB. Ce site utilise l’API TMDB mais n’est ni approuvé ni certifié par TMDB.');
+  if(!tmdbKey){
+    const inp=h('input',{type:'password',placeholder:'Clé API TMDB',autocomplete:'off','aria-label':'Clé API TMDB'});
+    bar.append(h('div',null,'Pour afficher les affiches, colle ta clé gratuite TMDB (themoviedb.org → Paramètres → API). Elle reste sur cet appareil.'),
+      h('div',{class:'p-row',style:'margin-top:8px'},inp,h('button',{type:'button',class:'primary',onclick:()=>{const k=inp.value.trim();if(k.length<20)return;tmdbKey=k;try{localStorage.setItem('tmdb-key',k)}catch(e){}render()}},'Activer')),credit);
+    return bar;
+  }
+  const stat=h('span',null);
+  const upd=()=>{stat.textContent='Affiches : '+found()+' trouvées sur '+FILMS.length+(lost()?' ('+lost()+' introuvables)':'')+(posterErr?' — '+posterErr:'')};
+  upd();
+  const go=h('button',{type:'button',class:'primary',onclick:()=>{
+    go.disabled=true;go.textContent='Récupération…';
+    const todo=FILMS.filter(f=>!posters[f[0]]);
+    let n=0;const done=()=>{n++;upd();if(n>=todo.length||posterErr){go.textContent='Terminé';renderList()}};
+    if(!todo.length){go.textContent='Tout est récupéré';return}
+    todo.forEach(f=>wantPoster(f,done));
+  }},'Tout récupérer maintenant');
+  bar.append(stat,h('div',{class:'p-row',style:'margin-top:8px'},go,
+    h('button',{type:'button',onclick:()=>{FILMS.forEach(f=>{if(posters[f[0]]&&posters[f[0]].n)delete posters[f[0]]});savePosters();render()}},'Réessayer les introuvables'),
+    h('button',{type:'button',onclick:()=>{tmdbKey='';try{localStorage.removeItem('tmdb-key')}catch(e){}render()}},'Changer la clé')),credit);
+  return bar;
+}
+function openDetail(f){
+  const st=filmState(f[0]);
+  const dlg=$('#p-dlg'),box=dlg.querySelector('.box');box.textContent='';box.append=(...k)=>Element.prototype.append.apply(box,k.filter(x=>x!=null&&x!==false));
+  const cs=castOf(f[0]);
+  const idIn=h('input',{type:'text',placeholder:'Numéro ou lien TMDB',inputmode:'text'});
+  const fixMsg=h('div',{class:'p-mute'});
+  box.append(h('div',{class:'p-dposter'},posterEl(f,true)),
+    h('h3',null,f[1]),h('div',{class:'p-mute'},metaLine(f)),
+    cs.length&&cs[0]!=='Collectif'?h('div',{class:'p-mute'},'Avec '+cs.join(', ')):null,
+    courOf(f[0]).length?h('div',{class:'p-mute'},courOf(f[0]).map(k=>COURL[k]).filter(Boolean).join(', ')):null,
+    h('div',null,filmTags(f),moodTags(f)),
+    h('div',{style:'font-size:14px;line-height:1.5'},f[7]||'Pas de fiche pour ce film.'),
+    h('div',{class:'p-row'},
+      h('button',{type:'button',class:'primary',onclick:()=>{dlg.classList.remove('on');openDlg(f)}},target?('Choisir pour le '+dayLabel(target.day)):'Programmer…'),
+      st.seen?h('button',{type:'button',onclick:()=>{dlg.classList.remove('on');unmarkSeen(f[0])}},'Pas vu'):h('button',{type:'button',onclick:()=>{dlg.classList.remove('on');openSeenDlg(f)}},'Vu ✓'),
+      h('span',{class:'p-sp'}),h('button',{type:'button',onclick:()=>dlg.classList.remove('on')},'Fermer')),
+    tmdbKey?h('details',null,h('summary',{class:'p-mute'},'Ce n’est pas la bonne affiche ?'),
+      h('div',{class:'p-mute',style:'margin:6px 0'},'Cherche le film sur themoviedb.org et colle ici son numéro ou son adresse.'),
+      h('div',{class:'p-row'},idIn,h('button',{type:'button',onclick:async()=>{
+        const m=/(\d{2,9})/.exec(idIn.value);if(!m)return;
+        try{const r=await tmdbFetch('/movie/'+m[1],{language:'fr-FR'});if(!r.poster_path){fixMsg.textContent='Ce film n’a pas d’affiche sur TMDB.';return}
+          posters[f[0]]={p:r.poster_path,t:r.id};savePosters();fixMsg.textContent='Affiche remplacée : '+r.title;render();openDetail(f)}
+        catch(e){fixMsg.textContent='Introuvable.'}
+      }},'Utiliser')),fixMsg):null);
+  dlg.classList.add('on');
+}
+function filmTile(f){
+  const st=filmState(f[0]);
+  const cs=castOf(f[0]);
+  const poster=posterEl(f,false);
+  poster.onclick=()=>openDetail(f);
+  const acts=h('div',{class:'acts'},
+    h('button',{type:'button',class:'primary',onclick:()=>openDlg(f)},target?'Choisir':'Programmer…'),
+    st.seen?h('button',{type:'button',onclick:()=>unmarkSeen(f[0])},'Pas vu'):h('button',{type:'button',onclick:()=>openSeenDlg(f)},'Vu ✓'));
+  return h('div',{class:'p-tile'+(f[4]?' doc':'')+(st.seen?' seen':'')},
+    h('div',{class:'p-pw'},poster,st.seen?h('span',{class:'p-badge'},'✓'):null),
+    h('div',{class:'p-info'},
+      h('div',{class:'tt',onclick:()=>openDetail(f)},f[1]),
+      h('div',{class:'mm'},f[2]+' · '+f[3]),
+      h('div',{class:'mm'},(f[8]?fmtDur(f[8]):'durée ?')+(f[5]?' · 2 séances':'')),
+      cs.length&&cs[0]!=='Collectif'?h('div',{class:'mm'},cs.slice(0,3).join(', ')):null,
+      h('div',{class:'tags'},filmTags(f)),
+      acts));
+}
 function filmCard(f,opt){
   opt=opt||{};
   const st=filmState(f[0]);
@@ -947,7 +1075,7 @@ function renderCatalog(){
   const moods=h('div',{class:'p-moods'});
   MOOD_KEYS.forEach(k=>moods.append(h('button',{type:'button',class:'p-mood'+(filt.moods.has(k)?' on':''),onclick:()=>{filt.moods.has(k)?filt.moods.delete(k):filt.moods.add(k);filt.max=60;renderKeepFocus()}},MOOD_LABELS[k])));
   root.append(h('h2',null,'Catalogue'),moods);
-  const q=h('input',{type:'search',id:'p-q',placeholder:'Chercher un titre, un cinéaste…',value:filt.q,oninput:e=>{filt.q=e.target.value;filt.max=60;clearTimeout(q._t);q._t=setTimeout(renderList,150)}});
+  const q=h('input',{type:'search',id:'p-q',style:'grid-column:1/-1',placeholder:'Chercher un titre, un cinéaste…',value:filt.q,oninput:e=>{filt.q=e.target.value;filt.max=60;clearTimeout(q._t);q._t=setTimeout(renderList,150)}});
   const tierOpts=[['','Tous les rangs'],...TIER_NAMES.map((n,i)=>[i,(i+1)+' · '+n]),['none','Non classés']];
   const filters=h('div',{class:'p-filters'},q,
     sel('État',[['todo','À voir ou programmé'],['free','À voir, non programmé'],['sched','Programmé'],['seen','Déjà vus'],['all','Tous']],filt.st,v=>{filt.st=v;filt.max=60;renderList()}),
@@ -959,16 +1087,16 @@ function renderCatalog(){
     h('input',{type:'text',list:'p-dl-act',placeholder:'Acteur, actrice',value:filt.act,'aria-label':'Acteur vedette',oninput:e=>{filt.act=e.target.value;filt.max=60;clearTimeout(q._t3);q._t3=setTimeout(renderList,200)}}),
     sel('Genre',[['','Fiction et docs'],['fiction','Fiction'],['doc','Documentaires']],filt.kind,v=>{filt.kind=v;filt.max=60;renderList()}),
     sel('Tri',[['rank','Par classement'],['dur','Par durée'],['year','Par année'],['title','Par titre']],filt.sort,v=>{filt.sort=v;renderList()}));
-  root.append(filters,h('div',{id:'p-count',class:'p-mute',style:'margin:4px 0 8px'}),h('div',{id:'p-list'}));
+  root.append(filters,posterBar(),h('div',{id:'p-count',class:'p-mute',style:'margin:4px 0 8px'}),h('div',{id:'p-list',class:'p-grid'}));
   return root;
 }
 function renderKeepFocus(){render()}
 function renderList(){
   const L=visibleFilms();const box=$('#p-list');if(!box)return;box.textContent='';
   const cnt=$('#p-count');if(cnt)cnt.textContent=L.length+' film'+(L.length>1?'s':'');
-  L.slice(0,filt.max).forEach(f=>box.append(filmCard(f)));
-  if(L.length>filt.max)box.append(h('button',{type:'button',onclick:()=>{filt.max+=60;renderList()}},'Afficher plus ('+(L.length-filt.max)+')'));
-  if(!L.length)box.append(h('div',{class:'p-mute'},'Aucun film avec ces filtres.'));
+  L.slice(0,filt.max).forEach(f=>box.append(filmTile(f)));
+  if(L.length>filt.max)box.append(h('button',{type:'button',style:'grid-column:1/-1',onclick:()=>{filt.max+=60;renderList()}},'Afficher plus ('+(L.length-filt.max)+')'));
+  if(!L.length)box.append(h('div',{class:'p-mute',style:'grid-column:1/-1'},'Aucun film avec ces filtres.'));
 }
 
 /* ---------- onglet « Calendrier » ---------- */
@@ -1028,7 +1156,7 @@ function backupData(){
   const tl=window.__tlState?window.__tlState():null;
   const months=[...new Set(Object.keys(plan).map(d=>d.slice(0,7)))].sort();
   const planning={};months.forEach(mk=>{planning[mk]=monthDoc(mk)});
-  return {kind:'cine-backup',v:1,at:Date.now(),tierlist:tl?{tiers:tl.tiers.map(a=>a.join(',')),n:tl.n}:null,planning};
+  return {kind:'cine-backup',v:1,at:Date.now(),tierlist:tl?{tiers:tl.tiers.map(a=>a.join(',')),n:tl.n}:null,planning,posters};
 }
 function backupPanel(out){
   const msg=h('div',{class:'p-mute',style:'margin-top:8px'});
@@ -1056,6 +1184,7 @@ async function restoreBackup(d,msg){
     for(const mk of Object.keys(d.planning))await db.doc('planning/'+mk).set(d.planning[mk]);
     for(const mk of old)if(!d.planning[mk])await db.doc('planning/'+mk).set({nights:{},v:1});
     if(d.tierlist)await db.doc('tierlist/state').set({tiers:d.tierlist.tiers,n:d.tierlist.n,at:Date.now()});
+    try{if(d.posters&&Object.keys(d.posters).length)localStorage.setItem('posters-v1',JSON.stringify(Object.assign({},posters,d.posters)))}catch(e){}
     try{localStorage.removeItem('tierlist-v1');localStorage.removeItem('planning-v1')}catch(e){}
     msg.textContent='C’est restauré. Rechargement…';
     setTimeout(()=>location.reload(),600);
