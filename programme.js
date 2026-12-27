@@ -1174,7 +1174,14 @@ function backupPanel(out){
       h('div',{class:'p-mute'},'Un fichier avec ton classement et ton planning (films vus compris). Utile pour garder une copie ou passer d’un appareil à l’autre.'),
       h('div',{class:'p-row',style:'margin-top:10px'},
         h('button',{type:'button',onclick:()=>saveFile('cinema-sauvegarde-'+today()+'.json',JSON.stringify(backupData()),out)},'Télécharger une sauvegarde'),
-        h('button',{type:'button',onclick:()=>file.click()},'Restaurer depuis un fichier'),file),msg));
+        h('button',{type:'button',onclick:()=>file.click()},'Restaurer depuis un fichier'),
+        h('button',{type:'button',onclick:async()=>{
+          try{const r=await fetch('seed.json',{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json();
+            if(!d||d.kind!=='cine-backup')throw 0;
+            msg.textContent='';msg.append(h('div',null,'Données du site, version du '+new Date(d.at).toLocaleString('fr-FR')+'. Elles remplaceront ce qui est enregistré ici.'),
+              h('button',{type:'button',class:'primary',style:'margin-top:6px',onclick:()=>restoreBackup(d,msg)},'Remplacer mes données par celles du site'))}
+          catch(e){msg.textContent='Pas de données publiées sur le site.'}
+        }},'Charger les données du site'),file),msg));
 }
 async function restoreBackup(d,msg){
   if(!db){msg.textContent='Base indisponible, réessaie.';return}
@@ -1245,6 +1252,7 @@ async function start(){
   try{
     db=await claude.use('db');
   }catch(e){db=null}
+  try{posters=Object.assign(JSON.parse(localStorage.getItem('posters-v1')||'{}'),posters)}catch(e){}
   if(!db){
     clearTimeout(t);
     try{const l=JSON.parse(localStorage.getItem('planning-v1')||'null');if(l)plan=l}catch(e){}

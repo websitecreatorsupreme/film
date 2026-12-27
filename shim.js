@@ -6,6 +6,18 @@
   let store={};
   try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
   const subs=[];
+  /* première ouverture sur cet appareil : on part des données du dépôt (seed.json) */
+  const seeding=(async()=>{
+    if(Object.keys(store).length)return;
+    try{
+      const r=await fetch('seed.json',{cache:'no-cache'});if(!r.ok)return;
+      const d=await r.json();if(!d||d.kind!=='cine-backup')return;
+      Object.keys(d.planning||{}).forEach(k=>{store['planning/'+k]=d.planning[k]});
+      if(d.tierlist)store['tierlist/state']={tiers:d.tierlist.tiers,n:d.tierlist.n,at:Date.now()};
+      if(d.posters&&!localStorage.getItem('posters-v1'))localStorage.setItem('posters-v1',JSON.stringify(d.posters));
+      persist();
+    }catch(e){}
+  })();
   const persist=()=>{localStorage.setItem(KEY,JSON.stringify(store))};
   const copy=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
   const mk=(path)=>{const d=store[path];return {id:path.split('/').pop(),exists:d!==undefined,data:()=>copy(d),metadata:{fromCache:false,hasPendingWrites:false}}};
@@ -26,5 +38,5 @@
     setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},2000);
     return {status:'saved'};
   }};
-  window.claude={use:async n=>{if(n==='db')return db;if(n==='downloads')return downloads;throw new Error('indisponible')}};
+  window.claude={use:async n=>{if(n==='db'){await seeding;return db}if(n==='downloads')return downloads;throw new Error('indisponible')}};
 })();
