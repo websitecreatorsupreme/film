@@ -801,6 +801,7 @@ function openDetail(f){
       }},'Utiliser')),fixMsg):null);
   dlg.classList.add('on');
 }
+function miniPoster(f){const e=posterEl(f,false);e.onclick=()=>openDetail(f);return e}
 function filmTile(f){
   const st=filmState(f[0]);
   const cs=castOf(f[0]);
@@ -964,7 +965,7 @@ function renderNight(day,compact){
       const withCast=f?[cs.length&&cs[0]!=='Collectif'?'Avec '+cs.join(', '):'',courOf(f[0]).map(k=>COURL[k]).filter(Boolean).join(', ')].filter(Boolean).join(' · '):'';
       const nt=f?h('div',{class:'p-nt'+(compact?' hide':'')},f[7]||'Pas de fiche pour ce film.'):null;
       wrap.append(h('div',{class:'p-it'+(it.seen?' seen':'')},
-        h('div',{class:'tm'},fmtMin(x.s)+'–'+fmtMin(x.e)),
+        h('div',{class:'tm'},h('div',null,fmtMin(x.s)+'–'+fmtMin(x.e)),f?miniPoster(f):null),
         h('div',{class:'bd'},h('div',{class:'tt',style:compact?'cursor:pointer':null,onclick:compact&&f?()=>nt.classList.toggle('hide'):null},itemTitle(it)),h('div',{class:'p-mute'},itemSub(it)),
           f&&withCast?h('div',{class:'p-mute'},withCast):null,
           f?h('div',null,filmTags(f),moodTags(f)):null,nt,acts)));

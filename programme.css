@@ -69,7 +69,7 @@ body.v-programme #prog{display:flex}
 #p-toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#2a2231;border:1px solid var(--accent);border-radius:8px;padding:8px 12px;display:none;gap:10px;align-items:center;z-index:70;font-size:13px;max-width:calc(100vw - 24px)}
 #p-toast.on{display:flex}
 .p-out{width:100%;min-height:200px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;font:12px/1.4 monospace}
-@media (max-width:520px){.p-it .tm{width:58px}}
+@media (max-width:520px){.p-it .tm{width:68px}}
 .p-filters input[type=search]{grid-column:1/-1}
 
 .p-night.p-today{border-color:var(--accent,#e8b84b);box-shadow:0 0 0 1px var(--accent,#e8b84b) inset}
@@ -96,3 +96,7 @@ body.v-programme #prog{display:flex}
 .p-dposter{width:min(220px,60%);margin:0 auto}
 .p-dposter .p-poster{border-radius:6px;cursor:default}
 #p-dlg summary{cursor:pointer}
+.p-it .tm .p-poster{width:100%;margin-top:8px;border-radius:5px}
+.p-it .tm .p-ph{font-size:11px;padding:4px;gap:2px}
+.p-it .tm .p-ph span{display:none}
+.p-it.seen .tm .p-poster{opacity:.45}
