@@ -324,3 +324,6 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-cal:not(.today):hover,.p-cal:not(.today).open{background:transparent;border-color:rgba(255,255,255,.2)}
 .p-cal:not(.today)+.p-calx .p-night{background:transparent;border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:none;backdrop-filter:none}
 .p-cal:not(.today)+.p-calx{margin-top:6px}
+/* soirée du jour : bordures de la couleur des séparateurs */
+.p-cal.today,.p-cal.today+.p-calx .p-night{border-color:var(--line)}
+.p-cal.today:hover{border-color:var(--line)}
