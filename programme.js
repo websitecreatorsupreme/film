@@ -78,7 +78,9 @@ function readTierState(){
   }
   return s;
 }
+let planVer=0;   // incrémenté à chaque changement du planning ou du classement (sert au cache de icsSig)
 function computeRanks(){
+  planVer++;
   const s=readTierState();const m=new Map();
   if(!s||!s.tiers){ranks=m;return}
   let pos=0;
@@ -140,6 +142,7 @@ function monthDoc(mk){
   return {nights,v:1};
 }
 function touch(day){
+  planVer++;
   dirty.add(day.slice(0,7));
   try{localStorage.setItem('planning-v1',JSON.stringify(plan))}catch(e){}
   status(db?'Enregistrement…':'Enregistré sur cet appareil seulement');
@@ -700,6 +703,16 @@ function buildEvents(filterFn){
   });
   return evs;
 }
+/* signature du calendrier tel qu'il serait exporté (sans les horodatages) : sert à savoir si un export est à jour */
+let sigCache={v:-1,s:''};
+function icsSig(){
+  if(sigCache.v===planVer)return sigCache.s;
+  const t=buildEvents().map(e=>e.text.replace(/DTSTAMP:[^\r\n]*\r?\n/,'').replace(/SEQUENCE:[^\r\n]*\r?\n/,'')).join('|');
+  let a=5381,b=52711;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=((a<<5)+a)^c;b=((b<<5)+b)^c}
+  sigCache={v:planVer,s:(a>>>0).toString(36)+(b>>>0).toString(36)+t.length};
+  return sigCache.s;
+}
+const icsDone=()=>{try{return localStorage.getItem('ics-exported')||''}catch(e){return ''}};
 function wrapCal(evs,calName){
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Programme cinema//site//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+(calName||'Programme cinéma')].concat(evs.map(e=>e.text),['END:VCALENDAR']).join('\r\n')+'\r\n';
 }
@@ -707,12 +720,13 @@ async function saveFile(name,text,msgEl){
   let dl=null;
   try{dl=await claude.use('downloads')}catch(e){}
   if(dl){
-    try{await dl.save({filename:name,data:text});msgEl.textContent='Fichier « '+name+' » enregistré.';return}
+    try{await dl.save({filename:name,data:text});msgEl.textContent='Fichier « '+name+' » enregistré.';return true}
     catch(e){
-      if(e&&e.code==='declined'){msgEl.textContent='Téléchargement annulé.';return}
+      if(e&&e.code==='declined'){msgEl.textContent='Téléchargement annulé.';return false}
     }
   }
   showOutput(name,text,msgEl);
+  return false;
 }
 function showOutput(name,text,msgEl){
   msgEl.textContent='';
@@ -1588,7 +1602,7 @@ function renderCal(){
     h('b',{id:'p-year',class:'p-year'},first.slice(0,4)),
     h('button',{type:'button',class:'p-soft p-todaybtn',onclick:()=>{calScroll();updateYear()}},'Aujourd’hui'),h('span',{class:'p-sp'}),
     h('button',{type:'button',class:'p-soft',onclick:()=>{const q=()=>{const e=body()&&body().querySelector('.p-cal.today');return e?e.getBoundingClientRect().top:null};const t0=q();if(calAll){calAll=false;calOpen=null;calHide.clear()}else{calAll=true;calHide.clear()}render();const t1=q();if(t0!=null&&t1!=null)body().scrollTop+=t1-t0}},calAll?'Tout replier':'Tout déplier'),
-    h('div',{class:'p-calact'},h('button',{type:'button',onclick:openSync},'Synchroniser'),h('button',{type:'button',onclick:openBackup},'Sauvegarde'),MPA?h('button',{type:'button',onclick:openPublish},'Publier',ghDirty()?h('span',{class:'p-dot'}):null):null,h('button',{type:'button',class:'primary',onclick:openExport},'Exporter'))));
+    h('div',{class:'p-calact'},h('button',{type:'button',onclick:openSync},'Synchroniser'),h('button',{type:'button',onclick:openBackup},'Sauvegarde'),MPA?h('button',{type:'button',onclick:openPublish},'Publier',ghDirty()?h('span',{class:'p-dot'}):null):null,h('button',{type:'button',class:icsDone()===icsSig()?'':'primary',onclick:openExport},'Exporter'))));
   const list=h('div');
   for(let day=s;day<=e;day=addDays(day,1)){
     const n=plan[day];
@@ -1638,7 +1652,7 @@ function renderExport(){
       h('div',null,evs.length+' séances, dont '+seen+' déjà vues : elles restent toutes dans le fichier.'),
       h('div',{class:'p-mute',style:'margin-top:6px'},'Pour importer sans doublons : dans Calendrier, supprime d’abord l’ancien calendrier « films », puis ouvre ce fichier. N’importe jamais deux versions ensemble.'),
       h('div',{class:'p-row',style:'margin-top:10px'},
-        h('button',{type:'button',class:'primary',onclick:()=>saveFile('programme-cinema.ics',wrapCal(buildEvents()),out)},'Télécharger tout le programme (.ics)'))),
+        h('button',{type:'button',class:'primary',onclick:async()=>{const ok=await saveFile('programme-cinema.ics',wrapCal(buildEvents()),out);if(ok){try{localStorage.setItem('ics-exported',icsSig())}catch(e){}}if(ok&&currentPage()==='programmation'&&tab==='cal')render()}},'Télécharger tout le programme (.ics)'))),
     h('div',{style:'margin-top:12px'},out));
   return root;
 }
@@ -1885,7 +1899,7 @@ function applySnapshot(snap){
     const data=d.data();if(!data||!data.nights)return;
     Object.keys(data.nights).forEach(day=>{const n=data.nights[day];if(n&&Array.isArray(n.items))np[day]=JSON.parse(JSON.stringify(n))});
   });
-  plan=np;
+  plan=np;planVer++;
 }
 let started=false;
 async function start(){
@@ -1893,7 +1907,7 @@ async function start(){
   computeRanks();render();
   const t=setTimeout(()=>{if(!loaded){
     // base indisponible : on retombe sur la copie de cet appareil
-    try{const l=JSON.parse(localStorage.getItem('planning-v1')||'null');if(l){plan=l}}catch(e){}
+    try{const l=JSON.parse(localStorage.getItem('planning-v1')||'null');if(l){plan=l;planVer++}}catch(e){}
     if(Object.keys(plan).length){loaded=true;status('Hors ligne : copie de cet appareil');}else failed=true;
     render();
   }},14000);
@@ -1904,7 +1918,7 @@ async function start(){
   try{posters=Object.assign(JSON.parse(localStorage.getItem('posters-v1')||'{}'),posters)}catch(e){}
   if(!db){
     clearTimeout(t);
-    try{const l=JSON.parse(localStorage.getItem('planning-v1')||'null');if(l)plan=l}catch(e){}
+    try{const l=JSON.parse(localStorage.getItem('planning-v1')||'null');if(l){plan=l;planVer++}}catch(e){}
     loaded=Object.keys(plan).length>0;failed=!loaded;status('Base indisponible');render();return;
   }
   let first=true;
