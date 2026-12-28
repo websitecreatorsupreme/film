@@ -104,6 +104,7 @@ function layout(day){
       out.push({it,i,s,e,day});cur=e+BREAK;
     }else{
       const f=byId.get(it.f);const d=filmDur(f,it.p);
+      if(it.g)cur+=it.g;
       out.push({it,i,s:cur,e:cur+d,day});cur+=d+BREAK;
     }
   });
@@ -261,7 +262,7 @@ function swapInNight(day,it,dir){
   mutate('Ordre modifié',t=>{
     const n=plan[day];const i=n.items.indexOf(it),j=i+dir;
     if(j<0||j>=n.items.length)return;
-    n.items.splice(i,1);n.items.splice(j,0,it);t.add(day);
+    n.items.splice(i,1);n.items.splice(j,0,it);n.items.forEach(x=>{delete x.g});t.add(day);
   },[day]);
 }
 /* ↑ ↓ : échange le film avec le précédent / le suivant du programme (même s'il est un autre soir) et recale la suite. */
@@ -321,6 +322,22 @@ function toggleLock(day){
 function setT0(day,v){
   if(!/^\d\d:\d\d$/.test(v))return;
   mutate('Heure de début modifiée',t=>{plan[day].t0=v;t.add(day)},[day]);
+}
+/* change l'horaire de début d'un film ; les suivants s'enchaînent derrière */
+function setStart(day,it,i,v){
+  const n=plan[day];if(!n||!/^\d\d:\d\d$/.test(v))return;
+  if(i===0){mutate('Horaire modifié',t=>{n.t0=v;delete it.g;t.add(day)},[day]);return}
+  const L=layout(day),prev=L[i-1];if(!prev)return;
+  const min=prev.e+BREAK,gap=toMin(v)-min;
+  if(gap<0){toast('Pas avant la fin du film précédent ('+fmtMin(min)+').');render();return}
+  mutate('Horaire modifié',t=>{if(gap)it.g=gap;else delete it.g;t.add(day)},[day]);
+}
+function timeCell(day,x,active){
+  const txt=fmtMin(x.s)+' – '+fmtMin(x.e);
+  if(!active||x.it.raw)return h('div',{class:'p-time'},txt);
+  const hm=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+  const inp=h('input',{type:'time',class:'p-tpick',value:hm(x.s),'aria-label':'Changer l’horaire',onclick:()=>{try{inp.showPicker()}catch(e){}},onchange:e=>setStart(day,x.it,x.i,e.target.value)});
+  return h('div',{class:'p-time p-timeedit',title:'Changer l’horaire'},txt,inp);
 }
 function addFree(day,titleTxt,start,end){
   mutate('Séance ajoutée',t=>{
@@ -988,8 +1005,9 @@ function renderNight(day,active){
     onclick:e=>{if(active)return;if(e.target.closest('button,input,select,a,label,textarea,.p-poster'))return;selectNight(day,wrap)}});
   wrap.append(h('div',{class:'p-row p-nhead'},
     h('b',{class:'p-nd'},dayLabel(day,true)+(day===today()?' (ce soir)':'')),
-    h('span',{class:'p-sp'}),
-    active&&n?h('span',{class:'p-row',style:'flex-wrap:nowrap'},h('label',{class:'p-mute',for:'p-t0-'+day},'Début'),h('input',{type:'time',id:'p-t0-'+day,value:n.t0||DEFAULT_T0,onchange:e=>setT0(day,e.target.value)})):null));
+    active&&n&&n.items.length?h('div',{class:'p-ctlr'},
+      lockButton(day,n),
+      h('button',{type:'button',class:'p-soft',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'Décaler (+1 jour)')):null));
   if(active){
     const ctl=h('div',{class:'p-ctl'});
     if(!isPast&&day===today()){
@@ -998,9 +1016,6 @@ function renderNight(day,active){
       [[null,'Auto'],[0,'0'],[1,'1'],[2,'2'],[3,'3']].forEach(([v,l])=>seg.append(h('button',{type:'button',class:'p-mood'+(cur===v?' on':''),'aria-pressed':cur===v?'true':'false',onclick:()=>{if(cur!==v)setCap(day,v)}},l)));
       ctl.append(seg);
     }
-    if(n&&n.items.length)ctl.append(h('div',{class:'p-ctlr'},
-      lockButton(day,n),
-      h('button',{type:'button',class:'p-soft',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'Décaler (+1 jour)')));
     if(ctl.childNodes.length)wrap.append(ctl);
   }
   if(!n||!n.items.length){
@@ -1023,9 +1038,9 @@ function renderNight(day,active){
         if(f){nt=h('div',{class:'p-nt'},f[7]||'Pas de fiche pour ce film.');tags=h('div',{class:'p-tg'},nightTags(f))}
       }
       wrap.append(h('div',{class:'p-it film'+(it.seen?' seen':'')},
-        f?h('div',{class:'pc'},h('div',{class:'p-time'},fmtMin(x.s)+' – '+fmtMin(x.e)),miniPoster(f)):null,
+        f?h('div',{class:'pc'},timeCell(day,x,active),miniPoster(f)):null,
         h('div',{class:'bd'},
-          f?null:h('div',{class:'p-time'},fmtMin(x.s)+' – '+fmtMin(x.e)),
+          f?null:timeCell(day,x,active),
           h('div',{class:'tt'},itemTitle(it)),
           h('div',{class:'p-mute'},itemSub(it)),
           f&&withCast?h('div',{class:'p-mute'},withCast):null,
