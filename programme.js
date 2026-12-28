@@ -1181,7 +1181,7 @@ function jumpTo(day){curDay=day;render();scrollToNight(day,false)}
 function renderTonight(){
   const root=h('div');
   const start=curDay<today()?curDay:today();
-  const bar=h('div',{class:'p-sticky p-row'},
+  const bar=h('div',{class:'p-sticky p-opaque p-row'},
     h('input',{type:'date',value:curDay,min:start,id:'p-cd','aria-label':'Aller à une date',onchange:e=>{const v=e.target.value;if(/^\d{4}-\d\d-\d\d$/.test(v)&&v>=start)jumpTo(v)}}),
     h('button',{type:'button',onclick:()=>jumpTo(today())},'Aujourd’hui'));
   root.append(bar);
@@ -1239,17 +1239,17 @@ function openFilters(F,onChange){
   dlg.classList.add('on');
 }
 function renderCatalog(){
-  const root=h('div',{style:'padding-top:16px'});
+  const root=h('div',{style:target?'padding-top:16px':''});
   if(target){
     root.append(h('div',{class:'p-panel p-warn p-row'},
       h('span',null,target.replace?'Choisis le film qui remplace le précédent, pour le '+dayLabel(target.day,true)+'.':'Choisis un film pour le '+dayLabel(target.day,true)+'.'),
       h('span',{class:'p-sp'}),h('button',{type:'button',onclick:()=>{target=null;render()}},'Annuler')));
   }
-  const q=h('input',{type:'search',id:'p-q',placeholder:'Chercher un titre, un cinéaste…',value:filt.q,'aria-label':'Chercher',oninput:e=>{filt.q=e.target.value;clearTimeout(q._t);q._t=setTimeout(renderList,150)}});
+  const q=h('input',{type:'search',id:'p-q',placeholder:'Chercher…',value:filt.q,'aria-label':'Chercher',oninput:e=>{filt.q=e.target.value;clearTimeout(q._t);q._t=setTimeout(renderList,150)}});
   const fb=h('button',{type:'button',id:'p-fb',onclick:()=>openFilters(filt,()=>{renderList();const b=$('#p-fb');if(b)b.textContent=filtLabel()})},filtLabel());
   root.append(
-    h('div',{class:'p-row p-bar'},q,fb,h('button',{type:'button',onclick:()=>openPosters()},'Affiches')),
-    h('div',{id:'p-count',class:'p-mute',style:'margin:8px 0'}),h('div',{id:'p-list',class:'p-grid'}));
+    h('div',{class:'p-sticky p-opaque p-row p-bar p-catbar'},q,h('b',{id:'p-count',class:'p-count'}),fb,h('button',{type:'button',onclick:()=>openPosters()},'Affiches')),
+    h('div',{id:'p-list',class:'p-grid'}));
   return root;
 }
 function filtLabel(){const n=activeCount(filt);return n?'Filtrer ('+n+')':'Filtrer'}
