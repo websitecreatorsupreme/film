@@ -115,7 +115,9 @@ header .top{justify-content:flex-start}
 #p-toast{border-radius:16px;max-width:min(420px,calc(100vw - 24px))}
 
 /* ---- modales : fond flouté, boîte plus opaque (pas de flou imbriqué, qui ne fonctionne pas) ---- */
-#p-dlg,#dlg{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%)}
+#p-dlg,#dlg{background:rgba(0,0,0,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
+body>*{transition:filter .2s}
+body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 #p-dlg .box,#dlg .box{background:rgba(24,24,26,.9);-webkit-backdrop-filter:none;backdrop-filter:none}
 /* ---- fiche détaillée : affiche à gauche, infos à droite ---- */
 .p-dhead{display:flex;gap:16px;align-items:flex-start}
@@ -135,3 +137,18 @@ header .top{justify-content:flex-start}
 .p-switch input:focus-visible+.p-track{outline:2px solid #fff;outline-offset:2px}
 #p-dlg .p-switch input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0;margin:0}
 #p-dlg .p-switch{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:14px;color:var(--ink)}
+
+/* fiche film élargie */
+#p-dlg .box.detail{width:min(940px,100%)}
+.p-dhead{gap:22px}
+.p-dleft{flex:none;width:clamp(120px,31%,250px);display:flex;flex-direction:column;gap:12px}
+.p-dleft .p-dposter{width:100%}
+.p-dundr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.p-linkbtn{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.p-dtop{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 14px}
+.p-dtop h3{flex:1 1 180px;min-width:0}
+.p-dacts{display:flex;gap:8px;flex:none}
+.p-fixbox{border-top:1px solid var(--line);padding-top:12px}
+.p-fixbox.hide{display:none}
+.p-fixbox .p-row{flex-wrap:nowrap}
+.p-fixbox .p-row input{flex:1;width:auto}

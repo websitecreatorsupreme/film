@@ -793,28 +793,37 @@ function openDetail(f){
   const cs=castOf(f[0]);
   const idIn=h('input',{type:'text',placeholder:'Numéro ou lien TMDB',inputmode:'text'});
   const fixMsg=h('div',{class:'p-mute'});
+  const close=()=>dlg.classList.remove('on');
+  const fixbox=h('div',{class:'p-fixbox hide'},
+    h('div',{class:'p-mute',style:'margin-bottom:6px'},'Cherche le film sur themoviedb.org et colle ici son numéro ou son adresse.'),
+    h('div',{class:'p-row'},idIn,h('button',{type:'button',onclick:async()=>{
+      const m=/(\d{2,9})/.exec(idIn.value);if(!m)return;
+      try{const r=await tmdbFetch('/movie/'+m[1],{language:'fr-FR'});if(!r.poster_path){fixMsg.textContent='Ce film n’a pas d’affiche sur TMDB.';return}
+        posters[f[0]]={p:r.poster_path,t:r.id};savePosters();fixMsg.textContent='Affiche remplacée : '+r.title;render();openDetail(f)}
+      catch(e){fixMsg.textContent='Introuvable.'}
+    }},'Utiliser')),fixMsg);
+  box.classList.add('detail');
   box.append(
     h('div',{class:'p-dhead'},
-      h('div',{class:'p-dposter'},posterEl(f,true)),
+      h('div',{class:'p-dleft'},
+        h('div',{class:'p-dposter'},posterEl(f,true)),
+        h('div',{class:'p-dundr'},
+          h('button',{type:'button',onclick:close},'Fermer'),
+          tmdbKey?h('button',{type:'button',class:'p-linkbtn',onclick:()=>fixbox.classList.toggle('hide')},'Ce n’est pas la bonne affiche ?'):null)),
       h('div',{class:'p-dinfo'},
-        h('h3',null,f[1]),h('div',{class:'p-mute'},metaLine(f)),
+        h('div',{class:'p-dtop'},
+          h('h3',null,f[1]),
+          h('div',{class:'p-dacts'},
+            h('button',{type:'button',class:'primary',onclick:()=>{close();openDlg(f)}},target?('Choisir pour le '+dayLabel(target.day)):'Programmer'),
+            st.seen?h('button',{type:'button',onclick:()=>{close();unmarkSeen(f[0])}},'Pas vu'):h('button',{type:'button',onclick:()=>{close();openSeenDlg(f)}},'Vu ✓'))),
+        h('div',{class:'p-mute'},metaLine(f)),
         cs.length&&cs[0]!=='Collectif'?h('div',{class:'p-mute'},'Avec '+cs.join(', ')):null,
         courOf(f[0]).length?h('div',{class:'p-mute'},courOf(f[0]).map(k=>COURL[k]).filter(Boolean).join(', ')):null,
         h('div',null,filmTags(f),moodTags(f)),
         h('div',{class:'p-dnote'},f[7]||'Pas de fiche pour ce film.'))),
-    h('div',{class:'p-row'},
-      h('button',{type:'button',class:'primary',onclick:()=>{dlg.classList.remove('on');openDlg(f)}},target?('Choisir pour le '+dayLabel(target.day)):'Programmer'),
-      st.seen?h('button',{type:'button',onclick:()=>{dlg.classList.remove('on');unmarkSeen(f[0])}},'Pas vu'):h('button',{type:'button',onclick:()=>{dlg.classList.remove('on');openSeenDlg(f)}},'Vu ✓'),
-      h('span',{class:'p-sp'}),h('button',{type:'button',onclick:()=>dlg.classList.remove('on')},'Fermer')),
-    tmdbKey?h('details',null,h('summary',{class:'p-mute'},'Ce n’est pas la bonne affiche ?'),
-      h('div',{class:'p-mute',style:'margin:6px 0'},'Cherche le film sur themoviedb.org et colle ici son numéro ou son adresse.'),
-      h('div',{class:'p-row'},idIn,h('button',{type:'button',onclick:async()=>{
-        const m=/(\d{2,9})/.exec(idIn.value);if(!m)return;
-        try{const r=await tmdbFetch('/movie/'+m[1],{language:'fr-FR'});if(!r.poster_path){fixMsg.textContent='Ce film n’a pas d’affiche sur TMDB.';return}
-          posters[f[0]]={p:r.poster_path,t:r.id};savePosters();fixMsg.textContent='Affiche remplacée : '+r.title;render();openDetail(f)}
-        catch(e){fixMsg.textContent='Introuvable.'}
-      }},'Utiliser')),fixMsg):null);
+    fixbox);
   dlg.classList.add('on');
+  pinTop(dlg,box);
 }
 function miniPoster(f){const e=posterEl(f,false);e.onclick=()=>openDetail(f);return e}
 function filmTile(f){
@@ -924,8 +933,14 @@ function openMoveDlg(day,it){
 }
 function dlgBox(wide){
   const dlg=$('#p-dlg'),box=dlg.querySelector('.box');box.textContent='';box.className='box'+(wide?' wide':'');
+  dlg.style.alignItems='';box.style.marginTop='';box.style.maxHeight='';
   box.append=(...k)=>Element.prototype.append.apply(box,k.filter(x=>x!=null&&x!==false));
   return {dlg,box};
+}
+/* fige le haut de la modale : si son contenu s'allonge, elle descend sans remonter */
+function pinTop(dlg,box){
+  const top=Math.max(0,Math.round(box.getBoundingClientRect().top-16));
+  dlg.style.alignItems='flex-start';box.style.marginTop=top+'px';box.style.maxHeight='calc(100% - '+top+'px)';
 }
 function openFreeDlg(day){
   const {dlg,box}=dlgBox();
@@ -1378,6 +1393,9 @@ function buildShell(){
   const dl2=h('datalist',{id:'p-dl-act'},acts.map(a=>h('option',{value:a})));
   const toastEl=h('div',{id:'p-toast',role:'status'});
   document.body.append(dlg,toastEl,dl1,dl2);
+  /* flou de l'arrière-plan : filtre sur la page (fiable), piloté par l'état des modales */
+  const syncBlur=()=>document.body.classList.toggle('p-modal',[...document.querySelectorAll('#p-dlg,#dlg')].some(e=>e.classList.contains('on')));
+  document.querySelectorAll('#p-dlg,#dlg').forEach(e=>new MutationObserver(syncBlur).observe(e,{attributes:true,attributeFilter:['class']}));
   const hb=$('#hidesn');
   if(hb){
     const apply=()=>{const on=localStorage.getItem('tl-hide-seen')==='1';document.body.classList.toggle('hide-seen',on);hb.textContent=on?'Afficher les films vus':'Masquer les films vus'};
