@@ -162,9 +162,6 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 .p-switch .p-swt{order:-1}
 
 /* boutons d'une soirée : même style que « Ajouter un film » */
-.p-it .acts{gap:8px;margin-top:10px}
-.p-it .acts button{padding:7px 14px;font-size:inherit}
-.p-it .acts .p-arr{min-width:42px;padding-left:0;padding-right:0}
 .p-soft:disabled{opacity:.3;cursor:not-allowed;color:var(--mute)}
 .p-soft:disabled:hover{color:var(--mute)}
 /* horaire au-dessus de l'affiche, à hauteur du titre */
