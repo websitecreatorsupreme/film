@@ -304,3 +304,5 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 /* calendrier : soirée dépliable */
 .p-cal.open{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
 .p-calx{margin:6px 0 14px}
+
+.p-unlinked{display:flex;flex-direction:column;align-items:flex-start;gap:8px}

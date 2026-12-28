@@ -1053,6 +1053,75 @@ function openDlg(f){
   rerender();
   dlg.classList.add('on');
 }
+/* rattacher une séance importée à un film du catalogue */
+const lfilt={cour:'',dir:'',act:'',moods:new Set(),tier:'',era:'',dur:'',kind:'',st:'all',q:'',sort:'rank'};
+function titleKey(x){return norm(x).replace(/[^a-z0-9]+/g,' ').trim()}
+function titleMatches(a,b){
+  const x=titleKey(a),y=titleKey(b);
+  if(!x||!y)return false;
+  return x===y||(' '+x+' ').includes(' '+y+' ')||(' '+y+' ').includes(' '+x+' ');
+}
+function openLinkDlg(day,it){
+  if(!loaded){toast('Le planning est encore en chargement…');return}
+  const {dlg,box}=dlgBox(true);
+  box.classList.add('add');
+  let pick=null;
+  lfilt.q=itemTitle(it);
+  if(!visibleFilms(lfilt).length)lfilt.q=itemTitle(it).replace(/^(finir|fin de|suite de)\s+/i,'');
+  if(!visibleFilms(lfilt).length)lfilt.q='';
+  const list=h('div',{class:'p-addgrid'});
+  const cnt=h('span',{class:'p-mute'});
+  const ok=h('button',{type:'button',class:'primary',disabled:true},'Valider');
+  const fb=h('button',{type:'button'},'Filtrer');
+  const q=h('input',{type:'search',placeholder:'Rechercher','aria-label':'Rechercher',value:lfilt.q,oninput:e=>{lfilt.q=e.target.value;clearTimeout(q._t);q._t=setTimeout(draw,150)}});
+  const lbl=()=>{ok.disabled=pick==null;const n=activeCount(lfilt);fb.textContent=n?'Filtrer ('+n+')':'Filtrer'};
+  function draw(){
+    list.textContent='';
+    const L=visibleFilms(lfilt);
+    const fr=document.createDocumentFragment();
+    L.forEach(f=>{
+      const t=h('div',{class:'p-mini'+(pick===f[0]?' on':''),onclick:()=>{pick=pick===f[0]?null:f[0];list.querySelectorAll('.p-mini.on').forEach(e=>e.classList.remove('on'));if(pick!=null)t.classList.add('on');lbl()}},
+        h('div',{class:'p-pw'},posterEl(f,false),h('span',{class:'p-check'},'✓')),
+        h('div',{class:'tt'},f[1]),h('div',{class:'mm'},f[3]+' · '+(f[8]?fmtDur(f[8]):'?')));
+      fr.append(t);
+    });
+    list.append(fr);
+    cnt.textContent=L.length+' film'+(L.length>1?'s':'');
+    if(!L.length)list.append(h('div',{class:'p-mute',style:'grid-column:1/-1'},'Aucun film avec ces filtres.'));
+    lbl();
+  }
+  const fbox=h('div',{class:'p-fbox hide'},filterControls(lfilt,draw,true));
+  fb.onclick=()=>fbox.classList.toggle('hide');
+  ok.onclick=()=>{
+    if(pick==null)return;
+    const f=byId.get(pick);
+    if(titleMatches(itemTitle(it),f[1])){linkItem(day,it,f);return}
+    openLinkConfirm(day,it,f);
+  };
+  box.append(
+    h('h3',{style:'margin:0'},'Rattacher « '+itemTitle(it)+' » à un film'),
+    h('div',{class:'p-row p-bar'},q,fb),
+    h('div',{class:'p-row'},cnt),
+    fbox,list,
+    h('div',{class:'p-row p-foot'},h('span',{class:'p-sp'}),ok));
+  dlg.classList.add('on');
+  draw();
+}
+function openLinkConfirm(day,it,f){
+  const {dlg,box}=dlgBox();
+  box.append(
+    h('h3',null,'Les titres ne correspondent pas'),
+    h('div',null,'La séance s’appelle « '+itemTitle(it)+' », le film choisi est « '+f[1]+' » ('+f[2]+', '+f[3]+').'),
+    h('div',{class:'p-mute',style:'margin-top:6px'},'Veux-tu le rattacher quand même ?'),
+    h('div',{class:'p-row'},h('span',{class:'p-sp'}),
+      h('button',{type:'button',onclick:()=>openLinkDlg(day,it)},'Choisir un autre film'),
+      h('button',{type:'button',class:'primary',onclick:()=>linkItem(day,it,f)},'Valider quand même')));
+  dlg.classList.add('on');
+}
+function linkItem(day,it,f){
+  closeDlg();
+  mutate('Séance rattachée à « '+f[1]+' »',t=>{it.f=f[0];t.add(day)},[day]);
+}
 function openSeenDlg(f){
   if(!loaded){toast('Le planning est encore en chargement…');return}
   const {dlg,box}=dlgBox();
@@ -1139,8 +1208,7 @@ function traitTags(f){
 function statusTags(f){
   const st=filmState(f[0]);
   const t=[];
-  if(st.seen)t.push(h('span',{class:'p-tag seen'},'Vu'));
-  else if(st.partlySeen)t.push(h('span',{class:'p-tag seen'},'Commencé'));
+  if(!st.seen&&st.partlySeen)t.push(h('span',{class:'p-tag seen'},'Commencé'));
   return t;
 }
 function nightTags(f){return traitTags(f)}
@@ -1193,6 +1261,8 @@ function renderNight(day,active){
           h('button',{type:'button',class:'p-soft',onclick:()=>openMoveDlg(day,it)},'Déplacer'),
           h('button',{type:'button',class:'p-soft',onclick:()=>removeItem(day,it)},'Retirer'));
         if(f){nt=h('div',{class:'p-nt'},f[7]||'Pas de fiche pour ce film.');tags=h('div',{class:'p-tg'},nightTags(f))}
+        else nt=h('div',{class:'p-nt p-unlinked'},h('div',{class:'p-mute'},'Ce film n’est rattaché à aucun film du catalogue.'),
+          h('button',{type:'button',class:'p-soft',onclick:()=>openLinkDlg(day,it)},'Sélectionner un film'));
       }
       wrap.append(h('div',{class:'p-it film'+(it.seen?' seen':'')},
         f?h('div',{class:'pc'},timeCell(day,x,active),miniPoster(f)):null,
@@ -1358,7 +1428,7 @@ function sel(name,opts,val,on){
 }
 function activeCount(F){
   let n=F.moods.size;['tier','era','dur','cour','dir','act','kind'].forEach(k=>{if(F[k]!=='')n++});
-  if(F!==afilt&&F.st!=='todo')n++;
+  if(F!==afilt&&F!==lfilt&&F.st!=='todo')n++;
   return n;
 }
 /* liste déroulante avec recherche : noms présents dans les films sélectionnés */
