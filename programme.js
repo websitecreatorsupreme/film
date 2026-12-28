@@ -808,7 +808,6 @@ function openDetail(f){
       h('div',{class:'p-dleft'},
         h('div',{class:'p-dposter'},posterEl(f,true)),
         h('div',{class:'p-dundr'},
-          h('button',{type:'button',onclick:close},'Fermer'),
           tmdbKey?h('button',{type:'button',class:'p-linkbtn',onclick:()=>fixbox.classList.toggle('hide')},'Ce n’est pas la bonne affiche ?'):null)),
       h('div',{class:'p-dinfo'},
         h('div',{class:'p-dtop'},
@@ -821,7 +820,8 @@ function openDetail(f){
         courOf(f[0]).length?h('div',{class:'p-mute'},courOf(f[0]).map(k=>COURL[k]).filter(Boolean).join(', ')):null,
         h('div',null,filmTags(f),moodTags(f)),
         h('div',{class:'p-dnote'},f[7]||'Pas de fiche pour ce film.'))),
-    fixbox);
+    fixbox,
+    h('div',{class:'p-row'},h('span',{class:'p-sp'}),h('button',{type:'button',onclick:close},'Fermer')));
   dlg.classList.add('on');
   pinTop(dlg,box);
 }
