@@ -772,18 +772,23 @@ function posterObs(){
   return _pobs;
 }
 function posterBar(after){
-  const bar=h('div');
+  const bar=h('div',{class:'p-api'});
   const found=()=>FILMS.filter(f=>posters[f[0]]&&posters[f[0]].p).length;
   const lost=()=>FILMS.filter(f=>posters[f[0]]&&posters[f[0]].n).length;
-  const credit=h('div',{class:'p-mute',style:'margin-top:8px;font-size:11px'},'Affiches : TMDB. Ce site utilise l’API TMDB mais n’est ni approuvé ni certifié par TMDB.');
+  const credit=h('div',{class:'p-mute',style:'margin-top:12px;font-size:12px'},'Ce site utilise l’API TMDB mais n’est ni approuvé ni certifié par TMDB.');
+  bar.append(h('div',{class:'p-mute'},'L’API gratuite de TMDB fournit les affiches des films, ainsi que les photos et biographies des acteurs et réalisateurs. Ta clé reste sur cet appareil.'));
   if(!tmdbKey){
     const inp=h('input',{type:'password',placeholder:'Clé API TMDB',autocomplete:'off','aria-label':'Clé API TMDB'});
-    bar.append(h('div',null,'Pour afficher les affiches, colle ta clé gratuite TMDB (themoviedb.org → Paramètres → API). Elle reste sur cet appareil.'),
+    bar.append(h('div',{class:'p-mute'},'Pour l’obtenir : themoviedb.org → Paramètres → API.'),
       h('div',{class:'p-row',style:'margin-top:8px'},inp,h('button',{type:'button',class:'primary',onclick:()=>{const k=inp.value.trim();if(k.length<20)return;tmdbKey=k;try{localStorage.setItem('tmdb-key',k)}catch(e){}after()}},'Activer')),credit);
     return bar;
   }
-  const stat=h('span',null);
-  const upd=()=>{stat.textContent='Affiches : '+found()+' trouvées sur '+FILMS.length+(lost()?' ('+lost()+' introuvables)':'')+(posterErr?' — '+posterErr:'')};
+  const peopleN=()=>Object.keys(people).filter(k=>!people[k].none).length;
+  const stat=h('div',null),stat2=h('div',null);
+  const upd=()=>{
+    stat.textContent='Affiches : '+found()+' trouvées sur '+FILMS.length+(lost()?' ('+lost()+' introuvables)':'')+(posterErr?' — '+posterErr:'');
+    stat2.textContent='Fiches de personnes déjà chargées : '+peopleN();
+  };
   upd();
   const go=h('button',{type:'button',class:'primary',onclick:()=>{
     go.disabled=true;go.textContent='Récupération…';
@@ -791,17 +796,20 @@ function posterBar(after){
     let n=0;const done=()=>{n++;upd();if(n>=todo.length||posterErr){go.textContent='Terminé';renderList()}};
     if(!todo.length){go.textContent='Tout est récupéré';return}
     todo.forEach(f=>wantPoster(f,done));
-  }},'Tout récupérer maintenant');
-  bar.append(stat,h('div',{class:'p-row',style:'margin-top:8px'},go,
-    h('button',{type:'button',onclick:()=>{FILMS.forEach(f=>{if(posters[f[0]]&&posters[f[0]].n)delete posters[f[0]]});savePosters();after()}},'Réessayer les introuvables'),
-    h('button',{type:'button',onclick:()=>{tmdbKey='';try{localStorage.removeItem('tmdb-key')}catch(e){}after()}},'Changer la clé')),credit);
+  }},'Récupérer toutes les affiches');
+  bar.append(h('div',{class:'p-mute',style:'margin-top:10px'},'Les fiches de personnes se chargent d’un clic sur un nom, puis restent en mémoire.'),
+    h('div',{style:'margin-top:10px;display:flex;flex-direction:column;gap:2px'},stat,stat2),
+    h('div',{class:'p-row',style:'margin-top:12px'},go,
+      h('button',{type:'button',onclick:()=>{FILMS.forEach(f=>{if(posters[f[0]]&&posters[f[0]].n)delete posters[f[0]]});savePosters();after()}},'Réessayer les introuvables'),
+      h('button',{type:'button',onclick:()=>{people={};savePeople();after()}},'Vider les fiches de personnes'),
+      h('button',{type:'button',onclick:()=>{tmdbKey='';try{localStorage.removeItem('tmdb-key')}catch(e){}after()}},'Changer la clé')),credit);
   return bar;
 }
 function openPosters(){
   const {dlg,box}=dlgBox(true);
   const after=()=>{render();openPosters()};
-  box.append(h('h3',null,'Affiches'),posterBar(after),
-    h('div',{class:'p-row'},h('span',{class:'p-sp'}),h('button',{type:'button',class:'primary',onclick:()=>{dlg.classList.remove('on');renderList()}},'Fermer')));
+  box.append(h('h3',null,'API TMDB'),posterBar(after));
+  dlg._onClose=()=>renderList();
   dlg.classList.add('on');
 }
 /* ---------- acteurs (TMDB) ---------- */
@@ -873,7 +881,7 @@ function openActor(name,from,kind,fromBack){
     h('div',{class:'p-alist'},
       h('div',{class:'p-mute',style:'margin-bottom:8px'},films.length+' film'+(films.length>1?'s':'')+' dans le catalogue'),
       shelf),
-    h('div',{class:'p-row'},h('span',{class:'p-sp'}),h('button',{type:'button',onclick:close},'Fermer')));
+    );
   dlg.classList.add('on');
   if(!tmdbKey)return;
   fetchPerson(name,kind).then(r=>{
@@ -960,7 +968,6 @@ function openDetail(f,back){
         statusTags(f).length?h('div',{class:'p-tg p-tg2'},statusTags(f)):null,
         h('div',{class:'p-dnote'},f[7]||'Pas de fiche pour ce film.')),
       h('div',{class:'p-dlink'},tmdbKey?h('button',{type:'button',class:'p-linkbtn',onclick:()=>fixbox.classList.toggle('hide')},'Pas la bonne affiche ?'):null),
-      h('div',{class:'p-dclose'},h('button',{type:'button',onclick:close},'Fermer')),
       fixbox));
   dlg.classList.add('on');
   pinTop(dlg,box);
@@ -1082,8 +1089,14 @@ function openMoveDlg(day,it){
       h('button',{type:'button',class:'primary',onclick:()=>{const d=date.value;if(!/^\d{4}-\d\d-\d\d$/.test(d))return;dlg.classList.remove('on');curDay=d;moveToDay(day,it,d)}},'Déplacer')));
   dlg.classList.add('on');
 }
+/* fermeture d'une modale : clic en dehors ou Échap (pas de bouton « Fermer ») */
+function closeDlg(){
+  const d=$('#p-dlg');if(!d||!d.classList.contains('on'))return;
+  d.classList.remove('on');const c=d._onClose;d._onClose=null;if(c)c();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
 function dlgBox(wide){
-  const dlg=$('#p-dlg'),box=dlg.querySelector('.box');box.textContent='';box.className='box'+(wide?' wide':'');
+  const dlg=$('#p-dlg'),box=dlg.querySelector('.box');dlg._onClose=null;box.textContent='';box.className='box'+(wide?' wide':'');
   dlg.style.alignItems='';box.style.marginTop='';box.style.maxHeight='';
   box.append=(...k)=>Element.prototype.append.apply(box,k.filter(x=>x!=null&&x!==false));
   return {dlg,box};
@@ -1239,8 +1252,7 @@ function openAddDlg(day){
     scheduleFilms([...picked],day);
   };
   box.append(
-    h('div',{class:'p-row'},h('h3',{style:'margin:0'},'Ajouter un film'),h('span',{class:'p-sp'}),
-      h('button',{type:'button',onclick:()=>dlg.classList.remove('on'),'aria-label':'Fermer'},'✕')),
+    h('h3',{style:'margin:0'},'Ajouter un film'),
     h('div',{class:'p-row p-bar'},q,fb),
     h('div',{class:'p-row'},cnt,h('span',{class:'p-sp'}),swl),
     fbox,
@@ -1426,7 +1438,7 @@ function renderCatalog(){
   const q=h('input',{type:'search',id:'p-q',placeholder:'Rechercher',value:filt.q,'aria-label':'Rechercher',oninput:e=>{filt.q=e.target.value;clearTimeout(q._t);q._t=setTimeout(renderList,150)}});
   const fb=h('button',{type:'button',id:'p-fb',onclick:()=>openFilters(filt,()=>{renderList();const b=$('#p-fb');if(b)b.textContent=filtLabel()})},filtLabel());
   root.append(
-    h('div',{class:'p-sticky p-opaque p-row p-bar p-catbar'},q,h('b',{id:'p-count',class:'p-count'}),fb,h('button',{type:'button',onclick:()=>openPosters()},'Affiches')),
+    h('div',{class:'p-sticky p-opaque p-row p-bar p-catbar'},q,h('b',{id:'p-count',class:'p-count'}),fb,h('button',{type:'button',onclick:()=>openPosters()},'API')),
     h('div',{id:'p-list',class:'p-grid'}));
   return root;
 }
@@ -1485,7 +1497,7 @@ function renderCal(){
 }
 function openExport(){
   const {dlg,box}=dlgBox(true);
-  box.append(renderExport(),h('div',{class:'p-row'},h('span',{class:'p-sp'}),h('button',{type:'button',class:'primary',onclick:()=>dlg.classList.remove('on')},'Fermer')));
+  box.append(renderExport());
   dlg.classList.add('on');
 }
 function renderExport(){
@@ -1586,7 +1598,7 @@ function buildShell(){
   const p=$('#prog');
   p.textContent='';
   p.append(h('div',{id:'p-body'}));
-  const dlg=h('div',{id:'p-dlg',role:'dialog','aria-modal':'true',onclick:e=>{if(e.target.id==='p-dlg')e.target.classList.remove('on')}},h('div',{class:'box'}));
+  const dlg=h('div',{id:'p-dlg',role:'dialog','aria-modal':'true',onclick:e=>{if(e.target.id==='p-dlg')closeDlg()}},h('div',{class:'box'}));
   const dirs=[...new Set(FILMS.flatMap(f=>[...names(f[2])]))].filter(n=>n!=='collectif').sort((a,b)=>a.localeCompare(b,'fr'));
   const cnt={};FILMS.forEach(f=>castOf(f[0]).forEach(a=>{cnt[a]=(cnt[a]||0)+1}));
   const acts=Object.keys(cnt).filter(a=>a!=='Collectif').sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'fr'));
