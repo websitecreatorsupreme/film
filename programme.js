@@ -1501,7 +1501,7 @@ function renderList(){
   if(!L.length)box.append(h('div',{class:'p-mute',style:'grid-column:1/-1'},'Aucun film avec ces filtres.'));
 }
 
-/* ---------- onglet « Programmation » ---------- */
+/* ---------- onglet « Séances » ---------- */
 function calScroll(){
   const b=body();if(!b)return;
   const el=b.querySelector('.p-cal[data-day="'+addDays(today(),-2)+'"]')||b.querySelector('.p-cal.today');
@@ -1712,7 +1712,7 @@ async function start(){
 }
 
 /* ---------- pages : programmation, catalogue, tierlist ---------- */
-const PAGES=[['programmation','Programmation','cal'],['catalogue','Catalogue','catalog'],['tierlist','Tierlist',null]];
+const PAGES=[['programmation','Séances','cal'],['catalogue','Catalogue','catalog'],['tierlist','Tierlist',null]];
 const MPA=!!(document.body&&document.body.dataset.page);   // site : une adresse par page ; artefact : #ancre
 function currentPage(){
   const s=MPA?document.body.dataset.page:(location.hash||'').replace('#','');
