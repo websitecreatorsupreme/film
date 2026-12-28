@@ -862,16 +862,19 @@ function openActor(name,from,kind){
   films.sort((a,b)=>a[3]-b[3]);
   const info=h('div',{class:'p-dinfo'},h('h3',null,name),h('div',{class:'p-mute'},tmdbKey?'Chargement…':'Ajoute ta clé TMDB (Catalogue → Affiches) pour voir la biographie.'));
   const photo=h('div',{class:'p-aphoto'});
+  const back=from?h('button',{type:'button',class:'p-soft p-back',onclick:()=>openDetail(from)}):null;
+  if(back){const ic=h('span',{class:'p-ic'});ic.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';back.append(ic,'Retour')}
+  const tmdbLink=h('a',{class:'p-tmdb hide',target:'_blank',rel:'noopener'},'Voir plus sur TMDB');
   const shelf=h('div',{class:'p-afilms'},films.map(f=>{
     const t=h('div',{class:'p-afilm',onclick:()=>openDetail(f)},posterEl(f,false),h('div',{class:'tt'},f[1]),h('div',{class:'mm'},f[3]));
     return t;
   }));
   box.append(
-    h('div',{class:'p-ahead'},photo,info),
+    h('div',{class:'p-ahead'},h('div',{class:'p-aleft'},back,photo),info),
     h('div',{class:'p-alist'},
       h('div',{class:'p-mute',style:'margin-bottom:8px'},films.length+' film'+(films.length>1?'s':'')+' dans le catalogue'),
       shelf),
-    h('div',{class:'p-row'},from?h('button',{type:'button',onclick:()=>openDetail(from)},'Retour'):null,h('span',{class:'p-sp'}),h('button',{type:'button',onclick:close},'Fermer')));
+    h('div',{class:'p-row'},tmdbLink,h('span',{class:'p-sp'}),h('button',{type:'button',onclick:close},'Fermer')));
   dlg.classList.add('on');
   if(!tmdbKey)return;
   fetchPerson(name,kind).then(r=>{
@@ -886,7 +889,7 @@ function openActor(name,from,kind){
         info.append(bio);
         if(r.lang==='en')info.append(h('div',{class:'p-mute'},'Biographie disponible seulement en anglais.'));
       }else info.append(h('div',{class:'p-mute'},'Pas de biographie sur TMDB.'));
-      info.append(h('a',{class:'p-mute p-tmdb',href:'https://www.themoviedb.org/person/'+r.id,target:'_blank',rel:'noopener'},'Voir sur TMDB'));
+      tmdbLink.href='https://www.themoviedb.org/person/'+r.id;tmdbLink.classList.remove('hide');
       if(r.photo)photo.append(h('img',{src:IMG+'w185'+r.photo,alt:name}));
       else photo.classList.add('none');
     }

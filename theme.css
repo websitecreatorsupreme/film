@@ -249,3 +249,12 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 #p-dlg .p-namebtn{color:#fff;text-decoration-color:rgba(255,255,255,.45)}
 .p-abio{-webkit-overflow-scrolling:touch}
 #p-dlg .box.detail:has(.p-abio){overflow-y:hidden}
+
+/* fiche personne : retour au-dessus de la photo, lien TMDB en pied */
+.p-aleft{flex:none;width:clamp(96px,28%,170px);display:flex;flex-direction:column;gap:10px}
+.p-aleft .p-aphoto{width:100%}
+.p-back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:14px}
+.p-back .p-ic{display:inline-flex}
+a.p-tmdb{color:var(--mute);text-decoration:none;font-size:14.5px}
+a.p-tmdb:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+a.p-tmdb.hide{display:none}
