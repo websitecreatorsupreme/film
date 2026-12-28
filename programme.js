@@ -901,16 +901,15 @@ function openActor(name,from,kind,fromBack){
       info.append(bar);
       if(r.photo)photo.append(h('img',{src:IMG+'w185'+r.photo,alt:name}));
       else photo.classList.add('none');
+      /* la ligne du bas est toujours sous le niveau du bas de la photo ; le texte est coupé pile à ce niveau */
       const top=info.getBoundingClientRect().top;
       const bottom=photo.classList.contains('none')?top+220:photo.getBoundingClientRect().bottom;
-      info.style.minHeight=Math.max(0,Math.round(bottom-top))+'px';
+      info.dataset.cut=String(bottom);
+      info.style.minHeight=Math.max(0,Math.round(bottom-top+8+Math.ceil(bar.getBoundingClientRect().height)))+'px';
     }
     /* biographie : coupée pour que la ligne du bas tombe au bas de la photo, avec « Afficher plus » */
     if(bio&&bar){
-      const it=info.getBoundingClientRect().top,h3H=info.querySelector('h3').getBoundingClientRect().height;
-      const target=it+parseFloat(info.style.minHeight);
-      const barH=Math.ceil(bar.getBoundingClientRect().height);
-      let room=Math.max(78,Math.floor(target-it-h3H-16-barH));
+      let room=Math.max(78,Math.floor(parseFloat(info.dataset.cut)-bio.getBoundingClientRect().top));
       if(bio.scrollHeight>room+4){
         bio.style.maxHeight=room+'px';bio.classList.add('clip');
         more=h('button',{type:'button',class:'p-linkbtn p-more',onclick:()=>{const open=bio.classList.toggle('clip');more.textContent=open?'Afficher plus':'Afficher moins';dlg.style.alignItems='';box.style.marginTop='';box.style.maxHeight='';

@@ -289,3 +289,7 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 /* noms cliquables : soulignés seulement au survol */
 .p-namebtn,#p-dlg .p-namebtn{text-decoration:none}
 .p-namebtn:hover,#p-dlg .p-namebtn:hover{text-decoration:underline;text-decoration-style:solid;text-decoration-color:currentColor;text-underline-offset:3px;color:#fff}
+
+/* texte coupé net au bas de la photo ; plus d'air avant les films */
+.p-abio.clip{-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
+.p-alist{margin-top:22px;padding-top:18px}
