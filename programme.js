@@ -976,7 +976,7 @@ const LOCK_SVG={
 };
 function lockButton(day,n){
   const locked=n.items.every(isLocked);
-  const b=h('button',{type:'button',class:'p-lockbtn',onclick:()=>toggleLock(day)});
+  const b=h('button',{type:'button',class:'p-soft p-lockbtn',onclick:()=>toggleLock(day)});
   const ic=h('span',{class:'p-ic'});ic.innerHTML=locked?LOCK_SVG.closed:LOCK_SVG.open;
   b.append(ic,locked?'Déverrouiller':'Verrouiller cette soirée');
   return b;
@@ -1006,19 +1006,19 @@ function renderNight(day,active){
       const withCast=f?[cs.length&&cs[0]!=='Collectif'?'Avec '+cs.join(', '):'',courOf(f[0]).map(k=>COURL[k]).filter(Boolean).join(', ')].filter(Boolean).join(' · '):'';
       let acts=null,nt=null,tags=null;
       if(active){
+        const first=x.i===0&&day<=today();
         acts=h('div',{class:'acts'},
-          h('button',{type:'button',onclick:()=>toggleItem(day,it)},it.seen?'Pas vu':'Vu ✓'),
-          h('button',{type:'button',onclick:()=>moveItem(day,it,-1),'aria-label':'Monter',title:'Monter'},'↑'),
-          h('button',{type:'button',onclick:()=>moveItem(day,it,1),'aria-label':'Descendre',title:'Descendre'},'↓'),
-          !it.seen&&it.f!=null?h('button',{type:'button',onclick:()=>{target={day:day,replace:{i:x.i}};goTab('catalog')}},'Remplacer'):null,
-          h('button',{type:'button',onclick:()=>openMoveDlg(day,it)},'Déplacer'),
-          h('button',{type:'button',onclick:()=>removeItem(day,it)},'Retirer'));
+          h('button',{type:'button',class:'p-soft',onclick:()=>toggleItem(day,it)},it.seen?'Pas vu':'Vu ✓'),
+          h('button',{type:'button',class:'p-soft p-arr',disabled:first,onclick:()=>moveItem(day,it,-1),'aria-label':'Monter',title:first?'Impossible de remonter dans le passé':'Monter'},'↑'),
+          h('button',{type:'button',class:'p-soft p-arr',onclick:()=>moveItem(day,it,1),'aria-label':'Descendre',title:'Descendre'},'↓'),
+          h('button',{type:'button',class:'p-soft',onclick:()=>openMoveDlg(day,it)},'Déplacer'),
+          h('button',{type:'button',class:'p-soft',onclick:()=>removeItem(day,it)},'Retirer'));
         if(f){nt=h('div',{class:'p-nt'},f[7]||'Pas de fiche pour ce film.');tags=h('div',{class:'p-tg'},nightTags(f))}
       }
       wrap.append(h('div',{class:'p-it film'+(it.seen?' seen':'')},
-        f?h('div',{class:'pc'},miniPoster(f)):null,
+        f?h('div',{class:'pc'},h('div',{class:'p-time'},fmtMin(x.s)+' – '+fmtMin(x.e)),miniPoster(f)):null,
         h('div',{class:'bd'},
-          h('div',{class:'p-time'},fmtMin(x.s)+' – '+fmtMin(x.e)),
+          f?null:h('div',{class:'p-time'},fmtMin(x.s)+' – '+fmtMin(x.e)),
           h('div',{class:'tt'},itemTitle(it)),
           h('div',{class:'p-mute'},itemSub(it)),
           f&&withCast?h('div',{class:'p-mute'},withCast):null,
@@ -1029,7 +1029,7 @@ function renderNight(day,active){
     wrap.append(h('div',{class:'p-row',style:'margin-top:14px'},
       h('button',{type:'button',class:'p-soft',onclick:()=>openAddDlg(day)},'Ajouter un film'),
       n&&n.items.length?lockButton(day,n):null,
-      n&&n.items.length?h('button',{type:'button',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'Décaler cette soirée et les suivantes (+1 jour)'):null));
+      n&&n.items.length?h('button',{type:'button',class:'p-soft',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'Décaler cette soirée et les suivantes (+1 jour)'):null));
   }
   return wrap;
 }

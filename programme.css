@@ -105,7 +105,7 @@ body.v-programme #prog{display:flex}
 .p-it.film{gap:14px;padding:14px 0}
 .p-it.film .pc{flex:none;width:118px}
 .p-it.film .pc .p-poster{width:100%;border-radius:6px}
-.p-it.film .bd .p-time{color:var(--accent);font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;white-space:nowrap;margin-bottom:2px}
+.p-it.film .p-time{color:var(--accent);font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;white-space:nowrap;margin-bottom:2px}
 .p-it.film .tt{font-size:17px}
 .p-it.film .p-tg{margin:6px 0 2px}
 .p-it.film.seen .pc .p-poster{opacity:.45}

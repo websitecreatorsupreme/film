@@ -37,7 +37,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .p-tile{border-radius:14px;overflow:hidden}
 .p-tile.doc{border-top:1px solid var(--line)}
 .p-warn{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07)}
-.p-it.film .bd .p-time{color:#fff;font-weight:600;opacity:.85}
+.p-it.film .p-time{color:#fff;font-weight:600;opacity:.85}
 .p-it{border-top-color:var(--line)}
 .p-cal:hover{background:rgba(255,255,255,.06);border-color:var(--line)}
 .p-cal.today{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.07)}
@@ -160,3 +160,13 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 .p-calbar .p-todaybtn{font-size:13px;padding:4px 10px}
 #p-dlg .p-linkbtn{background:none;border:0;border-radius:0;padding:0}
 .p-switch .p-swt{order:-1}
+
+/* boutons d'une soirée : même style que « Ajouter un film » */
+.p-it .acts{gap:8px;margin-top:10px}
+.p-it .acts button{padding:7px 14px;font-size:inherit}
+.p-it .acts .p-arr{min-width:42px;padding-left:0;padding-right:0}
+.p-soft:disabled{opacity:.3;cursor:not-allowed;color:var(--mute)}
+.p-soft:disabled:hover{color:var(--mute)}
+/* horaire au-dessus de l'affiche, à hauteur du titre */
+.p-it.film .p-time{font-size:15px;line-height:22px;margin:0 0 8px}
+.p-it.film .tt{line-height:22px;margin-top:0}
