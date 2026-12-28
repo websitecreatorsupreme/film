@@ -184,3 +184,4 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 .p-catbar input[type=search]{flex:1 1 90px;width:auto;min-width:0;max-width:220px}
 .p-catbar button{flex:none;white-space:nowrap}
 .p-catbar .p-count{flex:none;margin:0 2px 0 auto;font-size:18px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.p-sticky{border-bottom:0}
