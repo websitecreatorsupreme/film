@@ -53,8 +53,8 @@ const ERAS=[['','Toutes les époques'],['muet','Muet'],['1930','Années 30'],['1
 function metaMatch(f,o){
   if(o.era&&eraOf(f)!==o.era)return false;
   if(o.cour&&!courOf(f[0]).includes(o.cour))return false;
-  if(o.dir&&!norm(f[2]).includes(norm(o.dir.trim())))return false;
-  if(o.act&&!castOf(f[0]).some(a=>norm(a).includes(norm(o.act.trim()))))return false;
+  if(o.dir&&![...names(f[2])].some(a=>norm(a)===norm(o.dir.trim())))return false;
+  if(o.act&&!castOf(f[0]).some(a=>norm(a)===norm(o.act.trim())))return false;
   return true;
 }
 function eraOf(f){if(isSilent(f))return 'muet';const y=f[3];return y<1940?'1930':y<1960?'1940':y<1980?'1960':'1980'}
@@ -821,11 +821,8 @@ function openDetail(f){
     }},'Utiliser')),fixMsg);
   box.classList.add('detail');
   box.append(
-    h('div',{class:'p-dhead'},
-      h('div',{class:'p-dleft'},
-        h('div',{class:'p-dposter'},posterEl(f,true)),
-        h('div',{class:'p-dundr'},
-          tmdbKey?h('button',{type:'button',class:'p-linkbtn',onclick:()=>fixbox.classList.toggle('hide')},'Ce n’est pas la bonne affiche ?'):null)),
+    h('div',{class:'p-dgrid'},
+      h('div',{class:'p-dposter'},posterEl(f,true)),
       h('div',{class:'p-dinfo'},
         h('div',{class:'p-dtop'},
           h('h3',null,f[1]),
@@ -834,11 +831,12 @@ function openDetail(f){
             st.seen?h('button',{type:'button',onclick:()=>{close();unmarkSeen(f[0])}},'Pas vu'):h('button',{type:'button',onclick:()=>{close();openSeenDlg(f)}},'Vu ✓'))),
         h('div',{class:'p-mute'},metaLine(f)),
         cs.length&&cs[0]!=='Collectif'?h('div',{class:'p-mute'},'Avec '+cs.join(', ')):null,
-        courOf(f[0]).length?h('div',{class:'p-mute'},courOf(f[0]).map(k=>COURL[k]).filter(Boolean).join(', ')):null,
-        h('div',null,filmTags(f),moodTags(f)),
-        h('div',{class:'p-dnote'},f[7]||'Pas de fiche pour ce film.'))),
-    fixbox,
-    h('div',{class:'p-row'},h('span',{class:'p-sp'}),h('button',{type:'button',onclick:close},'Fermer')));
+        h('div',{class:'p-tg'},traitTags(f)),
+        h('div',{class:'p-tg p-tg2'},statusTags(f)),
+        h('div',{class:'p-dnote'},f[7]||'Pas de fiche pour ce film.')),
+      h('div',{class:'p-dlink'},tmdbKey?h('button',{type:'button',class:'p-linkbtn',onclick:()=>fixbox.classList.toggle('hide')},'Ce n’est pas la bonne affiche ?'):null),
+      h('div',{class:'p-dclose'},h('button',{type:'button',onclick:close},'Fermer')),
+      fixbox));
   dlg.classList.add('on');
   pinTop(dlg,box);
 }
@@ -981,12 +979,25 @@ function itemSub(it){
   if(it.f!=null){const f=byId.get(it.f);return f[2]+' · '+f[3]+' · '+fmtDur(filmDur(f,it.p))}
   const m=/\(([^()]*,\s*\d{4})\)\s*$/.exec(it.sm||'');return m?m[1]:'';
 }
-function nightTags(f){
+/* étiquettes du film : DOC, muet, courants, ambiances */
+function traitTags(f){
   const t=[];
   if(f[4])t.push(h('span',{class:'p-tag doc'},'DOC'));
   if(isSilent(f))t.push(h('span',{class:'p-tag'},'muet'));
+  courOf(f[0]).map(k=>COURL[k]).filter(Boolean).forEach(l=>t.push(h('span',{class:'p-tag cour'},l)));
   return t.concat(moodTags(f));
 }
+/* étiquettes de situation : vu, prévu, classement */
+function statusTags(f){
+  const st=filmState(f[0]);const r=ranks.get(f[0]);
+  const t=[];
+  if(st.seen)t.push(h('span',{class:'p-tag seen'},'Vu'));
+  else if(st.partlySeen)t.push(h('span',{class:'p-tag seen'},'Commencé'));
+  if(st.scheduled)t.push(h('span',{class:'p-tag sch'},'Prévu '+dayLabel(st.scheduled)));
+  t.push(h('span',{class:'p-tag'},r?('n° '+r.rank+' · '+TIER_NAMES[r.tier]):'non classé'));
+  return t;
+}
+function nightTags(f){return traitTags(f)}
 const LOCK_SVG={
   closed:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   open:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>'
@@ -1025,7 +1036,7 @@ function renderNight(day,active){
       const it=x.it;
       const f=it.f!=null?byId.get(it.f):null;
       const cs=f?castOf(f[0]):[];
-      const withCast=f?[cs.length&&cs[0]!=='Collectif'?'Avec '+cs.join(', '):'',courOf(f[0]).map(k=>COURL[k]).filter(Boolean).join(', ')].filter(Boolean).join(' · '):'';
+      const withCast=f&&cs.length&&cs[0]!=='Collectif'?'Avec '+cs.join(', '):'';
       let acts=null,nt=null,tags=null;
       if(active){
         const first=x.i===0&&day<=today();
@@ -1049,7 +1060,7 @@ function renderNight(day,active){
   }
   if(active){
     wrap.append(h('div',{class:'p-row',style:'margin-top:14px'},
-      h('button',{type:'button',onclick:()=>openAddDlg(day)},'Ajouter un film')));
+      h('button',{type:'button',class:'p-addbtn',onclick:()=>openAddDlg(day)},'Ajouter un film')));
   }
   return wrap;
 }
@@ -1125,8 +1136,8 @@ function metaControls(o,withEra,onChange){
   if(withEra)grid.append(sel('Époque',ERAS,o.era,v=>{o.era=v;onChange()}));
   grid.append(
     sel('Courant',courOptions(),o.cour,v=>{o.cour=v;onChange()}),
-    h('input',{type:'text',list:'p-dl-dir',placeholder:'Cinéaste',value:o.dir,'aria-label':'Réalisateur',onchange:e=>{o.dir=e.target.value;onChange()}}),
-    h('input',{type:'text',list:'p-dl-act',placeholder:'Acteur, actrice',value:o.act,'aria-label':'Acteur vedette',onchange:e=>{o.act=e.target.value;onChange()}}));
+    namePicker('Tous les cinéastes',()=>nameOpts('dir',FILMS.filter(f=>metaMatch(f,Object.assign({},o,{dir:''})))),o.dir,v=>{o.dir=v;onChange()}),
+    namePicker('Tous les acteurs',()=>nameOpts('act',FILMS.filter(f=>metaMatch(f,Object.assign({},o,{act:''})))),o.act,v=>{o.act=v;onChange()}));
   return grid;
 }
 function renderIdeas(){
@@ -1205,6 +1216,39 @@ function activeCount(F){
   if(F!==afilt&&F.st!=='todo')n++;
   return n;
 }
+/* liste déroulante avec recherche : noms présents dans les films sélectionnés */
+function namePicker(allLabel,getOpts,value,onPick){
+  const root=h('div',{class:'p-pick'});
+  const btn=h('button',{type:'button',class:'p-pickbtn','aria-expanded':'false'},h('span',{class:'p-pickv'},value||allLabel));
+  const q=h('input',{type:'search',placeholder:'Rechercher…','aria-label':'Rechercher un nom'});
+  const list=h('div',{class:'p-picklist'});
+  const panel=h('div',{class:'p-pickpanel hide'},q,list);
+  let opts=[];
+  const draw=()=>{
+    list.textContent='';
+    const v=norm(q.value.trim());
+    const item=(name,label,n)=>h('button',{type:'button',class:'p-pickit'+((name||'')===(value||'')?' on':''),onclick:()=>{value=name;btn.firstChild.textContent=name||allLabel;close();onPick(name)}},h('span',null,label),n!=null?h('span',{class:'p-mute'},n):null);
+    if(!v)list.append(item('',allLabel,null));
+    const L=opts.filter(o=>!v||norm(o[0]).includes(v));
+    L.forEach(o=>list.append(item(o[0],o[0],o[1])));
+    if(!L.length)list.append(h('div',{class:'p-mute',style:'padding:8px 10px'},'Aucun résultat'));
+  };
+  const open=()=>{opts=getOpts();q.value='';draw();panel.classList.remove('hide');root.classList.add('open');btn.setAttribute('aria-expanded','true');list.scrollTop=0};
+  const close=()=>{panel.classList.add('hide');root.classList.remove('open');btn.setAttribute('aria-expanded','false')};
+  q.oninput=draw;
+  btn.onclick=()=>panel.classList.contains('hide')?open():close();
+  root.append(btn,panel);
+  return root;
+}
+/* noms (réalisateurs ou acteurs) des films qui passent les autres filtres, avec leur nombre de films */
+function nameOpts(kind,films){
+  const n=new Map();
+  films.forEach(f=>{
+    const s=kind==='dir'?names(f[2]):new Set(castOf(f[0]));
+    s.forEach(x=>{if(x&&x.toLowerCase()!=='collectif')n.set(x,(n.get(x)||0)+1)});
+  });
+  return [...n.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'fr'));
+}
 function filterControls(F,onChange,noState){
   const root=h('div');
   const moods=h('div',{class:'p-moods'});
@@ -1218,8 +1262,8 @@ function filterControls(F,onChange,noState){
     sel('Époque',[['','Toutes les époques'],['muet','Muet'],['1930','Années 30'],['1940','1940–1959'],['1960','1960–1979'],['1980','1980 et après']],F.era,v=>{F.era=v;onChange()}),
     sel('Durée',[['','Toutes durées'],['90','90 min max'],['120','2 h max'],['150','2 h 30 max'],['long','Plus de 2 h 30']],F.dur,v=>{F.dur=v;onChange()}),
     sel('Courant',courOptions(),F.cour,v=>{F.cour=v;onChange()}),
-    h('input',{type:'text',list:'p-dl-dir',placeholder:'Cinéaste',value:F.dir,'aria-label':'Réalisateur',oninput:e=>{F.dir=e.target.value;clearTimeout(t1);t1=setTimeout(onChange,200)}}),
-    h('input',{type:'text',list:'p-dl-act',placeholder:'Acteur, actrice',value:F.act,'aria-label':'Acteur vedette',oninput:e=>{F.act=e.target.value;clearTimeout(t2);t2=setTimeout(onChange,200)}}),
+    namePicker('Tous les cinéastes',()=>nameOpts('dir',visibleFilms(Object.assign({},F,{dir:''}))),F.dir,v=>{F.dir=v;onChange()}),
+    namePicker('Tous les acteurs',()=>nameOpts('act',visibleFilms(Object.assign({},F,{act:''}))),F.act,v=>{F.act=v;onChange()}),
     sel('Genre',[['','Fiction et docs'],['fiction','Fiction'],['doc','Documentaires']],F.kind,v=>{F.kind=v;onChange()}),
     sel('Tri',[['rank','Par classement'],['dur','Par durée'],['year','Par année'],['title','Par titre']],F.sort,v=>{F.sort=v;onChange()}));
   root.append(moods,grid);

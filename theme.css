@@ -165,7 +165,7 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 .p-soft:disabled{opacity:.3;cursor:not-allowed;color:var(--mute)}
 .p-soft:disabled:hover{color:var(--mute)}
 /* horaire au-dessus de l'affiche, à hauteur du titre */
-.p-it.film .p-time{font-size:15px;line-height:22px;margin:0 0 8px}
+.p-it.film .p-time{font-size:17px;line-height:22px;margin:0 0 8px}
 .p-it.film .tt{line-height:22px;margin-top:0}
 
 .p-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 16px}
@@ -185,3 +185,36 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 .p-catbar button{flex:none;white-space:nowrap}
 .p-catbar .p-count{flex:none;margin:0 2px 0 auto;font-size:18px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .p-sticky{border-bottom:0}
+
+/* affiche = largeur du bouton « Ajouter un film » */
+.p-night{--pw:138px}
+.p-it.film .pc{width:var(--pw)}
+@media (max-width:380px){.p-it.film .pc{width:var(--pw)}}
+.p-addbtn{width:var(--pw);white-space:nowrap;padding-left:0;padding-right:0;text-align:center}
+/* étiquettes : film en haut, situation en dessous */
+.p-tg{display:flex;flex-wrap:wrap;gap:6px}
+.p-tg .p-tag{margin:0}
+.p-tg2{margin-top:-2px}
+.p-tag.cour{background:rgba(255,255,255,.12);color:#fff}
+.p-tg2 .p-tag{font-size:11.5px}
+/* fiche film : grille */
+.p-dgrid{display:grid;grid-template-columns:clamp(120px,31%,250px) minmax(0,1fr);column-gap:22px;row-gap:12px;align-items:start}
+.p-dgrid .p-dposter{width:100%;grid-column:1;grid-row:1}
+.p-dgrid .p-dinfo{grid-column:2;grid-row:1}
+.p-dgrid .p-dlink{grid-column:1;grid-row:2;align-self:center}
+.p-dgrid .p-dclose{grid-column:2;grid-row:2;justify-self:end;align-self:center}
+.p-dgrid .p-fixbox{grid-column:1/-1;grid-row:3}
+/* sélecteur de noms */
+.p-pick{min-width:0}
+.p-pick.open{grid-column:1/-1}
+.p-pickbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:15.5px;font-weight:400}
+.p-pickbtn::after{content:"";flex:none;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.6}
+.p-pickv{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-pickpanel{margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:8px;background:rgba(255,255,255,.04)}
+.p-pickpanel.hide{display:none}
+.p-pickpanel input{width:100%;margin-bottom:6px}
+.p-picklist{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:1px}
+.p-pickit{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;font:inherit;font-size:15px;font-weight:400}
+.p-pickit:hover{background:rgba(255,255,255,.08)}
+.p-pickit.on{background:rgba(255,255,255,.14);font-weight:600}
+.p-pickbtn{min-height:41px}
