@@ -1271,7 +1271,7 @@ function renderNight(day,active){
       let acts=null,nt=null,tags=null;
       if(active){
         const first=x.i===0&&day<=today();
-        acts=h('div',{class:'acts'},
+        if(!it.seen)acts=h('div',{class:'acts'},
           h('button',{type:'button',class:it.seen?'':'p-soft',title:it.seen?'Retirer « vu »':'Marquer comme vu',onclick:()=>toggleItem(day,it)},it.seen?'Vu ✓':'Vu'),
           h('button',{type:'button',class:'p-soft p-arr',disabled:first,onclick:()=>moveItem(day,it,-1),'aria-label':'Monter',title:first?'Impossible de remonter dans le passé':'Monter'},'↑'),
           h('button',{type:'button',class:'p-soft p-arr',onclick:()=>moveItem(day,it,1),'aria-label':'Descendre',title:'Descendre'},'↓'),
