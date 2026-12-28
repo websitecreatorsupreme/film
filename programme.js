@@ -1246,7 +1246,7 @@ function renderNight(day,active){
   const wrap=h('div',{class:'p-night'+(active?' p-active':'')+(day===today()?' p-today':''),'data-day':day});
   const empty=!n||!n.items.length;
   wrap.append(h('div',{class:'p-row p-nhead'},
-    h('b',{class:'p-nd'},day===today()?'Ce soir':dayLabel(day,true)),
+    h('b',{class:'p-nd'},day===today()?'Ce soir':day===addDays(today(),-1)?'Hier':day===addDays(today(),1)?'Demain':dayLabel(day,true)),
     active&&n&&n.items.length?h('div',{class:'p-ctlr'},
       lockButton(day,n),
       h('button',{type:'button',class:'p-soft',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'Décaler (+1 jour)')):null));
