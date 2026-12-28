@@ -302,7 +302,5 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-abio.clip{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;overscroll-behavior:contain}
 
 /* calendrier : soirée dépliable */
-.p-cal .p-chev{margin-left:auto;flex:none;color:var(--mute);font-size:18px;line-height:20px;transition:transform .15s}
-.p-cal.open .p-chev{transform:rotate(90deg);color:#fff}
 .p-cal.open{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
 .p-calx{margin:6px 0 14px}
