@@ -219,18 +219,18 @@ function scheduleFilms(ids,day,replaceItem){
     });
   },[day]);
 }
-function markSeen(id,date){
+function markSeen(id,date,keepFuture){
   const f=byId.get(id);const st=filmState(id);
   mutate('« '+title(f)+' » marqué comme vu',touched=>{
     let found=false;
     Object.keys(plan).forEach(d=>{
       plan[d].items.forEach(it=>{if(it.f===id&&!it.raw&&!it.seen&&d<=date){it.seen=1;found=true;touched.add(d)}});
     });
-    // séances futures : on les ramène à la date de visionnage
-    const fut=[];
-    Object.keys(plan).forEach(d=>{plan[d].items.forEach(it=>{if(it.f===id&&!it.raw&&!it.seen&&d>date)fut.push(it)})});
-    if(fut.length||!st.any){
-      removeUnseen(id,touched);
+    /* séances futures : conservées ou retirées selon le choix */
+    let fut=0;
+    Object.keys(plan).forEach(d=>{plan[d].items.forEach(it=>{if(it.f===id&&!it.raw&&!it.seen&&d>date)fut++})});
+    if(fut&&!keepFuture)removeUnseen(id,touched);
+    if(!found&&(fut||!st.any)){
       const n=nightOf(date,true);touched.add(date);
       const parts=f[5]?[1,2]:[0];
       parts.forEach(p=>{if(!n.items.some(it=>it.f===id&&it.p===p&&it.seen))n.items.push({f:id,p,seen:1})});
@@ -941,7 +941,6 @@ function openDetail(f,back){
     const ic=h('span',{class:'p-ic'});ic.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
     backBtn.append(ic,'Retour');
   }
-  const here=()=>openDetail(f,back);
   box.append(
     h('div',{class:'p-dgrid'},
       h('div',{class:'p-dposter'},backBtn,posterEl(f,true)),
@@ -954,9 +953,9 @@ function openDetail(f,back){
               if(ent)return h('button',{type:'button',class:'p-soft',title:'Changer la date',onclick:()=>openMoveDlg(ent.day,ent.it)},'Prévu '+dayLabel(ent.day));
               return h('button',{type:'button',class:'primary',onclick:()=>{close();openDlg(f)}},target?('Choisir pour le '+dayLabel(target.day)):'Programmer');
             })(),
-            st.seen?h('button',{type:'button',onclick:()=>{close();unmarkSeen(f[0])}},'Pas vu'):h('button',{type:'button',onclick:()=>{close();openSeenDlg(f)}},'Vu ✓'))),
-        h('div',{class:'p-mute'},dirLinks(f,here),' · '+f[3]+' · '+(f[8]?fmtDur(f[8]):'durée à vérifier')+(f[5]?' · 2 séances':'')),
-        cs.length&&cs[0]!=='Collectif'?h('div',{class:'p-mute'},'Avec ',nameLinks(cs,f,here)):null,
+            st.seen?h('button',{type:'button',title:'Retirer « vu »',onclick:()=>{close();unmarkSeen(f[0])}},'Vu ✓'):h('button',{type:'button',class:'p-soft',onclick:()=>{close();openSeenDlg(f)}},'Vu'))),
+        h('div',{class:'p-mute'},dirLinks(f,back),' · '+f[3]+' · '+(f[8]?fmtDur(f[8]):'durée à vérifier')+(f[5]?' · 2 séances':'')),
+        cs.length&&cs[0]!=='Collectif'?h('div',{class:'p-mute'},'Avec ',nameLinks(cs,f,back)):null,
         h('div',{class:'p-tg'},traitTags(f)),
         statusTags(f).length?h('div',{class:'p-tg p-tg2'},statusTags(f)):null,
         h('div',{class:'p-dnote'},f[7]||'Pas de fiche pour ce film.')),
@@ -1050,16 +1049,28 @@ function openDlg(f){
 }
 function openSeenDlg(f){
   if(!loaded){toast('Le planning est encore en chargement…');return}
-  const st=filmState(f[0]);
   const {dlg,box}=dlgBox();
   const date=h('input',{type:'date',value:today(),id:'p-sd'});
+  let keep=false;
+  const note=h('div',{class:'p-seennote'});
+  const drawNote=()=>{
+    note.textContent='';
+    const days=allEntries().filter(x=>x.it.f===f[0]&&!x.it.raw&&!x.it.seen&&x.day>date.value).map(x=>x.day);
+    if(!days.length)return;
+    const lbl=days.map(d=>dayLabel(d));
+    const when=lbl.length>1?lbl.slice(0,-1).join(', ')+' et '+lbl[lbl.length-1]:lbl[0];
+    const seg=h('div',{class:'p-seg'});
+    [[true,'Oui'],[false,'Non']].forEach(([v,l])=>seg.append(h('button',{type:'button',class:'p-mood'+(keep===v?' on':''),'aria-pressed':keep===v?'true':'false',onclick:()=>{keep=v;drawNote()}},l)));
+    note.append(h('div',{class:'p-mute'},'Ce film est aussi prévu '+(days.length>1?'les ':'le ')+when+(when.endsWith('.')?'':'.')+' Souhaitez-vous conserver '+(days.length>1?'ces séances':'cette séance')+' ?'),seg);
+  };
+  date.onchange=date.oninput=drawNote;
   box.append(h('h3',null,'Marquer « vu »'),h('div',{class:'p-mute'},f[1]+' — '+metaLine(f)),
     h('div',null,h('label',{for:'p-sd'},'Vu le'),date),
-    st.scheduled?h('div',{class:'p-mute'},'Les séances prévues plus tard seront retirées du planning.'):null,
-    h('div',{class:'p-mute'},'Le film restera dans le fichier .ics, à cette date.'),
+    note,
     h('div',{class:'p-row'},h('span',{class:'p-sp'}),
       h('button',{type:'button',onclick:()=>dlg.classList.remove('on')},'Annuler'),
-      h('button',{type:'button',class:'primary',onclick:()=>{const d=date.value;if(!/^\d{4}-\d\d-\d\d$/.test(d))return;dlg.classList.remove('on');markSeen(f[0],d)}},'Enregistrer')));
+      h('button',{type:'button',class:'primary',onclick:()=>{const d=date.value;if(!/^\d{4}-\d\d-\d\d$/.test(d))return;const k=keep&&allEntries().some(x=>x.it.f===f[0]&&!x.it.raw&&!x.it.seen&&x.day>d);dlg.classList.remove('on');markSeen(f[0],d,k)}},'Enregistrer')));
+  drawNote();
   dlg.classList.add('on');
 }
 function openMoveDlg(day,it){
@@ -1164,7 +1175,7 @@ function renderNight(day,active){
       if(active){
         const first=x.i===0&&day<=today();
         acts=h('div',{class:'acts'},
-          h('button',{type:'button',class:'p-soft',onclick:()=>toggleItem(day,it)},it.seen?'Pas vu':'Vu ✓'),
+          h('button',{type:'button',class:it.seen?'':'p-soft',title:it.seen?'Retirer « vu »':'Marquer comme vu',onclick:()=>toggleItem(day,it)},it.seen?'Vu ✓':'Vu'),
           h('button',{type:'button',class:'p-soft p-arr',disabled:first,onclick:()=>moveItem(day,it,-1),'aria-label':'Monter',title:first?'Impossible de remonter dans le passé':'Monter'},'↑'),
           h('button',{type:'button',class:'p-soft p-arr',onclick:()=>moveItem(day,it,1),'aria-label':'Descendre',title:'Descendre'},'↓'),
           h('button',{type:'button',class:'p-soft',onclick:()=>openMoveDlg(day,it)},'Déplacer'),
@@ -1295,7 +1306,7 @@ function renderCatchup(){
     h('div',{class:'p-mute'},'Séances passées pas marquées comme vues.'));
   miss.slice(0,8).forEach(x=>{
     wrap.append(h('div',{class:'p-it'},h('div',{class:'tm'},dayLabel(x.day)),h('div',{class:'bd'},h('div',{class:'tt'},itemTitle(x.it)),
-      h('div',{class:'acts'},h('button',{type:'button',onclick:()=>toggleItem(x.day,x.it)},'Vu ✓'),
+      h('div',{class:'acts'},h('button',{type:'button',class:'p-soft',onclick:()=>toggleItem(x.day,x.it)},'Vu'),
         h('button',{type:'button',onclick:()=>{const f=byId.get(x.it.f);scheduleFilm(f[0],curDay<today()?today():curDay)}},'Reprogrammer ce soir')))));
   });
   if(miss.length>8)wrap.append(h('div',{class:'p-mute'},'… et '+(miss.length-8)+' autres.'));

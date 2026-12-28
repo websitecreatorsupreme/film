@@ -280,3 +280,9 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-abar .p-more{white-space:nowrap;font-size:13px}
 .p-abar a.p-tmdb{font-size:13px}
 .p-abar{gap:10px}
+
+/* modale « vu » : choix de conserver les séances futures */
+.p-seennote{display:flex;flex-direction:column;gap:8px}
+.p-seennote:empty{display:none}
+.p-seg{display:flex;gap:8px}
+.p-seg .p-mood{min-width:64px;text-align:center}
