@@ -857,31 +857,51 @@ function openActor(name,from,kind){
   const {dlg,box}=dlgBox(true);
   box.classList.add('detail');
   const close=()=>dlg.classList.remove('on');
-  const films=FILMS.filter(f=>kind==='dir'?names(f[2]).has(name):castOf(f[0]).includes(name)).sort((a,b)=>a[3]-b[3]);
+  let films=FILMS.filter(f=>kind==='dir'?names(f[2]).has(name):castOf(f[0]).includes(name));
+  if(from&&!films.includes(from))films.push(from);
+  films.sort((a,b)=>a[3]-b[3]);
   const info=h('div',{class:'p-dinfo'},h('h3',null,name),h('div',{class:'p-mute'},tmdbKey?'Chargement…':'Ajoute ta clé TMDB (Catalogue → Affiches) pour voir la biographie.'));
   const photo=h('div',{class:'p-aphoto'});
-  const list=h('div',{class:'p-alist'},
-    h('div',{class:'p-mute',style:'margin-bottom:6px'},films.length+' film'+(films.length>1?'s':'')+' dans ta liste'),
-    films.map(f=>h('button',{type:'button',class:'p-pickit',onclick:()=>openDetail(f)},h('span',null,f[1]),h('span',{class:'p-mute'},f[3]))));
+  const shelf=h('div',{class:'p-afilms'},films.map(f=>{
+    const t=h('div',{class:'p-afilm',onclick:()=>openDetail(f)},posterEl(f,false),h('div',{class:'tt'},f[1]),h('div',{class:'mm'},f[3]));
+    return t;
+  }));
   box.append(
     h('div',{class:'p-ahead'},photo,info),
-    list,
+    h('div',{class:'p-alist'},
+      h('div',{class:'p-mute',style:'margin-bottom:8px'},films.length+' film'+(films.length>1?'s':'')+' dans ta liste'),
+      shelf),
     h('div',{class:'p-row'},from?h('button',{type:'button',onclick:()=>openDetail(from)},'Retour'):null,h('span',{class:'p-sp'}),h('button',{type:'button',onclick:close},'Fermer')));
   dlg.classList.add('on');
-  pinTop(dlg,box);
   if(!tmdbKey)return;
   fetchPerson(name,kind).then(r=>{
     if(!dlg.classList.contains('on')||!info.isConnected)return;
     info.textContent='';
     info.append(h('h3',null,r.name||name));
-    if(r.none){info.append(h('div',{class:'p-mute'},'Aucune fiche trouvée sur TMDB.'));return}
-    const life=[r.bd?('Né(e) le '+fmtDate(r.bd)):'',r.dd?('mort(e) le '+fmtDate(r.dd)):''].filter(Boolean).join(' · ');
-    if(life)info.append(h('div',{class:'p-mute'},life));
-    if(r.pob)info.append(h('div',{class:'p-mute'},r.pob));
-    info.append(r.bio?h('div',{class:'p-dnote'},r.bio,r.lang==='en'?h('div',{class:'p-mute',style:'margin-top:6px'},'Biographie disponible seulement en anglais.'):null):h('div',{class:'p-mute'},'Pas de biographie sur TMDB.'));
-    info.append(h('a',{class:'p-mute',href:'https://www.themoviedb.org/person/'+r.id,target:'_blank',rel:'noopener'},'Voir sur TMDB'));
-    if(r.photo)photo.append(h('img',{src:IMG+'w185'+r.photo,alt:name}));
-  }).catch(()=>{if(info.isConnected){info.textContent='';info.append(h('h3',null,name),h('div',{class:'p-mute'},'Impossible de charger la fiche (clé TMDB ou connexion).'))}});
+    let bio=null;
+    if(r.none){info.append(h('div',{class:'p-mute'},'Aucune fiche trouvée sur TMDB.'))}
+    else{
+      if(r.bio){
+        bio=h('div',{class:'p-dnote p-abio'},r.bio);
+        info.append(bio);
+        if(r.lang==='en')info.append(h('div',{class:'p-mute'},'Biographie disponible seulement en anglais.'));
+      }else info.append(h('div',{class:'p-mute'},'Pas de biographie sur TMDB.'));
+      info.append(h('a',{class:'p-mute p-tmdb',href:'https://www.themoviedb.org/person/'+r.id,target:'_blank',rel:'noopener'},'Voir sur TMDB'));
+      if(r.photo)photo.append(h('img',{src:IMG+'w185'+r.photo,alt:name}));
+      else photo.classList.add('none');
+    }
+    /* biographie : coupée à la hauteur de la photo, avec « Afficher plus » */
+    if(bio){
+      const ph=photo.classList.contains('none')?220:photo.getBoundingClientRect().height;
+      const room=Math.max(78,Math.floor(ph-info.querySelector('h3').getBoundingClientRect().height-8-30));
+      if(bio.scrollHeight>room+4){
+        bio.style.maxHeight=room+'px';bio.classList.add('clip');
+        const more=h('button',{type:'button',class:'p-linkbtn p-more',onclick:()=>{const open=bio.classList.toggle('clip');bio.style.maxHeight=open?room+'px':'none';more.textContent=open?'Afficher plus':'Afficher moins';dlg.style.alignItems='';box.style.marginTop='';box.style.maxHeight='';if(open)pinTop(dlg,box)}},'Afficher plus');
+        bio.after(more);
+      }
+    }
+    pinTop(dlg,box);
+  }).catch(()=>{if(info.isConnected){info.textContent='';info.append(h('h3',null,name),h('div',{class:'p-mute'},'Impossible de charger la fiche (clé TMDB ou connexion).'));pinTop(dlg,box)}});
 }
 function openDetail(f){
   const st=filmState(f[0]);

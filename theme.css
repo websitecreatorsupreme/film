@@ -224,9 +224,10 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 .p-namebtn:hover{color:#fff;text-decoration-style:solid}
 #p-dlg .p-namebtn{background:none;border:0;padding:0}
 .p-ahead{display:flex;gap:20px;align-items:flex-start}
-.p-aphoto{flex:none;width:clamp(96px,28%,170px)}
-.p-aphoto img{width:100%;display:block;border-radius:10px}
-.p-alist{border-top:1px solid var(--line);padding-top:12px;max-height:200px;overflow-y:auto}
+.p-aphoto{flex:none;width:clamp(96px,28%,170px);aspect-ratio:2/3;background:rgba(255,255,255,.05);border-radius:10px;overflow:hidden}
+.p-aphoto.none{display:none}
+.p-aphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.p-alist{border-top:1px solid var(--line);padding-top:12px}
 
 /* fiche film : titre aligné sur les boutons, lien discret */
 .p-dtop{align-items:center}
@@ -235,3 +236,14 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 .p-linkbtn:hover{text-decoration:underline;text-underline-offset:3px;color:#fff}
 #p-dlg .p-linkbtn{text-decoration:none}
 #p-dlg .p-linkbtn:hover{text-decoration:underline}
+
+/* fiche personne : biographie coupée, étagère de films, noms en blanc */
+.p-abio.clip{overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.p-more{align-self:flex-start;color:#fff}
+.p-tmdb{text-decoration:underline;text-underline-offset:3px}
+.p-afilms{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.p-afilm{flex:none;width:92px;cursor:pointer}
+.p-afilm .p-poster{width:100%;border-radius:6px;cursor:pointer}
+.p-afilm .tt{font-size:13px;font-weight:600;line-height:1.25;margin-top:7px}
+.p-afilm .mm{font-size:12px;color:var(--mute);margin-top:2px}
+#p-dlg .p-namebtn{color:#fff;text-decoration-color:rgba(255,255,255,.45)}
