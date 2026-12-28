@@ -978,7 +978,7 @@ function lockButton(day,n){
   const locked=n.items.every(isLocked);
   const b=h('button',{type:'button',class:'p-soft p-lockbtn',onclick:()=>toggleLock(day)});
   const ic=h('span',{class:'p-ic'});ic.innerHTML=locked?LOCK_SVG.closed:LOCK_SVG.open;
-  b.append(ic,locked?'Déverrouiller':'Verrouiller cette soirée');
+  b.append(ic,locked?'Déverrouiller':'Verrouiller');
   return b;
 }
 function renderNight(day,active){
@@ -990,11 +990,18 @@ function renderNight(day,active){
     h('b',{class:'p-nd'},dayLabel(day,true)+(day===today()?' (ce soir)':'')),
     h('span',{class:'p-sp'}),
     active&&n?h('span',{class:'p-row',style:'flex-wrap:nowrap'},h('label',{class:'p-mute',for:'p-t0-'+day},'Début'),h('input',{type:'time',id:'p-t0-'+day,value:n.t0||DEFAULT_T0,onchange:e=>setT0(day,e.target.value)})):null));
-  if(active&&!isPast&&day===today()){
-    const cur=n&&n.cap!=null?n.cap:null;
-    const seg=h('div',{class:'p-capbar'},h('span',{class:'p-mute'},'Nombre de films :'));
-    [[null,'Auto'],[0,'0'],[1,'1'],[2,'2'],[3,'3']].forEach(([v,l])=>seg.append(h('button',{type:'button',class:'p-mood'+(cur===v?' on':''),'aria-pressed':cur===v?'true':'false',onclick:()=>{if(cur!==v)setCap(day,v)}},l)));
-    wrap.append(seg);
+  if(active){
+    const ctl=h('div',{class:'p-ctl'});
+    if(!isPast&&day===today()){
+      const cur=n&&n.cap!=null?n.cap:null;
+      const seg=h('div',{class:'p-capbar'},h('span',{class:'p-mute'},'Nombre de films :'));
+      [[null,'Auto'],[0,'0'],[1,'1'],[2,'2'],[3,'3']].forEach(([v,l])=>seg.append(h('button',{type:'button',class:'p-mood'+(cur===v?' on':''),'aria-pressed':cur===v?'true':'false',onclick:()=>{if(cur!==v)setCap(day,v)}},l)));
+      ctl.append(seg);
+    }
+    if(n&&n.items.length)ctl.append(h('div',{class:'p-ctlr'},
+      lockButton(day,n),
+      h('button',{type:'button',class:'p-soft',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'Décaler (+1 jour)')));
+    if(ctl.childNodes.length)wrap.append(ctl);
   }
   if(!n||!n.items.length){
     wrap.append(h('div',{class:'p-mute',style:'padding:6px 0'},n&&n.cap===0?'Jour sans film.':'Rien de prévu.'));
@@ -1027,9 +1034,7 @@ function renderNight(day,active){
   }
   if(active){
     wrap.append(h('div',{class:'p-row',style:'margin-top:14px'},
-      h('button',{type:'button',class:'p-soft',onclick:()=>openAddDlg(day)},'Ajouter un film'),
-      n&&n.items.length?lockButton(day,n):null,
-      n&&n.items.length?h('button',{type:'button',class:'p-soft',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'Décaler cette soirée et les suivantes (+1 jour)'):null));
+      h('button',{type:'button',onclick:()=>openAddDlg(day)},'Ajouter un film')));
   }
   return wrap;
 }

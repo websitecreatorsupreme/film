@@ -170,3 +170,8 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 /* horaire au-dessus de l'affiche, à hauteur du titre */
 .p-it.film .p-time{font-size:15px;line-height:22px;margin:0 0 8px}
 .p-it.film .tt{line-height:22px;margin-top:0}
+
+.p-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 16px}
+.p-ctl .p-capbar{margin:0}
+.p-ctlr{display:flex;gap:8px;margin-left:auto}
+.p-ctl .p-capbar{gap:5px}.p-ctl .p-capbar .p-mood{padding:6px 10px;min-width:34px}
