@@ -1545,8 +1545,8 @@ function renderCal(){
       render();
     };
     const row=h('div',{class:'p-cal'+(isT?' today':'')+(has?'':' empty')+(open?' open':''),'data-day':day,'aria-expanded':canOpen&&!isT?(open?'true':'false'):null,onclick:toggle},h('div',{class:'d'},dayLabel(day)),f);
-    if(isT)list.append(h('div',{class:'p-todaybox'},row,h('div',{class:'p-todaydiv'}),renderNight(day,true)));
-    else{list.append(row);if(open)list.append(h('div',{class:'p-calx'},renderNight(day,true)))}
+    if(open)list.append(h('div',{class:'p-daybox'+(isT?' p-todaybox':'')},row,h('div',{class:'p-daydiv'}),renderNight(day,true)));
+    else list.append(row);
   }
   root.append(list);
   return root;
