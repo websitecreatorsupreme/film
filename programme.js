@@ -63,7 +63,7 @@ function eraOf(f){if(isSilent(f))return 'muet';const y=f[3];return y<1940?'1930'
 let db=null, loaded=false, failed=false, plan={}, curDay=today(), tab='cal', calMonth=today().slice(0,7), calOpen=null, calAll=false, calHide=new Set();
 let ranks=new Map(), undo=null, target=null, ideas=null, moodPick=new Set();
 const mf={era:'',cour:'',dir:'',act:''};
-const filt={cour:'',dir:'',act:'',moods:new Set(),tier:'',era:'',dur:'',kind:'',st:'todo',q:'',sort:'rank'};
+const filt={cour:'',dir:'',act:'',moods:new Set(),tier:'',era:'',dur:'',kind:'',st:'all',q:'',sort:'rank'};
 window.__filt=filt;
 const afilt={cour:'',dir:'',act:'',moods:new Set(),tier:'',era:'',dur:'',kind:'',st:'free',q:'',sort:'rank'};
 const dirty=new Set(); let saveTimer=null, saving=false, statusTxt='';
@@ -993,8 +993,8 @@ function filmTile(f){
   const st=filmState(f[0]);
   const cs=castOf(f[0]);
   const poster=posterEl(f,false);
-  const t=h('div',{class:'p-tile'+(f[4]?' doc':'')+(st.seen?' seen':''),onclick:()=>openDetail(f)},
-    h('div',{class:'p-pw'},poster,st.seen?h('span',{class:'p-badge'},'✓'):null),
+  const t=h('div',{class:'p-tile'+(f[4]?' doc':''),onclick:()=>openDetail(f)},
+    h('div',{class:'p-pw'},poster),
     h('div',{class:'p-info'},
       h('div',{class:'tt'},f[1]),
       h('div',{class:'mm'},f[2]+' · '+f[3]),
@@ -1407,7 +1407,7 @@ function sel(name,opts,val,on){
 }
 function activeCount(F){
   let n=F.moods.size;['tier','era','dur','cour','dir','act','kind'].forEach(k=>{if(F[k]!=='')n++});
-  if(F!==afilt&&F!==lfilt&&F.st!=='todo')n++;
+  if(F!==afilt&&F!==lfilt&&F.st!=='all')n++;
   return n;
 }
 /* liste déroulante avec recherche : noms présents dans les films sélectionnés */
@@ -1451,7 +1451,7 @@ function filterControls(F,onChange,noState){
   const tierOpts=[['','Tous les rangs'],...TIER_NAMES.map((n,i)=>[i,(i+1)+' · '+n]),['none','Non classés']];
   let t1=null,t2=null;
   const grid=h('div',{class:'p-filters'},
-    noState?null:sel('État',[['todo','À voir ou programmé'],['free','À voir, non programmé'],['sched','Programmé'],['seen','Déjà vus'],['all','Tous']],F.st,v=>{F.st=v;onChange()}),
+    noState?null:sel('État',[['all','Tous'],['todo','À voir ou programmé'],['free','À voir, non programmé'],['sched','Programmé'],['seen','Déjà vus']],F.st,v=>{F.st=v;onChange()}),
     sel('Rang',tierOpts,F.tier,v=>{F.tier=v;onChange()}),
     sel('Époque',[['','Toutes les époques'],['muet','Muet'],['1930','Années 30'],['1940','1940–1959'],['1960','1960–1979'],['1980','1980 et après']],F.era,v=>{F.era=v;onChange()}),
     sel('Durée',[['','Toutes durées'],['90','90 min max'],['120','2 h max'],['150','2 h 30 max'],['long','Plus de 2 h 30']],F.dur,v=>{F.dur=v;onChange()}),
@@ -1471,7 +1471,7 @@ function openFilters(F,onChange){
   upd();
   box.append(h('h3',null,'Filtrer'),ctl,
     h('div',{class:'p-row'},
-      h('button',{type:'button',onclick:()=>{Object.assign(F,{cour:'',dir:'',act:'',tier:'',era:'',dur:'',kind:'',st:F===afilt?'free':'todo',sort:'rank'});F.moods.clear();onChange();openFilters(F,onChange)}},'Réinitialiser'),
+      h('button',{type:'button',onclick:()=>{Object.assign(F,{cour:'',dir:'',act:'',tier:'',era:'',dur:'',kind:'',st:F===afilt?'free':'all',sort:'rank'});F.moods.clear();onChange();openFilters(F,onChange)}},'Réinitialiser'),
       h('span',{class:'p-sp'}),
       h('button',{type:'button',class:'primary',onclick:()=>{dlg.classList.remove('on');onChange()}},cnt)));
   dlg.classList.add('on');

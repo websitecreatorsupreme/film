@@ -319,3 +319,9 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-calbar{flex-wrap:wrap;row-gap:8px}
 .p-calact{display:flex;gap:8px;margin-left:auto}
 @media (max-width:560px){.p-cal,.p-night{scroll-margin-top:112px}}
+/* soirée du jour : couleur dédiée */
+:root{--td-bg:rgba(184,164,255,.3);--td-bd:#c4b2ff;--td-tx:#fff}
+.p-cal.today{background:var(--td-bg);border-color:var(--td-bd)}
+.p-cal.today .d,.p-cal.today .f{color:var(--td-tx)}
+.p-cal.today+.p-calx .p-night{background:var(--td-bg);border-color:var(--td-bd)}
+.p-cal.today+.p-calx .p-night .p-nd{color:var(--td-tx)}
