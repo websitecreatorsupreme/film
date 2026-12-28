@@ -297,3 +297,6 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-cal .d{flex:none;width:112px;white-space:nowrap}
 /* biographie coupée : dégradé léger, qui ne démarre pas trop haut */
 .p-abio.clip{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),rgba(0,0,0,.55) calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),rgba(0,0,0,.55) calc(100% - 16px),transparent)}
+
+/* biographie coupée : défilement possible dans le cadre */
+.p-abio.clip{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;overscroll-behavior:contain}
