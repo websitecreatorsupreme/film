@@ -906,12 +906,16 @@ function openDetail(f){
         h('div',{class:'p-dtop'},
           h('h3',null,f[1]),
           h('div',{class:'p-dacts'},
-            h('button',{type:'button',class:'primary',onclick:()=>{close();openDlg(f)}},target?('Choisir pour le '+dayLabel(target.day)):'Programmer'),
+            (()=>{
+              const ent=(!target&&!st.seen&&st.scheduled)?allEntries().find(x=>x.it.f===f[0]&&!x.it.seen):null;
+              if(ent)return h('button',{type:'button',class:'p-soft',title:'Changer la date',onclick:()=>openMoveDlg(ent.day,ent.it)},'Prévu '+dayLabel(ent.day));
+              return h('button',{type:'button',class:'primary',onclick:()=>{close();openDlg(f)}},target?('Choisir pour le '+dayLabel(target.day)):'Programmer');
+            })(),
             st.seen?h('button',{type:'button',onclick:()=>{close();unmarkSeen(f[0])}},'Pas vu'):h('button',{type:'button',onclick:()=>{close();openSeenDlg(f)}},'Vu ✓'))),
         h('div',{class:'p-mute'},dirLinks(f),' · '+f[3]+' · '+(f[8]?fmtDur(f[8]):'durée à vérifier')+(f[5]?' · 2 séances':'')),
         cs.length&&cs[0]!=='Collectif'?h('div',{class:'p-mute'},'Avec ',nameLinks(cs,f)):null,
         h('div',{class:'p-tg'},traitTags(f)),
-        h('div',{class:'p-tg p-tg2'},statusTags(f)),
+        statusTags(f).length?h('div',{class:'p-tg p-tg2'},statusTags(f)):null,
         h('div',{class:'p-dnote'},f[7]||'Pas de fiche pour ce film.')),
       h('div',{class:'p-dlink'},tmdbKey?h('button',{type:'button',class:'p-linkbtn',onclick:()=>fixbox.classList.toggle('hide')},'Ce n’est pas la bonne affiche ?'):null),
       h('div',{class:'p-dclose'},h('button',{type:'button',onclick:close},'Fermer')),
@@ -1065,14 +1069,12 @@ function traitTags(f){
   courOf(f[0]).map(k=>COURL[k]).filter(Boolean).forEach(l=>t.push(h('span',{class:'p-tag cour'},l)));
   return t.concat(moodTags(f));
 }
-/* étiquettes de situation : vu, prévu, classement */
+/* étiquettes de situation : vu / commencé (le « prévu » est porté par le bouton, le rang n'est plus affiché) */
 function statusTags(f){
-  const st=filmState(f[0]);const r=ranks.get(f[0]);
+  const st=filmState(f[0]);
   const t=[];
   if(st.seen)t.push(h('span',{class:'p-tag seen'},'Vu'));
   else if(st.partlySeen)t.push(h('span',{class:'p-tag seen'},'Commencé'));
-  if(st.scheduled)t.push(h('span',{class:'p-tag sch'},'Prévu '+dayLabel(st.scheduled)));
-  t.push(h('span',{class:'p-tag'},r?('n° '+r.rank+' · '+TIER_NAMES[r.tier]):'non classé'));
   return t;
 }
 function nightTags(f){return traitTags(f)}

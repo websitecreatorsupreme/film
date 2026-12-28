@@ -227,3 +227,11 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 .p-aphoto{flex:none;width:clamp(96px,28%,170px)}
 .p-aphoto img{width:100%;display:block;border-radius:10px}
 .p-alist{border-top:1px solid var(--line);padding-top:12px;max-height:200px;overflow-y:auto}
+
+/* fiche film : titre aligné sur les boutons, lien discret */
+.p-dtop{align-items:center}
+.p-dgrid .p-dlink,.p-dgrid .p-dclose{margin-top:-8px}
+.p-linkbtn{text-decoration:none}
+.p-linkbtn:hover{text-decoration:underline;text-underline-offset:3px;color:#fff}
+#p-dlg .p-linkbtn{text-decoration:none}
+#p-dlg .p-linkbtn:hover{text-decoration:underline}
