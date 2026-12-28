@@ -1245,11 +1245,6 @@ function renderNight(day,active){
   const isPast=day<today();
   const wrap=h('div',{class:'p-night'+(active?' p-active':'')+(day===today()?' p-today':''),'data-day':day});
   const empty=!n||!n.items.length;
-  wrap.append(h('div',{class:'p-row p-nhead'},
-    h('b',{class:'p-nd'},day===today()?'Ce soir':day===addDays(today(),-1)?'Hier':day===addDays(today(),1)?'Demain':dayLabel(day,true)),
-    active&&n&&n.items.length?h('div',{class:'p-ctlr'},
-      lockButton(day,n),
-      h('button',{type:'button',class:'p-soft',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'Décaler (+1 jour)')):null));
   if(empty){
     if(isPast)wrap.append(h('div',{class:'p-mute',style:'padding:6px 0'},'Jour sans film.'));
     else wrap.append(h('div',{class:'p-empty',role:'button',tabindex:'0',onclick:()=>openAddDlg(day),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAddDlg(day)}}},
@@ -1286,13 +1281,13 @@ function renderNight(day,active){
   }
   if(active&&!isPast){
     const foot=h('div',{class:'p-nfoot'});
-    if(day===today()||empty){
+    {
       const cur=n&&n.cap!=null?n.cap:null;
       const seg=h('div',{class:'p-capbar'});
       [[null,'Auto'],[0,'0'],[1,'1'],[2,'2'],[3,'3']].forEach(([v,l])=>seg.append(h('button',{type:'button',class:'p-mood'+(cur===v?' on':''),'aria-pressed':cur===v?'true':'false',onclick:()=>{if(cur!==v)setCap(day,v)}},l)));
       foot.append(h('div',{class:'p-capgrp'},h('span',{class:'p-mute'},'Nombre de films :'),seg));
     }
-    if(!empty)foot.append(h('button',{type:'button',class:'p-addbtn',onclick:()=>openAddDlg(day)},'Ajouter un film'));
+    if(!empty)foot.prepend(h('button',{type:'button',class:'p-addbtn',onclick:()=>openAddDlg(day)},'Ajouter un film'));
     if(foot.childNodes.length)wrap.append(foot);
   }
   return wrap;
@@ -1547,10 +1542,15 @@ function renderCal(){
       const bd=body(),r2=bd&&bd.querySelector('.p-cal[data-day="'+day+'"]');
       if(r2)bd.scrollTop+=r2.getBoundingClientRect().top-top0;
     };
-    const row=h('div',{class:'p-cal'+(isT?' today':'')+(has?'':' empty')+(open?' open':''),'data-day':day,'aria-expanded':canOpen&&!isT?(open?'true':'false'):null,onclick:toggle},h('div',{class:'d'},dayLabel(day)),f);
+    const lab=isT?'Ce soir':day===addDays(today(),-1)?'Hier':day===addDays(today(),1)?'Demain':dayLabel(day);
+    const withCtl=open&&has;
+    const row=h('div',{class:'p-cal'+(isT?' today':'')+(has?'':' empty')+(open?' open':'')+(withCtl?' hasctl':''),'data-day':day,'aria-expanded':canOpen&&!isT?(open?'true':'false'):null,onclick:toggle},h('div',{class:'d'},lab),f,
+      withCtl?h('div',{class:'p-rowctl',onclick:e=>e.stopPropagation()},lockButton(day,n),
+        h('button',{type:'button',class:'p-soft',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'Décaler (+1 jour)')):null);
     if(open)list.append(h('div',{class:'p-daybox'+(isT?' p-todaybox':'')},row,renderNight(day,true)));
     else list.append(row);
   }
+  [...list.children].forEach((c,i,a)=>{if(i&&c.classList.contains('p-daybox')&&a[i-1].classList.contains('p-cal'))a[i-1].classList.add('nodiv')});
   root.append(list);
   return root;
 }

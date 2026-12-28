@@ -332,3 +332,24 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-daybox .p-night,.p-daybox .p-night.p-today{background:transparent;border:0;border-radius:0 0 8px 8px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .p-daybox .p-nhead+.p-it{border-top:0}
 .p-todaybox{box-shadow:0 0 0 1.5px var(--line);background:rgba(255,255,255,.09)}
+/* boutons verrouiller / décaler dans la ligne du jour (à la place des titres, qui restent dans le flux pour garder la hauteur) */
+.p-cal{position:relative}
+.p-cal.hasctl .f{visibility:hidden}
+.p-rowctl{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:flex;gap:6px}
+.p-rowctl button{padding:5px 10px;font-size:13.5px;white-space:nowrap}
+.p-cal.nodiv{background-image:none}
+/* nombre de films : à droite, discret ; ajouter un film : à gauche */
+.p-nfoot .p-capgrp{margin-left:auto;align-items:flex-end}
+.p-nfoot .p-capbar .p-mood{background:transparent;color:var(--mute);border-color:var(--line);font-weight:500}
+.p-nfoot .p-capbar .p-mood:hover{color:#fff}
+.p-nfoot .p-capbar .p-mood.on{background:rgba(255,255,255,.05);color:#fff;border-color:var(--line)}
+.p-nfoot .p-addbtn{margin-left:0}
+/* aération : titre, infos, tags, résumé, boutons */
+#p-body .p-it.film .bd>*+*{margin-top:12px}
+#p-body .p-it.film .bd>.tt+.p-mute{margin-top:6px}
+#p-body .p-it.film .bd>.p-mute+.p-mute{margin-top:4px}
+#p-body .p-it.film .bd>.p-tg,#p-body .p-it.film .bd>.p-nt{margin-bottom:0}
+#p-body .p-it.film .bd>.acts{margin-top:16px}
+.p-rowctl{top:6px;transform:none}
+.p-cal.today .p-rowctl{top:8px}
+.p-tg .p-tag{white-space:normal;max-width:100%}
