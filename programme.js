@@ -1528,7 +1528,7 @@ function renderCal(){
     h('b',{id:'p-year',class:'p-year'},first.slice(0,4)),
     h('button',{type:'button',class:'p-soft p-todaybtn',onclick:()=>{calScroll();updateYear()}},'Aujourd’hui'),h('span',{class:'p-sp'}),
     h('button',{type:'button',class:'p-soft',onclick:()=>{const q=()=>{const e=body()&&body().querySelector('.p-cal.today');return e?e.getBoundingClientRect().top:null};const t0=q();if(calAll){calAll=false;calOpen=null;calHide.clear()}else{calAll=true;calHide.clear()}render();const t1=q();if(t0!=null&&t1!=null)body().scrollTop+=t1-t0}},calAll?'Tout replier':'Tout déplier'),
-    h('div',{class:'p-calact'},h('button',{type:'button',onclick:openSync},'Synchroniser'),h('button',{type:'button',class:'primary',onclick:openExport},'Exporter'))));
+    h('div',{class:'p-calact'},h('button',{type:'button',onclick:openSync},'Synchroniser'),h('button',{type:'button',onclick:openBackup},'Sauvegarde'),h('button',{type:'button',class:'primary',onclick:openExport},'Exporter'))));
   const list=h('div');
   for(let day=s;day<=e;day=addDays(day,1)){
     const n=plan[day];
@@ -1569,16 +1569,14 @@ function renderExport(){
       h('div',{class:'p-mute',style:'margin-top:6px'},'Pour importer sans doublons : dans Calendrier, supprime d’abord l’ancien calendrier « films », puis ouvre ce fichier. N’importe jamais deux versions ensemble.'),
       h('div',{class:'p-row',style:'margin-top:10px'},
         h('button',{type:'button',class:'primary',onclick:()=>saveFile('programme-cinema.ics',wrapCal(buildEvents()),out)},'Télécharger tout le programme (.ics)'))),
-    h('h3',null,'Ou un fichier par mois'));
-  const months=[...new Set(evs.map(e=>e.day.slice(0,7)))].sort();
-  const row=h('div',{class:'p-row'});
-  months.forEach(mk=>{
-    const [yy,mm]=mk.split('-').map(Number);
-    row.append(h('button',{type:'button',onclick:()=>{const sub=buildEvents().filter(e=>e.day.startsWith(mk));saveFile('programme-'+mk+'.ics',wrapCal(sub),out)}},MONTHS[mm-1]+' '+yy));
-  });
-  root.append(row,h('div',{style:'margin-top:12px'},out));
-  root.append(backupPanel(out));
+    h('div',{style:'margin-top:12px'},out));
   return root;
+}
+function openBackup(){
+  const {dlg,box}=dlgBox(true);
+  const out=h('div');
+  box.append(backupPanel(out),h('div',{style:'margin-top:12px'},out));
+  dlg.classList.add('on');
 }
 /* sauvegarde / restauration de toutes les données (classement + planning) */
 function backupData(){
@@ -1598,7 +1596,7 @@ function backupPanel(out){
     msg.append(h('div',null,'Sauvegarde du '+new Date(d.at).toLocaleString('fr-FR')+' : '+(d.tierlist?'classement + ':'')+nm+' mois de planning. Elle remplacera ce qui est enregistré ici.'),
       h('button',{type:'button',class:'primary',style:'margin-top:6px',onclick:()=>restoreBackup(d,msg)},'Remplacer mes données par cette sauvegarde'));
   }});
-  return h('div',null,h('h3',null,'Sauvegarde de mes données'),
+  return h('div',null,h('h3',{style:'margin:0 0 12px'},'Sauvegarde de mes données'),
     h('div',{class:'p-panel'},
       h('div',{class:'p-mute'},'Un fichier avec ton classement et ton planning (films vus compris). Utile pour garder une copie ou passer d’un appareil à l’autre.'),
       h('div',{class:'p-row',style:'margin-top:10px'},
