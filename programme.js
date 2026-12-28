@@ -869,7 +869,7 @@ function openActor(name,from,kind){
   box.append(
     h('div',{class:'p-ahead'},photo,info),
     h('div',{class:'p-alist'},
-      h('div',{class:'p-mute',style:'margin-bottom:8px'},films.length+' film'+(films.length>1?'s':'')+' dans ta liste'),
+      h('div',{class:'p-mute',style:'margin-bottom:8px'},films.length+' film'+(films.length>1?'s':'')+' dans le catalogue'),
       shelf),
     h('div',{class:'p-row'},from?h('button',{type:'button',onclick:()=>openDetail(from)},'Retour'):null,h('span',{class:'p-sp'}),h('button',{type:'button',onclick:close},'Fermer')));
   dlg.classList.add('on');
