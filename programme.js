@@ -335,22 +335,48 @@ function setStart(day,it,i,v){
 function timeCell(day,x,active){
   const txt=fmtMin(x.s)+' – '+fmtMin(x.e);
   if(!active||x.it.raw)return h('div',{class:'p-time'},txt);
-  return h('div',{class:'p-time p-timeedit',role:'button',tabindex:'0',title:'Changer l’horaire',
-    onclick:()=>openTimeDlg(day,x),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTimeDlg(day,x)}}},txt);
+  const cell=h('div',{class:'p-time p-timeedit',role:'button',tabindex:'0','aria-haspopup':'listbox',title:'Changer l’horaire',
+    onclick:e=>{e.stopPropagation();openTimePop(cell,day,x)},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTimePop(cell,day,x)}}},txt);
+  return cell;
 }
-/* fenêtre de choix de l'horaire de début (listes heures / minutes, sans champ « time » natif) */
-function openTimeDlg(day,x){
-  const {dlg,box}=dlgBox();
-  const hh=Math.floor(x.s/60)%24,mm=x.s%60;
-  const mk=(n,cur)=>{const sel=h('select',{'aria-label':n===24?'Heures':'Minutes'});for(let i=0;i<n;i++)sel.append(h('option',{value:i,selected:i===cur?'selected':null},pad(i)));sel.value=String(cur);return sel};
-  const H=mk(24,hh),M=mk(60,mm);
-  const ok=()=>{const v=pad(+H.value)+':'+pad(+M.value);closeDlg();if(+H.value*60+ +M.value!==x.s%1440)setStart(day,x.it,x.i,v)};
-  box.append(h('h3',{style:'margin:0 0 12px'},'Horaire de début'),
-    h('div',{class:'p-row p-tsel',style:'align-items:center;gap:10px'},H,h('span',{style:'font-size:20px'},'h'),M),
-    h('div',{class:'p-row',style:'margin-top:16px;justify-content:flex-end'},
-      h('button',{type:'button',onclick:()=>closeDlg()},'Annuler'),
-      h('button',{type:'button',class:'primary',onclick:ok},'Valider')));
-  dlg.classList.add('on');
+/* liste déroulante pour l'horaire de début : heures et minutes, « OK » pour valider */
+let timePop=null;
+function closeTimePop(){
+  if(!timePop)return;
+  const {el,off}=timePop;timePop=null;
+  off();el.remove();
+}
+function openTimePop(anchor,day,x){
+  const reopen=timePop&&timePop.anchor===anchor;
+  closeTimePop();if(reopen)return;
+  let hh=Math.floor(x.s/60)%24,mm=x.s%60;
+  const mkCol=(n,cur,set,label)=>{
+    const col=h('div',{class:'p-popcol',role:'listbox','aria-label':label});
+    for(let i=0;i<n;i++)col.append(h('button',{type:'button',role:'option',class:i===cur?'on':'','aria-selected':i===cur?'true':'false',onclick:e=>{
+      e.stopPropagation();set(i);col.querySelectorAll('button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-selected','false')});e.currentTarget.classList.add('on');e.currentTarget.setAttribute('aria-selected','true')}},pad(i)));
+    return col;
+  };
+  const cH=mkCol(24,hh,v=>{hh=v},'Heures'),cM=mkCol(60,mm,v=>{mm=v},'Minutes');
+  const ok=()=>{const changed=hh*60+mm!==x.s%1440;closeTimePop();if(changed)setStart(day,x.it,x.i,pad(hh)+':'+pad(mm))};
+  const el=h('div',{class:'p-pop',role:'dialog','aria-label':'Horaire de début',onclick:e=>e.stopPropagation()},
+    h('div',{class:'p-popcols'},cH,h('div',{class:'p-popsep'},'h'),cM),
+    h('div',{class:'p-poprow'},h('button',{type:'button',class:'p-soft',onclick:()=>closeTimePop()},'Annuler'),h('button',{type:'button',class:'primary',onclick:ok},'OK')));
+  document.body.append(el);
+  const place=()=>{
+    const r=anchor.getBoundingClientRect(),w=el.offsetWidth,hgt=el.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;
+    let left=Math.min(Math.max(8,r.left),vw-w-8),top=r.bottom+6;
+    if(top+hgt>vh-8&&r.top-hgt-6>8)top=r.top-hgt-6;
+    el.style.left=left+'px';el.style.top=Math.max(8,top)+'px';
+  };
+  place();
+  [cH,cM].forEach(c=>{const on=c.querySelector('.on');if(on)c.scrollTop=on.offsetTop-c.clientHeight/2+on.offsetHeight/2});
+  const away=e=>{if(!el.contains(e.target))closeTimePop()};
+  const key=e=>{if(e.key==='Escape')closeTimePop()};
+  const sc=()=>closeTimePop();
+  setTimeout(()=>{document.addEventListener('pointerdown',away,true)},0);
+  document.addEventListener('keydown',key);window.addEventListener('resize',sc);
+  const b=body();if(b)b.addEventListener('scroll',sc,{passive:true});
+  timePop={el,anchor,off:()=>{document.removeEventListener('pointerdown',away,true);document.removeEventListener('keydown',key);window.removeEventListener('resize',sc);if(b)b.removeEventListener('scroll',sc)}};
 }
 function addFree(day,titleTxt,start,end){
   mutate('Séance ajoutée',t=>{

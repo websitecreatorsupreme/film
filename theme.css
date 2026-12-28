@@ -373,6 +373,13 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-calact button{padding:6px 10px}
 .p-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-left:6px;vertical-align:middle}
 
-.p-tsel select{min-width:84px;font-size:18px;padding:9px 12px}
-#p-dlg .p-tsel{flex-wrap:nowrap}
-#p-dlg .p-tsel select{width:auto;flex:1 1 0;min-width:0}
+
+/* liste déroulante de l'horaire */
+.p-pop{position:fixed;z-index:60;background:#161616;border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.6);padding:10px}
+.p-popcols{display:flex;align-items:center;gap:6px}
+.p-popsep{color:var(--mute);font-size:16px}
+.p-popcol{display:flex;flex-direction:column;gap:2px;height:196px;overflow-y:auto;overscroll-behavior:contain;padding:2px;scrollbar-width:thin}
+.p-popcol button{border:0;background:transparent;color:var(--mute);font-size:16px;padding:7px 14px;min-width:54px;border-radius:6px;text-align:center;font-variant-numeric:tabular-nums}
+.p-popcol button:hover{background:rgba(255,255,255,.08);color:#fff}
+.p-popcol button.on{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.p-poprow{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
