@@ -780,28 +780,45 @@ function posterBar(after){
   if(!tmdbKey){
     const inp=h('input',{type:'password',placeholder:'Clé API TMDB',autocomplete:'off','aria-label':'Clé API TMDB'});
     bar.append(h('div',{class:'p-mute'},'Pour l’obtenir : themoviedb.org → Paramètres → API.'),
-      h('div',{class:'p-row',style:'margin-top:8px'},inp,h('button',{type:'button',class:'primary',onclick:()=>{const k=inp.value.trim();if(k.length<20)return;tmdbKey=k;try{localStorage.setItem('tmdb-key',k)}catch(e){}after()}},'Activer')),credit);
+      h('div',{class:'p-row p-keyrow',style:'margin-top:8px;flex-wrap:nowrap'},inp,h('button',{type:'button',class:'primary',onclick:()=>{const k=inp.value.trim();if(k.length<20)return;tmdbKey=k;try{localStorage.setItem('tmdb-key',k)}catch(e){}after()}},'Activer')),credit);
     return bar;
   }
-  const peopleN=()=>Object.keys(people).filter(k=>!people[k].none).length;
-  const stat=h('div',null),stat2=h('div',null);
+  const everyone=[];
+  FILMS.forEach(f=>{
+    names(f[2]).forEach(n=>{if(n.toLowerCase()!=='collectif')everyone.push(['dir',n])});
+    castOf(f[0]).forEach(n=>{if(n.toLowerCase()!=='collectif')everyone.push(['act',n])});
+  });
+  const seenK=new Set();const list=everyone.filter(([k,n])=>{const x=k+':'+norm(n);if(seenK.has(x))return false;seenK.add(x);return true});
+  const peopleN=()=>list.filter(([k,n])=>people[k+':'+norm(n)]).length;
+  const stat=h('div',null);
   const upd=()=>{
-    stat.textContent='Affiches : '+found()+' trouvées sur '+FILMS.length+(lost()?' ('+lost()+' introuvables)':'')+(posterErr?' — '+posterErr:'');
-    stat2.textContent='Fiches de personnes déjà chargées : '+peopleN();
+    stat.textContent='Affiches : '+found()+' sur '+FILMS.length+' · Fiches de personnes : '+peopleN()+' sur '+list.length+(posterErr?' — '+posterErr:'');
   };
   upd();
-  const go=h('button',{type:'button',class:'primary',onclick:()=>{
+  const go=h('button',{type:'button',class:'primary',onclick:async()=>{
     go.disabled=true;go.textContent='Récupération…';
+    FILMS.forEach(f=>{if(posters[f[0]]&&posters[f[0]].n)delete posters[f[0]]});
     const todo=FILMS.filter(f=>!posters[f[0]]);
-    let n=0;const done=()=>{n++;upd();if(n>=todo.length||posterErr){go.textContent='Terminé';renderList()}};
-    if(!todo.length){go.textContent='Tout est récupéré';return}
-    todo.forEach(f=>wantPoster(f,done));
-  }},'Récupérer toutes les affiches');
-  bar.append(h('div',{class:'p-mute',style:'margin-top:10px'},'Les fiches de personnes se chargent d’un clic sur un nom, puis restent en mémoire.'),
-    h('div',{style:'margin-top:10px;display:flex;flex-direction:column;gap:2px'},stat,stat2),
+    posterErr='';
+    todo.forEach(f=>wantPoster(f,upd));
+    while((pq.length||pRun||pBusy.size)&&!posterErr){await new Promise(r=>setTimeout(r,400));upd()}
+    if(!posterErr){
+      const rest=list.filter(([k,n])=>!people[k+':'+norm(n)]);
+      let i=0,stop=false;
+      const worker=async()=>{
+        while(i<rest.length&&!stop){
+          const [k,n]=rest[i++];
+          try{await fetchPerson(n,k)}catch(e){if(String(e.message)==='401'){posterErr='La clé TMDB est refusée. Vérifie-la ou colles-en une autre.';stop=true}}
+          upd();
+        }
+      };
+      await Promise.all([worker(),worker(),worker()]);
+    }
+    upd();renderList();
+    go.disabled=false;go.textContent=posterErr?'Réessayer':'Terminé';
+  }},'Récupérer les informations');
+  bar.append(h('div',{style:'margin-top:10px'},stat),
     h('div',{class:'p-row',style:'margin-top:12px'},go,
-      h('button',{type:'button',onclick:()=>{FILMS.forEach(f=>{if(posters[f[0]]&&posters[f[0]].n)delete posters[f[0]]});savePosters();after()}},'Réessayer les introuvables'),
-      h('button',{type:'button',onclick:()=>{people={};savePeople();after()}},'Vider les fiches de personnes'),
       h('button',{type:'button',onclick:()=>{tmdbKey='';try{localStorage.removeItem('tmdb-key')}catch(e){}after()}},'Changer la clé')),credit);
   return bar;
 }
