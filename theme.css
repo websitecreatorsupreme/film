@@ -258,3 +258,7 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 a.p-tmdb{color:var(--mute);text-decoration:none;font-size:14.5px}
 a.p-tmdb:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 a.p-tmdb.hide{display:none}
+/* fiche personne : bouton Retour et nom sur la même ligne centrale */
+.p-ahead{--bh:32px}
+.p-back{height:var(--bh);box-sizing:border-box;padding:0 12px;line-height:1}
+.p-ahead .p-dinfo h3{margin:0;height:var(--bh);line-height:var(--bh)}
