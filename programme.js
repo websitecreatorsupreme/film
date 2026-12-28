@@ -947,7 +947,7 @@ function openDetail(f){
         h('div',{class:'p-tg'},traitTags(f)),
         statusTags(f).length?h('div',{class:'p-tg p-tg2'},statusTags(f)):null,
         h('div',{class:'p-dnote'},f[7]||'Pas de fiche pour ce film.')),
-      h('div',{class:'p-dlink'},tmdbKey?h('button',{type:'button',class:'p-linkbtn',onclick:()=>fixbox.classList.toggle('hide')},'Ce n’est pas la bonne affiche ?'):null),
+      h('div',{class:'p-dlink'},tmdbKey?h('button',{type:'button',class:'p-linkbtn',onclick:()=>fixbox.classList.toggle('hide')},'Pas la bonne affiche ?'):null),
       h('div',{class:'p-dclose'},h('button',{type:'button',onclick:close},'Fermer')),
       fixbox));
   dlg.classList.add('on');
