@@ -341,26 +341,26 @@ function timeCell(day,x,active){
 }
 /* liste déroulante pour l'horaire de début : heures et minutes, « OK » pour valider */
 let timePop=null;
-function closeTimePop(){
+function closeTimePop(apply){
   if(!timePop)return;
-  const {el,off}=timePop;timePop=null;
+  const {el,off,commit}=timePop;timePop=null;
   off();el.remove();
+  if(apply)commit();
 }
 function openTimePop(anchor,day,x){
   const reopen=timePop&&timePop.anchor===anchor;
-  closeTimePop();if(reopen)return;
+  closeTimePop(false);if(reopen)return;
   let hh=Math.floor(x.s/60)%24,mm=x.s%60;
-  const mkCol=(n,cur,set,label)=>{
+  const mkCol=(n,cur,set,label,done)=>{
     const col=h('div',{class:'p-popcol',role:'listbox','aria-label':label});
     for(let i=0;i<n;i++)col.append(h('button',{type:'button',role:'option',class:i===cur?'on':'','aria-selected':i===cur?'true':'false',onclick:e=>{
-      e.stopPropagation();set(i);col.querySelectorAll('button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-selected','false')});e.currentTarget.classList.add('on');e.currentTarget.setAttribute('aria-selected','true')}},pad(i)));
+      e.stopPropagation();set(i);col.querySelectorAll('button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-selected','false')});e.currentTarget.classList.add('on');e.currentTarget.setAttribute('aria-selected','true');if(done)closeTimePop(true)}},pad(i)));
     return col;
   };
-  const cH=mkCol(24,hh,v=>{hh=v},'Heures'),cM=mkCol(60,mm,v=>{mm=v},'Minutes');
-  const ok=()=>{const changed=hh*60+mm!==x.s%1440;closeTimePop();if(changed)setStart(day,x.it,x.i,pad(hh)+':'+pad(mm))};
+  const cH=mkCol(24,hh,v=>{hh=v},'Heures'),cM=mkCol(60,mm,v=>{mm=v},'Minutes',true);
+  const commit=()=>{if(hh*60+mm!==x.s%1440)setStart(day,x.it,x.i,pad(hh)+':'+pad(mm))};
   const el=h('div',{class:'p-pop',role:'dialog','aria-label':'Horaire de début',onclick:e=>e.stopPropagation()},
-    h('div',{class:'p-popcols'},cH,h('div',{class:'p-popsep'},'h'),cM),
-    h('div',{class:'p-poprow'},h('button',{type:'button',class:'p-soft',onclick:()=>closeTimePop()},'Annuler'),h('button',{type:'button',class:'primary',onclick:ok},'OK')));
+    h('div',{class:'p-popcols'},cH,cM));
   document.body.append(el);
   const place=()=>{
     const r=anchor.getBoundingClientRect(),w=el.offsetWidth,hgt=el.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;
@@ -370,13 +370,13 @@ function openTimePop(anchor,day,x){
   };
   place();
   [cH,cM].forEach(c=>{const on=c.querySelector('.on');if(on)c.scrollTop=on.offsetTop-c.clientHeight/2+on.offsetHeight/2});
-  const away=e=>{if(!el.contains(e.target))closeTimePop()};
-  const key=e=>{if(e.key==='Escape')closeTimePop()};
-  const sc=()=>closeTimePop();
+  const away=e=>{if(!el.contains(e.target))closeTimePop(true)};
+  const key=e=>{if(e.key==='Escape')closeTimePop(false)};
+  const sc=()=>closeTimePop(false);
   setTimeout(()=>{document.addEventListener('pointerdown',away,true)},0);
   document.addEventListener('keydown',key);window.addEventListener('resize',sc);
   const b=body();if(b)b.addEventListener('scroll',sc,{passive:true});
-  timePop={el,anchor,off:()=>{document.removeEventListener('pointerdown',away,true);document.removeEventListener('keydown',key);window.removeEventListener('resize',sc);if(b)b.removeEventListener('scroll',sc)}};
+  timePop={el,anchor,commit,off:()=>{document.removeEventListener('pointerdown',away,true);document.removeEventListener('keydown',key);window.removeEventListener('resize',sc);if(b)b.removeEventListener('scroll',sc)}};
 }
 function addFree(day,titleTxt,start,end){
   mutate('Séance ajoutée',t=>{
