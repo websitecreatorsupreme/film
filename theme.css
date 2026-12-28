@@ -286,3 +286,6 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-seennote:empty{display:none}
 .p-seg{display:flex;gap:8px}
 .p-seg .p-mood{min-width:64px;text-align:center}
+/* noms cliquables : soulignés seulement au survol */
+.p-namebtn,#p-dlg .p-namebtn{text-decoration:none}
+.p-namebtn:hover,#p-dlg .p-namebtn:hover{text-decoration:underline;text-decoration-style:solid;text-decoration-color:currentColor;text-underline-offset:3px;color:#fff}
