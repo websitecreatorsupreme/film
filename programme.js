@@ -1153,7 +1153,7 @@ function openAddDlg(day){
   const cnt=h('span',{class:'p-mute'});
   const ok=h('button',{type:'button',class:'primary'},'Valider');
   const fb=h('button',{type:'button'},'Filtrer');
-  const q=h('input',{type:'search',placeholder:'Chercher un film…','aria-label':'Chercher',value:afilt.q,oninput:e=>{afilt.q=e.target.value;clearTimeout(q._t);q._t=setTimeout(draw,150)}});
+  const q=h('input',{type:'search',placeholder:'Rechercher','aria-label':'Rechercher',value:afilt.q,oninput:e=>{afilt.q=e.target.value;clearTimeout(q._t);q._t=setTimeout(draw,150)}});
   const lbl=()=>{ok.textContent=picked.size?'Valider ('+picked.size+')':'Valider';ok.disabled=!picked.size;const n=activeCount(afilt);fb.textContent=n?'Filtrer ('+n+')':'Filtrer'};
   function draw(){
     list.textContent='';
@@ -1298,7 +1298,7 @@ function activeCount(F){
 function namePicker(allLabel,getOpts,value,onPick){
   const root=h('div',{class:'p-pick'});
   const btn=h('button',{type:'button',class:'p-pickbtn','aria-expanded':'false'},h('span',{class:'p-pickv'},value||allLabel));
-  const q=h('input',{type:'search',placeholder:'Rechercher…','aria-label':'Rechercher un nom'});
+  const q=h('input',{type:'search',placeholder:'Rechercher','aria-label':'Rechercher'});
   const list=h('div',{class:'p-picklist'});
   const panel=h('div',{class:'p-pickpanel hide'},q,list);
   let opts=[];
@@ -1367,7 +1367,7 @@ function renderCatalog(){
       h('span',null,target.replace?'Choisis le film qui remplace le précédent, pour le '+dayLabel(target.day,true)+'.':'Choisis un film pour le '+dayLabel(target.day,true)+'.'),
       h('span',{class:'p-sp'}),h('button',{type:'button',onclick:()=>{target=null;render()}},'Annuler')));
   }
-  const q=h('input',{type:'search',id:'p-q',placeholder:'Chercher…',value:filt.q,'aria-label':'Chercher',oninput:e=>{filt.q=e.target.value;clearTimeout(q._t);q._t=setTimeout(renderList,150)}});
+  const q=h('input',{type:'search',id:'p-q',placeholder:'Rechercher',value:filt.q,'aria-label':'Rechercher',oninput:e=>{filt.q=e.target.value;clearTimeout(q._t);q._t=setTimeout(renderList,150)}});
   const fb=h('button',{type:'button',id:'p-fb',onclick:()=>openFilters(filt,()=>{renderList();const b=$('#p-fb');if(b)b.textContent=filtLabel()})},filtLabel());
   root.append(
     h('div',{class:'p-sticky p-opaque p-row p-bar p-catbar'},q,h('b',{id:'p-count',class:'p-count'}),fb,h('button',{type:'button',onclick:()=>openPosters()},'Affiches')),
