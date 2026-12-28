@@ -60,7 +60,7 @@ function metaMatch(f,o){
 function eraOf(f){if(isSilent(f))return 'muet';const y=f[3];return y<1940?'1930':y<1960?'1940':y<1980?'1960':'1980'}
 
 /* ---------- état ---------- */
-let db=null, loaded=false, failed=false, plan={}, curDay=today(), tab='tonight', calMonth=today().slice(0,7);
+let db=null, loaded=false, failed=false, plan={}, curDay=today(), tab='tonight', calMonth=today().slice(0,7), calOpen=null;
 let ranks=new Map(), undo=null, target=null, ideas=null, moodPick=new Set();
 const mf={era:'',cour:'',dir:'',act:''};
 const filt={cour:'',dir:'',act:'',moods:new Set(),tier:'',era:'',dur:'',kind:'',st:'todo',q:'',sort:'rank'};
@@ -1489,7 +1489,9 @@ function renderCal(){
       f.append(h('span',{class:x.it.seen?'s':''},itemTitle(x.it)));
     });else f.append((n&&n.cap===0)||day<today()?'':(n&&n.cap!=null?'Libre pour '+n.cap+' film'+(n.cap>1?'s':''):'—'));
     if(n&&n.cap!=null&&n.items.length)f.append(h('span',{class:'p-tag',style:'margin-left:6px'},n.cap+' film'+(n.cap>1?'s':'')));
-    list.append(h('div',{class:'p-cal'+(day===today()?' today':'')+(n&&n.items.length?'':' empty'),'data-day':day,onclick:()=>{if(n&&n.items.length){curDay=day;goTab('tonight')}else openAddDlg(day)}},h('div',{class:'d'},dayLabel(day)),f));
+    const has=!!(n&&n.items.length),open=has&&calOpen===day;
+    list.append(h('div',{class:'p-cal'+(day===today()?' today':'')+(has?'':' empty')+(open?' open':''),'data-day':day,'aria-expanded':has?(open?'true':'false'):null,onclick:()=>{if(has){calOpen=open?null:day;render()}else openAddDlg(day)}},h('div',{class:'d'},dayLabel(day)),f,has?h('span',{class:'p-chev','aria-hidden':'true'},'›'):null));
+    if(open)list.append(h('div',{class:'p-calx'},renderNight(day,true)));
   }
   root.append(list);
   return root;
