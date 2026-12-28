@@ -804,6 +804,85 @@ function openPosters(){
     h('div',{class:'p-row'},h('span',{class:'p-sp'}),h('button',{type:'button',class:'primary',onclick:()=>{dlg.classList.remove('on');renderList()}},'Fermer')));
   dlg.classList.add('on');
 }
+/* ---------- acteurs (TMDB) ---------- */
+let people={};
+try{people=JSON.parse(localStorage.getItem('people-v1')||'{}')||{}}catch(e){}
+function savePeople(){try{localStorage.setItem('people-v1',JSON.stringify(people))}catch(e){}}
+async function fetchPerson(name,kind){
+  const k=kind+':'+norm(name);
+  if(people[k])return people[k];
+  let id=null;
+  if(kind==='dir'){
+    /* le crédit ne donne souvent que le nom de famille : on retrouve le vrai réalisateur via les crédits du film */
+    const fs=FILMS.filter(f=>names(f[2]).has(name)&&posters[f[0]]&&posters[f[0]].t).slice(0,3);
+    for(const f of fs){
+      try{
+        const c=await tmdbFetch('/movie/'+posters[f[0]].t+'/credits',{});
+        const d=(c.crew||[]).filter(x=>x.job==='Director');
+        const m=d.find(x=>norm(x.name)===norm(name))||d.find(x=>norm(x.name).split(' ').pop()===norm(name).split(' ').pop());
+        if(m){id=m.id;break}
+      }catch(e){}
+    }
+  }
+  if(id==null){
+    const s=await tmdbFetch('/search/person',{query:name,language:'fr-FR'});
+    const L=(s.results||[]);
+    const dept=kind==='dir'?'Directing':'Acting';
+    const hit=L.find(x=>norm(x.name)===norm(name))||L.find(x=>x.known_for_department===dept)||L[0];
+    if(hit)id=hit.id;
+  }
+  if(id==null){people[k]={none:1};savePeople();return people[k]}
+  let d=await tmdbFetch('/person/'+id,{language:'fr-FR'});
+  let lang='fr';
+  if(!d.biography){const e=await tmdbFetch('/person/'+id,{language:'en-US'});if(e.biography){d=Object.assign({},d,{biography:e.biography});lang='en'}}
+  people[k]={id,name:d.name||name,bio:d.biography||'',lang,bd:d.birthday||'',dd:d.deathday||'',pob:d.place_of_birth||'',photo:d.profile_path||''};
+  savePeople();return people[k];
+}
+const fmtDate=s=>{if(!s)return '';const d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})};
+function nameLinks(list,from){
+  const out=[];
+  list.forEach((n,i)=>{if(i)out.push(', ');out.push(h('button',{type:'button',class:'p-namebtn',onclick:e=>{e.stopPropagation();openActor(n,from,'act')}},n))});
+  return out;
+}
+/* crédit de réalisation : chaque cinéaste est cliquable, les séparateurs (« et », « / ») sont conservés */
+function dirLinks(f){
+  return String(f[2]).split(/( et | \/ )/).map(s=>{
+    const n=s.trim();
+    if(!n||/^(et|\/)$/.test(n)||n.toLowerCase()==='collectif')return s;
+    return h('button',{type:'button',class:'p-namebtn',onclick:e=>{e.stopPropagation();openActor(n,f,'dir')}},n);
+  });
+}
+function openActor(name,from,kind){
+  kind=kind||'act';
+  const {dlg,box}=dlgBox(true);
+  box.classList.add('detail');
+  const close=()=>dlg.classList.remove('on');
+  const films=FILMS.filter(f=>kind==='dir'?names(f[2]).has(name):castOf(f[0]).includes(name)).sort((a,b)=>a[3]-b[3]);
+  const info=h('div',{class:'p-dinfo'},h('h3',null,name),h('div',{class:'p-mute'},tmdbKey?'Chargement…':'Ajoute ta clé TMDB (Catalogue → Affiches) pour voir la biographie.'));
+  const photo=h('div',{class:'p-aphoto'});
+  const list=h('div',{class:'p-alist'},
+    h('div',{class:'p-mute',style:'margin-bottom:6px'},films.length+' film'+(films.length>1?'s':'')+' dans ta liste'),
+    films.map(f=>h('button',{type:'button',class:'p-pickit',onclick:()=>openDetail(f)},h('span',null,f[1]),h('span',{class:'p-mute'},f[3]))));
+  box.append(
+    h('div',{class:'p-ahead'},photo,info),
+    list,
+    h('div',{class:'p-row'},from?h('button',{type:'button',onclick:()=>openDetail(from)},'Retour'):null,h('span',{class:'p-sp'}),h('button',{type:'button',onclick:close},'Fermer')));
+  dlg.classList.add('on');
+  pinTop(dlg,box);
+  if(!tmdbKey)return;
+  fetchPerson(name,kind).then(r=>{
+    if(!dlg.classList.contains('on')||!info.isConnected)return;
+    info.textContent='';
+    info.append(h('h3',null,r.name||name));
+    if(r.none){info.append(h('div',{class:'p-mute'},'Aucune fiche trouvée sur TMDB.'));return}
+    const life=[r.bd?('Né(e) le '+fmtDate(r.bd)):'',r.dd?('mort(e) le '+fmtDate(r.dd)):''].filter(Boolean).join(' · ');
+    if(life)info.append(h('div',{class:'p-mute'},life));
+    if(r.pob)info.append(h('div',{class:'p-mute'},r.pob));
+    info.append(r.bio?h('div',{class:'p-dnote'},r.bio,r.lang==='en'?h('div',{class:'p-mute',style:'margin-top:6px'},'Biographie disponible seulement en anglais.'):null):h('div',{class:'p-mute'},'Pas de biographie sur TMDB.'));
+    info.append(h('a',{class:'p-mute',href:'https://www.themoviedb.org/person/'+r.id,target:'_blank',rel:'noopener'},'Voir sur TMDB'));
+    if(r.photo)photo.append(h('img',{src:IMG+'w185'+r.photo,alt:name}));
+  }).catch(()=>{if(info.isConnected){info.textContent='';info.append(h('h3',null,name),h('div',{class:'p-mute'},'Impossible de charger la fiche (clé TMDB ou connexion).'))}});
+}
 function openDetail(f){
   const st=filmState(f[0]);
   const {dlg,box}=dlgBox(true);
@@ -829,8 +908,8 @@ function openDetail(f){
           h('div',{class:'p-dacts'},
             h('button',{type:'button',class:'primary',onclick:()=>{close();openDlg(f)}},target?('Choisir pour le '+dayLabel(target.day)):'Programmer'),
             st.seen?h('button',{type:'button',onclick:()=>{close();unmarkSeen(f[0])}},'Pas vu'):h('button',{type:'button',onclick:()=>{close();openSeenDlg(f)}},'Vu ✓'))),
-        h('div',{class:'p-mute'},metaLine(f)),
-        cs.length&&cs[0]!=='Collectif'?h('div',{class:'p-mute'},'Avec '+cs.join(', ')):null,
+        h('div',{class:'p-mute'},dirLinks(f),' · '+f[3]+' · '+(f[8]?fmtDur(f[8]):'durée à vérifier')+(f[5]?' · 2 séances':'')),
+        cs.length&&cs[0]!=='Collectif'?h('div',{class:'p-mute'},'Avec ',nameLinks(cs,f)):null,
         h('div',{class:'p-tg'},traitTags(f)),
         h('div',{class:'p-tg p-tg2'},statusTags(f)),
         h('div',{class:'p-dnote'},f[7]||'Pas de fiche pour ce film.')),
@@ -850,7 +929,6 @@ function filmTile(f){
     h('div',{class:'p-info'},
       h('div',{class:'tt'},f[1]),
       h('div',{class:'mm'},f[2]+' · '+f[3]),
-      h('div',{class:'mm'},f[8]?fmtDur(f[8]):'durée ?'),
       cs.length&&cs[0]!=='Collectif'?h('div',{class:'mm'},cs.slice(0,3).join(', ')):null));
   return t;
 }
@@ -1036,7 +1114,7 @@ function renderNight(day,active){
       const it=x.it;
       const f=it.f!=null?byId.get(it.f):null;
       const cs=f?castOf(f[0]):[];
-      const withCast=f&&cs.length&&cs[0]!=='Collectif'?'Avec '+cs.join(', '):'';
+      const withCast=f&&cs.length&&cs[0]!=='Collectif'?['Avec ',...nameLinks(cs,f)]:null;
       let acts=null,nt=null,tags=null;
       if(active){
         const first=x.i===0&&day<=today();
@@ -1053,7 +1131,7 @@ function renderNight(day,active){
         h('div',{class:'bd'},
           f?null:timeCell(day,x,active),
           h('div',{class:'tt'},itemTitle(it)),
-          h('div',{class:'p-mute'},itemSub(it)),
+          f?h('div',{class:'p-mute'},dirLinks(f),' · '+f[3]+' · '+fmtDur(filmDur(f,it.p))):h('div',{class:'p-mute'},itemSub(it)),
           f&&withCast?h('div',{class:'p-mute'},withCast):null,
           tags,nt,acts)));
     });

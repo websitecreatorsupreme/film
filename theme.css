@@ -218,3 +218,12 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 .p-pickit:hover{background:rgba(255,255,255,.08)}
 .p-pickit.on{background:rgba(255,255,255,.14);font-weight:600}
 .p-pickbtn{min-height:41px}
+
+/* noms d'acteurs cliquables + fiche acteur */
+.p-namebtn{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;border-radius:0;text-decoration:underline dotted rgba(255,255,255,.35);text-underline-offset:3px;cursor:pointer;display:inline}
+.p-namebtn:hover{color:#fff;text-decoration-style:solid}
+#p-dlg .p-namebtn{background:none;border:0;padding:0}
+.p-ahead{display:flex;gap:20px;align-items:flex-start}
+.p-aphoto{flex:none;width:clamp(96px,28%,170px)}
+.p-aphoto img{width:100%;display:block;border-radius:10px}
+.p-alist{border-top:1px solid var(--line);padding-top:12px;max-height:200px;overflow-y:auto}
