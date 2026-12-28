@@ -275,3 +275,8 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 /* retour au-dessus de l'affiche dans la fiche film */
 .p-dposter .p-back2{margin-bottom:10px}
 .p-dgrid{--bh:32px}
+.p-aleft{gap:14px}
+.p-abarl{flex:none}
+.p-abar .p-more{white-space:nowrap;font-size:13px}
+.p-abar a.p-tmdb{font-size:13px}
+.p-abar{gap:10px}
