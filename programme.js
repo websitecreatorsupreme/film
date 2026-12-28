@@ -351,11 +351,23 @@ function openTimePop(anchor,day,x){
   const reopen=timePop&&timePop.anchor===anchor;
   closeTimePop(false);if(reopen)return;
   let hh=Math.floor(x.s/60)%24,mm=x.s%60;
+  const COPIES=5;   // liste répétée pour défiler en boucle (23 → 00, 59 → 00)
   const mkCol=(n,cur,set,label,done)=>{
     const col=h('div',{class:'p-popcol',role:'listbox','aria-label':label});
-    for(let i=0;i<n;i++)col.append(h('button',{type:'button',role:'option',class:i===cur?'on':'','aria-selected':i===cur?'true':'false',onclick:e=>{
-      e.stopPropagation();set(i);col.querySelectorAll('button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-selected','false')});e.currentTarget.classList.add('on');e.currentTarget.setAttribute('aria-selected','true');if(done)closeTimePop(true)}},pad(i)));
+    const mark=v=>col.querySelectorAll('button').forEach(b=>{const on=+b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+    for(let c=0;c<COPIES;c++)for(let i=0;i<n;i++)col.append(h('button',{type:'button',role:'option','data-v':i,class:i===cur?'on':'','aria-selected':i===cur?'true':'false','aria-hidden':c===2?null:'true',tabindex:c===2?null:'-1',
+      onclick:e=>{e.stopPropagation();set(i);mark(i);if(done)closeTimePop(true)}},pad(i)));
+    col._n=n;col._cur=cur;
     return col;
+  };
+  const setupLoop=col=>{
+    const n=col._n,bs=col.children;
+    const Hc=bs[n].offsetTop-bs[0].offsetTop;
+    col.scrollTop=2*Hc+(bs[col._cur].offsetTop-bs[0].offsetTop);   // valeur actuelle en haut
+    col.addEventListener('scroll',()=>{
+      if(col.scrollTop<Hc)col.scrollTop+=2*Hc;
+      else if(col.scrollTop>3*Hc)col.scrollTop-=2*Hc;
+    },{passive:true});
   };
   const cH=mkCol(24,hh,v=>{hh=v},'Heures'),cM=mkCol(60,mm,v=>{mm=v},'Minutes',true);
   const commit=()=>{if(hh*60+mm!==x.s%1440)setStart(day,x.it,x.i,pad(hh)+':'+pad(mm))};
@@ -369,7 +381,7 @@ function openTimePop(anchor,day,x){
     el.style.left=left+'px';el.style.top=Math.max(8,top)+'px';
   };
   place();
-  [cH,cM].forEach(c=>{const on=c.querySelector('.on');if(on)c.scrollTop=on.offsetTop-c.clientHeight/2+on.offsetHeight/2});
+  [cH,cM].forEach(setupLoop);
   const away=e=>{if(!el.contains(e.target))closeTimePop(true)};
   const key=e=>{if(e.key==='Escape')closeTimePop(false)};
   const sc=()=>closeTimePop(false);
