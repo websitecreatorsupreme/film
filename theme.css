@@ -262,3 +262,16 @@ a.p-tmdb.hide{display:none}
 .p-ahead{--bh:32px}
 .p-back{height:var(--bh);box-sizing:border-box;padding:0 12px;line-height:1}
 .p-ahead .p-dinfo h3{margin:0;height:var(--bh);line-height:var(--bh)}
+
+/* ligne du bas du bloc biographie */
+.p-ahead .p-dinfo{display:flex;flex-direction:column}
+.p-abar{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:20px}
+.p-abar .p-more{align-self:auto}
+a.p-tmdb{margin-left:auto;white-space:nowrap}
+.p-abarl{display:flex;align-items:center}
+.p-abar .p-more,.p-abar a.p-tmdb{display:block;line-height:20px;height:20px}
+.p-abio{margin-top:0}
+
+/* retour au-dessus de l'affiche dans la fiche film */
+.p-dposter .p-back2{margin-bottom:10px}
+.p-dgrid{--bh:32px}
