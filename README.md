@@ -3,7 +3,7 @@
 Site statique (GitHub Pages) : classement de films en tierlist, programme de visionnage jour par jour, catalogue en grille avec affiches TMDB, export .ics.
 
 ## Pages
-Une adresse par page, en dossiers : `catalogue/`, `ce-soir/`, `tierlist/`, `calendrier/` (la racine redirige vers `ce-soir/`). Les quatre `index.html` sont **générés** : même application, seul `<body data-page="…">` change. Ne pas les éditer à la main : modifier les sources (`index.html` du dossier de travail, `programme.js`, `programme.css`, `theme.css`) puis regénérer avec le script de synchro (copie des fichiers, ajout de `shim.js`, versions `?v=…` et pages). Dans l'artefact Claude d'origine, la navigation se fait par ancres (`#catalogue`, `#ce-soir`, …).
+Une adresse par page, en dossiers : `programmation/`, `catalogue/`, `tierlist/` (la racine redirige vers `programmation/` ; `ce-soir/` et `calendrier/` redirigent aussi). Les trois `index.html` sont **générés** : même application, seul `<body data-page="…">` change. Ne pas les éditer à la main : modifier les sources (`index.html` du dossier de travail, `programme.js`, `programme.css`, `theme.css`) puis regénérer avec le script de synchro (copie des fichiers, ajout de `shim.js`, versions `?v=…` et pages). Dans l'artefact Claude d'origine, la navigation se fait par ancres (`#programmation`, `#catalogue`, …).
 
 ## Données
 - Le **catalogue** (419 films, fiches, humeurs, courants, acteurs) est dans `catalog.js`. Il est généré par `tools/build_catalog.py` à partir de `catalog.js` + `tools/cast.txt` + `tools/courants.py` (idempotent : relancer le script ne change rien tant qu'aucun film n'est ajouté).

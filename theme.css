@@ -308,3 +308,14 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-unlinked{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .p-keyrow input{flex:1 1 auto;min-width:0;width:auto}
 .p-keyrow button{flex:none}
+/* Programmation : état vide, soirée du jour mise en avant */
+.p-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:208px;margin-top:10px;border:1px dashed var(--line);border-radius:8px;color:var(--mute);font-size:15px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.p-empty:hover,.p-empty:focus-visible{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.35);color:#fff;outline:none}
+.p-cal.today{padding:13px 12px;border:1.5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.14);border-radius:8px}
+.p-cal.today .d{color:#fff;font-weight:700}
+.p-cal.today .f{font-weight:600}
+.p-cal.today+.p-calx{margin-top:8px}
+.p-cal.today+.p-calx .p-night{border:1.5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.09)}
+.p-calbar{flex-wrap:wrap;row-gap:8px}
+.p-calact{display:flex;gap:8px;margin-left:auto}
+@media (max-width:560px){.p-cal,.p-night{scroll-margin-top:112px}}
