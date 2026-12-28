@@ -152,3 +152,9 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 .p-fixbox.hide{display:none}
 .p-fixbox .p-row{flex-wrap:nowrap}
 .p-fixbox .p-row input{flex:1;width:auto}
+
+.p-todaybtn{background:transparent;border-color:var(--line);color:var(--mute);font-size:13px;padding:4px 11px}
+.p-todaybtn:hover{color:#fff;background:rgba(255,255,255,.06)}
+.p-calbar{flex-wrap:nowrap;gap:8px}
+.p-calbar button{white-space:nowrap;padding:6px 12px;font-size:14px}
+.p-calbar .p-todaybtn{font-size:13px;padding:4px 10px}

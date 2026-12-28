@@ -1265,7 +1265,8 @@ function renderCal(){
   const [ey,em]=lastD.split('-').map(Number);
   const e=ey+'-'+pad(em)+'-'+pad(new Date(ey,em,0).getDate());
   root.append(h('div',{class:'p-sticky p-row p-calbar'},
-    h('b',{id:'p-year',class:'p-year'},first.slice(0,4)),h('span',{class:'p-sp'}),
+    h('b',{id:'p-year',class:'p-year'},first.slice(0,4)),
+    h('button',{type:'button',class:'p-soft p-todaybtn',onclick:()=>{calScroll();updateYear()}},'Aujourd’hui'),h('span',{class:'p-sp'}),
     h('button',{type:'button',class:'primary',onclick:openSync},'Synchroniser'),
     h('button',{type:'button',onclick:openExport},'Exporter')));
   const list=h('div');
