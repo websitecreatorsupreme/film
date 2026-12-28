@@ -1291,7 +1291,7 @@ function renderNight(day,active){
           tags,nt,acts)));
     });
   }
-  if(active){
+  if(active&&!isPast){
     wrap.append(h('div',{class:'p-row',style:'margin-top:14px'},
       h('button',{type:'button',class:'p-addbtn',onclick:()=>openAddDlg(day)},'Ajouter un film')));
   }
@@ -1577,7 +1577,7 @@ function renderCal(){
     });else f.append((n&&n.cap===0)||day<today()?'':(n&&n.cap!=null?'Libre pour '+n.cap+' film'+(n.cap>1?'s':''):'—'));
     if(n&&n.cap!=null&&n.items.length)f.append(h('span',{class:'p-tag',style:'margin-left:6px'},n.cap+' film'+(n.cap>1?'s':'')));
     const has=!!(n&&n.items.length),open=has&&calOpen===day;
-    list.append(h('div',{class:'p-cal'+(day===today()?' today':'')+(has?'':' empty')+(open?' open':''),'data-day':day,'aria-expanded':has?(open?'true':'false'):null,onclick:()=>{if(has){calOpen=open?null:day;render()}else openAddDlg(day)}},h('div',{class:'d'},dayLabel(day)),f));
+    list.append(h('div',{class:'p-cal'+(day===today()?' today':'')+(has?'':' empty')+(open?' open':''),'data-day':day,'aria-expanded':has?(open?'true':'false'):null,onclick:()=>{if(has){calOpen=open?null:day;render()}else if(day>=today())openAddDlg(day)}},h('div',{class:'d'},dayLabel(day)),f));
     if(open)list.append(h('div',{class:'p-calx'},renderNight(day,true)));
   }
   root.append(list);
