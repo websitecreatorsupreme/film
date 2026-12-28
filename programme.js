@@ -1487,7 +1487,7 @@ function renderCal(){
     if(n&&n.items.length)layout(day).forEach((x,i)=>{
       if(i)f.append(' · ');
       f.append(h('span',{class:x.it.seen?'s':''},itemTitle(x.it)));
-    });else f.append((n&&n.cap===0)||day<today()?'Pas de film':(n&&n.cap!=null?'Libre pour '+n.cap+' film'+(n.cap>1?'s':''):'—'));
+    });else f.append((n&&n.cap===0)||day<today()?'':(n&&n.cap!=null?'Libre pour '+n.cap+' film'+(n.cap>1?'s':''):'—'));
     if(n&&n.cap!=null&&n.items.length)f.append(h('span',{class:'p-tag',style:'margin-left:6px'},n.cap+' film'+(n.cap>1?'s':'')));
     list.append(h('div',{class:'p-cal'+(day===today()?' today':'')+(n&&n.items.length?'':' empty'),'data-day':day,onclick:()=>{curDay=day;goTab('tonight')}},h('div',{class:'d'},dayLabel(day)),f));
   }
