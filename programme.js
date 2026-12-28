@@ -895,8 +895,10 @@ function openActor(name,from,kind){
     }
     /* biographie : coupée à la hauteur de la photo, avec « Afficher plus » */
     if(bio){
-      const ph=photo.classList.contains('none')?220:photo.getBoundingClientRect().height;
-      const room=Math.max(78,Math.floor(ph-info.querySelector('h3').getBoundingClientRect().height-8-30));
+      /* le bas du bouton « Afficher plus » doit tomber au bas de la photo (la photo démarre sous le bouton Retour) */
+      const it=info.getBoundingClientRect().top,h3H=info.querySelector('h3').getBoundingClientRect().height;
+      const target=photo.classList.contains('none')?it+220:photo.getBoundingClientRect().bottom;
+      let room=Math.max(78,Math.floor(target-it-h3H-16-20));
       if(bio.scrollHeight>room+4){
         bio.style.maxHeight=room+'px';bio.classList.add('clip');
         const more=h('button',{type:'button',class:'p-linkbtn p-more',onclick:()=>{const open=bio.classList.toggle('clip');more.textContent=open?'Afficher plus':'Afficher moins';dlg.style.alignItems='';box.style.marginTop='';box.style.maxHeight='';
@@ -908,6 +910,8 @@ function openActor(name,from,kind){
             if(over>0){bio.style.maxHeight=Math.max(room,bio.scrollHeight-over-2)+'px';bio.style.overflowY='auto'}
           }}},'Afficher plus');
         bio.after(more);
+        room=Math.max(78,room+20-Math.ceil(more.getBoundingClientRect().height));
+        bio.style.maxHeight=room+'px';
       }
     }
     pinTop(dlg,box);
