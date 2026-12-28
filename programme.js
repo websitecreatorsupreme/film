@@ -1237,7 +1237,8 @@ function lockButton(day,n){
   const locked=n.items.every(isLocked);
   const b=h('button',{type:'button',class:'p-soft p-lockbtn',onclick:()=>toggleLock(day)});
   const ic=h('span',{class:'p-ic'});ic.innerHTML=locked?LOCK_SVG.closed:LOCK_SVG.open;
-  b.append(ic,locked?'Déverrouiller':'Verrouiller');
+  b.setAttribute('aria-label',locked?'Déverrouiller':'Verrouiller');
+  b.append(ic,h('span',{class:'p-locktxt'},locked?'Déverrouiller':'Verrouiller'));
   return b;
 }
 function renderNight(day,active){
@@ -1508,6 +1509,22 @@ function updateYear(){
   while(lo<=hi){const m=(lo+hi)>>1;if(rows[m].getBoundingClientRect().bottom>y){res=rows[m];hi=m-1}else lo=m+1}
   if(res)lab.textContent=res.dataset.day.slice(0,4);
 }
+/* ligne dépliée : titres sur une seule ligne, « +X » pour les films entièrement masqués */
+function fitRows(){
+  const b=body();if(!b)return;
+  b.querySelectorAll('.p-cal.hasctl').forEach(row=>{
+    const fin=row.querySelector('.fin'),more=row.querySelector('.fmore');if(!fin||!more)return;
+    const ft=[...fin.querySelectorAll('.ft')];
+    const hidden=()=>{const r=fin.getBoundingClientRect();return ft.filter(x=>x.getBoundingClientRect().left>=r.right-1).length};
+    more.textContent='+'+ft.length;
+    let hcount=hidden();
+    more.textContent=hcount?'+'+hcount:'';
+    hcount=hidden();
+    more.textContent=hcount?'+'+hcount:'';
+  });
+}
+window.addEventListener('resize',()=>{fitRows()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitRows());
 function renderCal(){
   const root=h('div');
   const days=Object.keys(plan).sort();
@@ -1524,12 +1541,12 @@ function renderCal(){
   const list=h('div');
   for(let day=s;day<=e;day=addDays(day,1)){
     const n=plan[day];
-    const f=h('div',{class:'f'});
+    const fin=h('div',{class:'fin'}),f=h('div',{class:'f'},fin,h('span',{class:'fmore'}));
     if(n&&n.items.length)layout(day).forEach((x,i)=>{
-      if(i)f.append(' · ');
-      f.append(h('span',{class:x.it.seen?'s':''},itemTitle(x.it)));
-    });else f.append((n&&n.cap===0)||day<today()?'':(n&&n.cap!=null?'Libre pour '+n.cap+' film'+(n.cap>1?'s':''):'—'));
-    if(n&&n.cap!=null&&n.items.length)f.append(h('span',{class:'p-tag',style:'margin-left:6px'},n.cap+' film'+(n.cap>1?'s':'')));
+      if(i)fin.append(' · ');
+      fin.append(h('span',{class:'ft'+(x.it.seen?' s':'')},itemTitle(x.it)));
+    });else fin.append((n&&n.cap===0)||day<today()?'':(n&&n.cap!=null?'Libre pour '+n.cap+' film'+(n.cap>1?'s':''):'—'));
+    if(n&&n.cap!=null&&n.items.length)fin.append(h('span',{class:'p-tag',style:'margin-left:6px'},n.cap+' film'+(n.cap>1?'s':'')));
     const has=!!(n&&n.items.length),isT=day===today(),canOpen=has||day>=today();
     const open=canOpen&&(isT||(calAll&&has?!calHide.has(day):calOpen===day));
     const toggle=()=>{
@@ -1550,6 +1567,7 @@ function renderCal(){
     if(open)list.append(h('div',{class:'p-daybox'+(isT?' p-todaybox':'')},row,renderNight(day,true)));
     else list.append(row);
   }
+  setTimeout(fitRows,0);
   [...list.children].forEach((c,i,a)=>{if(i&&c.classList.contains('p-daybox')&&a[i-1].classList.contains('p-cal'))a[i-1].classList.add('nodiv')});
   root.append(list);
   return root;

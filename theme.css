@@ -353,3 +353,19 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-rowctl{top:6px;transform:none}
 .p-cal.today .p-rowctl{top:8px}
 .p-tg .p-tag{white-space:normal;max-width:100%}
+/* ligne dépliée : date | titres (une ligne, … si trop long, +X) | boutons */
+.p-cal .f{display:flex;align-items:baseline;min-width:0}
+.p-cal .fin{min-width:0}
+.p-cal .fmore{display:none}
+.p-cal.hasctl{align-items:center}
+.p-cal.hasctl .f{visibility:visible;flex:1 1 auto}
+.p-cal.hasctl .fin{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-cal.hasctl .fin .p-tag{display:none}
+.p-cal.hasctl .fmore{display:inline;flex:none;margin-left:6px;color:var(--mute);font-size:14px;font-weight:500}
+.p-cal.hasctl .p-rowctl{position:static;transform:none;top:auto;right:auto;flex:none;margin:-6px 0 -6px 8px}
+.p-cal.today.hasctl .p-rowctl{margin:-6px 0 -6px 8px}
+@media (max-width:560px){
+  .p-rowctl .p-locktxt{display:none}
+  .p-rowctl .p-lockbtn{padding:5px 9px}
+  .p-cal .d{width:96px}
+}
