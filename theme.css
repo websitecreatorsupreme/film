@@ -327,3 +327,16 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 /* soirée du jour : bordures de la couleur des séparateurs */
 .p-cal.today,.p-cal.today+.p-calx .p-night{border-color:var(--line)}
 .p-cal.today:hover{border-color:var(--line)}
+/* soirée du jour : ligne et bloc fusionnés en un seul bloc */
+.p-todaybox{border:1.5px solid var(--line);border-radius:8px;background:rgba(255,255,255,.09);margin:2px 0 6px}
+.p-todaybox .p-cal.today,.p-todaybox .p-cal.today:hover{background:transparent;border:0;border-radius:0;padding:13px 18px;cursor:default}
+.p-todaybox .p-todaydiv{height:1px;background:var(--line)}
+.p-todaybox .p-night,.p-todaybox .p-night.p-today{background:transparent;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.p-todaybox .p-nhead+.p-it{border-top:0}
+/* pied de bloc : nombre de films à gauche, ajouter un film à droite */
+.p-nfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px}
+.p-nfoot .p-capgrp{display:flex;flex-direction:column;gap:6px;min-width:0}
+.p-nfoot .p-capbar{display:flex;gap:5px;margin:0;flex-wrap:nowrap}
+.p-nfoot .p-capbar .p-mood{padding:6px 0;min-width:34px;width:34px;text-align:center}
+.p-nfoot .p-capbar .p-mood:first-child{width:auto;padding:6px 10px}
+.p-nfoot .p-addbtn{margin-left:auto;flex:none}
