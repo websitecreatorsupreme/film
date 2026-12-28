@@ -896,7 +896,14 @@ function openActor(name,from,kind){
       const room=Math.max(78,Math.floor(ph-info.querySelector('h3').getBoundingClientRect().height-8-30));
       if(bio.scrollHeight>room+4){
         bio.style.maxHeight=room+'px';bio.classList.add('clip');
-        const more=h('button',{type:'button',class:'p-linkbtn p-more',onclick:()=>{const open=bio.classList.toggle('clip');bio.style.maxHeight=open?room+'px':'none';more.textContent=open?'Afficher plus':'Afficher moins';dlg.style.alignItems='';box.style.marginTop='';box.style.maxHeight='';if(open)pinTop(dlg,box)}},'Afficher plus');
+        const more=h('button',{type:'button',class:'p-linkbtn p-more',onclick:()=>{const open=bio.classList.toggle('clip');more.textContent=open?'Afficher plus':'Afficher moins';dlg.style.alignItems='';box.style.marginTop='';box.style.maxHeight='';
+          if(open){bio.style.overflowY='';bio.style.maxHeight=room+'px';pinTop(dlg,box)}
+          else{
+            /* texte déplié : si la modale dépasse la page, le défilement se fait dans le texte, le reste reste fixe */
+            bio.style.overflowY='';bio.style.maxHeight='none';
+            const avail=innerHeight-32,over=box.scrollHeight-avail;
+            if(over>0){bio.style.maxHeight=Math.max(room,bio.scrollHeight-over-2)+'px';bio.style.overflowY='auto'}
+          }}},'Afficher plus');
         bio.after(more);
       }
     }

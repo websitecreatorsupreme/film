@@ -247,3 +247,5 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 .p-afilm .tt{font-size:13px;font-weight:600;line-height:1.25;margin-top:7px}
 .p-afilm .mm{font-size:12px;color:var(--mute);margin-top:2px}
 #p-dlg .p-namebtn{color:#fff;text-decoration-color:rgba(255,255,255,.45)}
+.p-abio{-webkit-overflow-scrolling:touch}
+#p-dlg .box.detail:has(.p-abio){overflow-y:hidden}
