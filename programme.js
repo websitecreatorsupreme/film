@@ -335,9 +335,22 @@ function setStart(day,it,i,v){
 function timeCell(day,x,active){
   const txt=fmtMin(x.s)+' – '+fmtMin(x.e);
   if(!active||x.it.raw)return h('div',{class:'p-time'},txt);
-  const hm=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
-  const inp=h('input',{type:'time',class:'p-tpick',value:hm(x.s),'aria-label':'Changer l’horaire',onclick:()=>{try{inp.showPicker()}catch(e){}},onchange:e=>setStart(day,x.it,x.i,e.target.value)});
-  return h('div',{class:'p-time p-timeedit',title:'Changer l’horaire'},txt,inp);
+  return h('div',{class:'p-time p-timeedit',role:'button',tabindex:'0',title:'Changer l’horaire',
+    onclick:()=>openTimeDlg(day,x),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTimeDlg(day,x)}}},txt);
+}
+/* fenêtre de choix de l'horaire de début (listes heures / minutes, sans champ « time » natif) */
+function openTimeDlg(day,x){
+  const {dlg,box}=dlgBox();
+  const hh=Math.floor(x.s/60)%24,mm=x.s%60;
+  const mk=(n,cur)=>{const sel=h('select',{'aria-label':n===24?'Heures':'Minutes'});for(let i=0;i<n;i++)sel.append(h('option',{value:i,selected:i===cur?'selected':null},pad(i)));sel.value=String(cur);return sel};
+  const H=mk(24,hh),M=mk(60,mm);
+  const ok=()=>{const v=pad(+H.value)+':'+pad(+M.value);closeDlg();if(+H.value*60+ +M.value!==x.s%1440)setStart(day,x.it,x.i,v)};
+  box.append(h('h3',{style:'margin:0 0 12px'},'Horaire de début'),
+    h('div',{class:'p-row p-tsel',style:'align-items:center;gap:10px'},H,h('span',{style:'font-size:20px'},'h'),M),
+    h('div',{class:'p-row',style:'margin-top:16px;justify-content:flex-end'},
+      h('button',{type:'button',onclick:()=>closeDlg()},'Annuler'),
+      h('button',{type:'button',class:'primary',onclick:ok},'Valider')));
+  dlg.classList.add('on');
 }
 function addFree(day,titleTxt,start,end){
   mutate('Séance ajoutée',t=>{
