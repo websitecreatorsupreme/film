@@ -1537,7 +1537,7 @@ function renderCal(){
     h('b',{id:'p-year',class:'p-year'},first.slice(0,4)),
     h('button',{type:'button',class:'p-soft p-todaybtn',onclick:()=>{calScroll();updateYear()}},'Aujourd’hui'),h('span',{class:'p-sp'}),
     h('button',{type:'button',class:'p-soft',onclick:()=>{const q=()=>{const e=body()&&body().querySelector('.p-cal.today');return e?e.getBoundingClientRect().top:null};const t0=q();if(calAll){calAll=false;calOpen=null;calHide.clear()}else{calAll=true;calHide.clear()}render();const t1=q();if(t0!=null&&t1!=null)body().scrollTop+=t1-t0}},calAll?'Tout replier':'Tout déplier'),
-    h('div',{class:'p-calact'},h('button',{type:'button',onclick:openSync},'Synchroniser'),h('button',{type:'button',onclick:openBackup},'Sauvegarde'),h('button',{type:'button',class:'primary',onclick:openExport},'Exporter'))));
+    h('div',{class:'p-calact'},h('button',{type:'button',onclick:openSync},'Synchroniser'),h('button',{type:'button',onclick:openBackup},'Sauvegarde'),MPA?h('button',{type:'button',onclick:openPublish},'Publier',ghDirty()?h('span',{class:'p-dot'}):null):null,h('button',{type:'button',class:'primary',onclick:openExport},'Exporter'))));
   const list=h('div');
   for(let day=s;day<=e;day=addDays(day,1)){
     const n=plan[day];
@@ -1644,6 +1644,143 @@ async function restoreBackup(d,msg){
   }catch(e){msg.textContent='La restauration a échoué : '+(e&&e.message||e)}
 }
 
+
+/* ---------- publication sur le site (GitHub) : le même planning sur tous les appareils ----------
+   Le jeton GitHub reste dans le navigateur de cet appareil (localStorage « gh-token »), jamais dans le dépôt ni dans les sauvegardes. */
+const GH={repo:'websitecreatorsupreme/film',file:'seed.json',branch:'main'};
+let ghRemoteAt=0;
+const ghTok=()=>{try{return localStorage.getItem('gh-token')||''}catch(e){return ''}};
+const ghNum=k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}};
+const ghSet=(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,String(v))}catch(e){}};
+const ghDirty=()=>{try{return localStorage.getItem('sync-dirty')==='1'}catch(e){return false}};
+const ghUrl='https://api.github.com/repos/'+GH.repo+'/contents/'+GH.file;
+const ghHead=(extra)=>{const t=ghTok();return Object.assign({Accept:'application/vnd.github+json'},t?{Authorization:'Bearer '+t}:{},extra||{})};
+async function ghGet(){
+  const r=await fetch(ghUrl+'?ref='+GH.branch+'&t='+Date.now(),{cache:'no-store',headers:ghHead()});
+  if(r.status===401)throw new Error('401');
+  if(r.status===403||r.status===429)throw new Error('limit');
+  if(r.status===404)return {sha:null,data:null};
+  if(!r.ok)throw new Error('http '+r.status);
+  const j=await r.json();
+  let txt;
+  if(j.content)txt=decodeURIComponent(escape(atob(j.content.replace(/\s/g,''))));
+  else{const rr=await fetch(j.download_url+'?t='+Date.now(),{cache:'no-store'});txt=await rr.text()}
+  let data=null;try{data=JSON.parse(txt)}catch(e){}
+  ghRemoteAt=data&&data.at||0;
+  return {sha:j.sha,data};
+}
+async function ghPublish(){
+  if(!db)throw new Error('db');
+  if(dirty.size)await flush();
+  const cur=await ghGet();
+  const snap=backupData();
+  const enc=btoa(unescape(encodeURIComponent(JSON.stringify(snap))));
+  const r=await fetch(ghUrl,{method:'PUT',headers:ghHead({'Content-Type':'application/json'}),
+    body:JSON.stringify({message:'Planning et classement mis à jour depuis l’appli',content:enc,sha:cur.sha||undefined,branch:GH.branch})});
+  if(r.status===401||r.status===403)throw new Error('401');
+  if(r.status===404)throw new Error('404');
+  if(r.status===409||r.status===422)throw new Error('409');
+  if(!r.ok)throw new Error('http '+r.status);
+  ghSet('sync-pulled',snap.at);ghSet('sync-dirty',0);ghRemoteAt=snap.at;
+  return snap;
+}
+async function ghApply(d,msg){
+  await restoreBackup(d,msg);
+  ghSet('sync-pulled',d.at);ghSet('sync-dirty',0);
+}
+/* à l'ouverture : si cet appareil n'a rien de non publié, on prend la version publiée si elle est plus récente */
+async function ghAutoPull(){
+  if(!MPA||!ghNum('sync-pulled')||ghDirty())return;
+  if(Date.now()-ghNum('sync-checked')<45000)return;
+  ghSet('sync-checked',Date.now());
+  try{
+    const cur=await ghGet();
+    if(cur.data&&cur.data.kind==='cine-backup'&&cur.data.planning&&cur.data.at>ghNum('sync-pulled')&&!ghDirty())await ghApply(cur.data,{});
+  }catch(e){}
+}
+const ghErr=e=>{const m=String(e&&e.message||e);
+  if(m==='401')return 'GitHub refuse le jeton : vérifie qu’il est valide et qu’il a le droit « Contents : Read and write » sur le dépôt film.';
+  if(m==='404')return 'Dépôt introuvable avec ce jeton : il doit donner accès au dépôt film.';
+  if(m==='409')return 'Le site a été modifié entre-temps. Réessaie dans un instant.';
+  if(m==='limit')return 'GitHub limite les requêtes pour le moment. Réessaie dans quelques minutes.';
+  return 'Impossible de joindre GitHub ('+m+'). Vérifie ta connexion.'};
+function openPublish(){
+  const {dlg,box}=dlgBox(true);
+  const wrap=h('div');box.append(wrap);dlg.classList.add('on');
+  const doPull=async(msg,busy,redraw)=>{
+    busy(true);msg.textContent='Vérification…';
+    try{
+      const cur=await ghGet();
+      if(!cur.data||cur.data.kind!=='cine-backup'){msg.textContent='Rien n’a encore été publié.';busy(false);return}
+      msg.textContent='';
+      msg.append(h('div',null,'Version du '+new Date(cur.data.at).toLocaleString('fr-FR')+'. Elle remplacera ce qui est enregistré ici'+(ghDirty()?' (y compris tes modifications non publiées).':'.')),
+        h('div',{class:'p-row',style:'margin-top:8px'},h('button',{type:'button',class:'primary',onclick:()=>{busy(true);ghApply(cur.data,msg)}},'Remplacer mes données'),h('button',{type:'button',onclick:()=>redraw()},'Annuler')));
+      busy(false);
+    }catch(e){msg.textContent=ghErr(e);busy(false)}
+  };
+  const draw=()=>{
+    wrap.textContent='';
+    wrap.append(h('h3',{style:'margin:0 0 12px'},'Publier sur le site'));
+    if(!ghTok()){
+      const inp=h('input',{type:'password',placeholder:'Jeton GitHub',autocomplete:'off',style:'flex:1 1 auto;min-width:0'});
+      const msg=h('div',{class:'p-mute',style:'margin-top:8px'});
+      const go=()=>{const v=inp.value.trim();if(!v){msg.textContent='Colle ton jeton.';return}try{localStorage.setItem('gh-token',v)}catch(e){}draw()};
+      wrap.append(h('div',{class:'p-panel'},
+        h('div',null,'Pour avoir le même planning sur tous tes appareils, colle ici un jeton GitHub. Il reste sur cet appareil : il faut le coller une fois sur chacun.'),
+        h('ol',{class:'p-mute',style:'margin:10px 0 0;padding-left:20px;line-height:1.5'},
+          h('li',null,'Ouvre ',h('a',{href:'https://github.com/settings/personal-access-tokens/new',target:'_blank',rel:'noopener',style:'color:inherit;text-decoration:underline'},'github.com/settings/personal-access-tokens/new')),
+          h('li',null,'Donne-lui un nom (« Ciné »), choisis une date d’expiration.'),
+          h('li',null,'« Repository access » : seulement le dépôt « film ».'),
+          h('li',null,'« Permissions » → « Contents » : Read and write.'),
+          h('li',null,'« Generate token », copie-le et colle-le ci-dessous.')),
+        h('div',{class:'p-row p-keyrow',style:'margin-top:12px;flex-wrap:nowrap'},inp,h('button',{type:'button',class:'primary',onclick:go},'Activer')),
+        h('div',{class:'p-mute',style:'margin-top:14px'},'Pas besoin de jeton pour seulement récupérer la version déjà publiée :'),
+        h('div',{class:'p-row',style:'margin-top:8px'},h('button',{type:'button',onclick:()=>doPull(msg,b=>wrap.querySelectorAll('button').forEach(x=>x.disabled=b),draw)},'Récupérer la version publiée')),msg));
+      inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+      return;
+    }
+    const stat=h('div',{class:'p-mute'},'Vérification…');
+    const msg=h('div',{style:'margin-top:10px'});
+    const refresh=async()=>{
+      const pull=ghNum('sync-pulled');
+      stat.textContent='';
+      stat.append(h('div',null,'Cet appareil : '+(ghDirty()?'des modifications ne sont pas encore publiées.':(pull?'tout est publié.':'jamais synchronisé.'))));
+      try{
+        const cur=await ghGet();
+        const at=cur.data&&cur.data.at;
+        stat.append(h('div',null,'Version publiée : '+(at?new Date(at).toLocaleString('fr-FR'):'aucune')+'.'));
+        if(at&&pull&&at>pull)stat.append(h('div',{style:'margin-top:4px;color:#fff'},'Une version plus récente a été publiée depuis un autre appareil.'+(ghDirty()?' Publier ici l’écraserait.':'')));
+      }catch(e){stat.append(h('div',null,ghErr(e)))}
+    };
+    const busy=b=>{wrap.querySelectorAll('button').forEach(x=>x.disabled=b)};
+    wrap.append(h('div',{class:'p-panel'},
+      stat,
+      h('div',{class:'p-mute',style:'margin-top:8px'},'Publier envoie ton planning et ton classement au site. Tes autres appareils les récupèrent à leur prochaine ouverture, tant qu’ils n’ont pas de modifications non publiées.'),
+      h('div',{class:'p-row',style:'margin-top:12px'},
+        h('button',{type:'button',class:'primary',onclick:async()=>{
+          busy(true);msg.textContent='Publication…';
+          try{
+            const cur=await ghGet();
+            const pull=ghNum('sync-pulled');
+            if(pull&&cur.data&&cur.data.at>pull){
+              msg.textContent='';
+              msg.append(h('div',null,'Un autre appareil a publié une version plus récente ('+new Date(cur.data.at).toLocaleString('fr-FR')+'). La publier d’ici l’écrase.'),
+                h('div',{class:'p-row',style:'margin-top:8px'},h('button',{type:'button',class:'primary',onclick:async()=>{busy(true);msg.textContent='Publication…';try{await ghPublish();msg.textContent='C’est publié.';draw()}catch(e){msg.textContent=ghErr(e);busy(false)}}},'Publier quand même'),
+                  h('button',{type:'button',onclick:()=>draw()},'Annuler')));
+              busy(false);return;
+            }
+            await ghPublish();msg.textContent='C’est publié. Tes autres appareils le récupèrent à leur prochaine ouverture.';
+            refresh();busy(false);
+          }catch(e){msg.textContent=ghErr(e);busy(false)}
+        }},'Publier mes données'),
+        h('button',{type:'button',onclick:()=>doPull(msg,busy,draw)},'Récupérer la version publiée'),
+        h('button',{type:'button',class:'p-soft',onclick:()=>{try{localStorage.removeItem('gh-token')}catch(e){}draw()}},'Changer le jeton')),
+      msg));
+    refresh();
+  };
+  draw();
+}
+
 /* ---------- rendu général ---------- */
 let lastTab=null;
 function render(){
@@ -1712,6 +1849,7 @@ async function start(){
   try{
     db=await claude.use('db');
   }catch(e){db=null}
+  setTimeout(ghAutoPull,1500);
   try{posters=Object.assign(JSON.parse(localStorage.getItem('posters-v1')||'{}'),posters)}catch(e){}
   if(!db){
     clearTimeout(t);

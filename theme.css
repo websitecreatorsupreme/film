@@ -369,3 +369,7 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
   .p-rowctl .p-lockbtn{padding:5px 9px}
   .p-cal .d{width:96px}
 }
+/* bouton Publier : pastille si modifications non publiées ; barre d'actions plus compacte */
+.p-calact{flex-wrap:wrap;justify-content:flex-end}
+.p-calact button{padding:6px 10px}
+.p-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-left:6px;vertical-align:middle}

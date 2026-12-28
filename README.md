@@ -13,3 +13,13 @@ Une adresse par page, en dossiers : `programmation/`, `catalogue/`, `tierlist/` 
 
 ## Cache
 GitHub Pages met les fichiers en cache ~10 min et les navigateurs aussi : à chaque modification de `catalog.js`, `programme.js`, `programme.css` ou `shim.js`, changer le `?v=…` correspondant dans `index.html` (ex. `sed -i -E "s/\?v=[0-9]+/?v=$(date +%Y%m%d%H%M)/g" index.html`).
+
+
+## Publier mon planning (même planning sur tous les appareils)
+
+Le site garde les données de chaque appareil dans son navigateur. Pour les partager :
+
+- **Séances → Publier** envoie le classement et le planning dans `seed.json` (commit sur ce dépôt, via l'API GitHub).
+- Il faut un jeton GitHub (fine-grained, uniquement le dépôt `film`, permission *Contents : Read and write*), collé une fois par appareil. Il reste dans le navigateur (`localStorage`, clé `gh-token`) : **jamais dans le dépôt ni dans les sauvegardes**.
+- À l'ouverture, un appareil déjà synchronisé et sans modification non publiée récupère automatiquement la version publiée si elle est plus récente. Un appareil avec des modifications non publiées n'est jamais écrasé sans confirmation.
+- « Récupérer la version publiée » marche sans jeton.

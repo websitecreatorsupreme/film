@@ -2,7 +2,7 @@
    les données sont gardées dans le navigateur (localStorage), les fichiers sont téléchargés. */
 (function(){
   if(window.claude&&window.claude.use)return;
-  const KEY='cine-db-v1';
+  const KEY='cine-db-v1',t0=Date.now();   // t0 : les mises en ordre faites au chargement ne comptent pas comme des modifications
   let store={};
   try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
   const subs=[];
@@ -16,6 +16,7 @@
       if(d.tierlist)store['tierlist/state']={tiers:d.tierlist.tiers,n:d.tierlist.n,at:Date.now()};
       if(d.posters&&!localStorage.getItem('posters-v1'))localStorage.setItem('posters-v1',JSON.stringify(d.posters));
       persist();
+      try{localStorage.setItem('sync-pulled',String(d.at||Date.now()));localStorage.setItem('sync-dirty','0')}catch(e){}
     }catch(e){}
   })();
   const persist=()=>{localStorage.setItem(KEY,JSON.stringify(store))};
@@ -24,7 +25,12 @@
   const db={
     doc(path){return {path,id:path.split('/').pop(),
       async get(){return mk(path)},
-      async set(d){store[path]=copy(d);persist();subs.slice().forEach(f=>f())},
+      async set(d){
+        const sig=x=>{if(x&&typeof x==='object'){const y=Object.assign({},x);delete y.at;return JSON.stringify(y)}return JSON.stringify(x)};
+        const changed=sig(store[path])!==sig(d);
+        store[path]=copy(d);persist();
+        if(changed&&(/^planning\//.test(path)||(/^tierlist\//.test(path)&&Date.now()-t0>5000))){try{localStorage.setItem('sync-dirty','1')}catch(e){}}
+        subs.slice().forEach(f=>f())},
       onSnapshot(next){const f=()=>next(mk(path));subs.push(f);f();return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}}}},
     collection(c){
       const snap=()=>{const docs=Object.keys(store).filter(k=>k.startsWith(c+'/')).map(k=>mk(k));return {docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false,hasPendingWrites:false}}};
