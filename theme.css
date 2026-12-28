@@ -159,3 +159,4 @@ body.p-modal>*:not(#p-dlg):not(#dlg):not(#p-toast):not(#tip){filter:blur(12px)}
 .p-calbar button{white-space:nowrap;padding:6px 12px;font-size:14px}
 .p-calbar .p-todaybtn{font-size:13px;padding:4px 10px}
 #p-dlg .p-linkbtn{background:none;border:0;border-radius:0;padding:0}
+.p-switch .p-swt{order:-1}

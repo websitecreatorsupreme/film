@@ -1041,6 +1041,7 @@ function openAddDlg(day){
   const picked=new Set();
   afilt.st='free';
   const list=h('div',{class:'p-addgrid'});
+  const cnt=h('span',{class:'p-mute'});
   const ok=h('button',{type:'button',class:'primary'},'Valider');
   const fb=h('button',{type:'button'},'Filtrer');
   const q=h('input',{type:'search',placeholder:'Chercher un film…','aria-label':'Chercher',value:afilt.q,oninput:e=>{afilt.q=e.target.value;clearTimeout(q._t);q._t=setTimeout(draw,150)}});
@@ -1058,12 +1059,13 @@ function openAddDlg(day){
       fr.append(t);
     });
     list.append(fr);
+    cnt.textContent=L.length+' film'+(L.length>1?'s':'');
     if(!L.length)list.append(h('div',{class:'p-mute',style:'grid-column:1/-1'},'Aucun film avec ces filtres.'));
     lbl();
   }
   const fbox=h('div',{class:'p-fbox hide'},filterControls(afilt,draw,true));
   const sw=h('input',{type:'checkbox',id:'p-sw',onchange:e=>{afilt.st=e.target.checked?'todo':'free';draw()}});
-  const swl=h('label',{class:'p-switch',for:'p-sw'},sw,h('span',{class:'p-track'}),h('span',null,'Afficher les films déjà prévus'));
+  const swl=h('label',{class:'p-switch',for:'p-sw'},sw,h('span',{class:'p-track'}),h('span',{class:'p-swt'},'Afficher les films déjà prévus'));
   fb.onclick=()=>fbox.classList.toggle('hide');
   ok.onclick=()=>{
     if(!picked.size)return;
@@ -1072,10 +1074,10 @@ function openAddDlg(day){
     scheduleFilms([...picked],day);
   };
   box.append(
-    h('div',{class:'p-row'},h('h3',{style:'margin:0'},'Ajouter un film'),h('span',{class:'p-mute'},dayLabel(day)),h('span',{class:'p-sp'}),
+    h('div',{class:'p-row'},h('h3',{style:'margin:0'},'Ajouter un film'),h('span',{class:'p-sp'}),
       h('button',{type:'button',onclick:()=>dlg.classList.remove('on'),'aria-label':'Fermer'},'✕')),
     h('div',{class:'p-row p-bar'},q,fb),
-    swl,
+    h('div',{class:'p-row'},cnt,h('span',{class:'p-sp'}),swl),
     fbox,
     list,
     h('div',{class:'p-row p-foot'},
