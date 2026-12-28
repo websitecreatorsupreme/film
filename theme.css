@@ -39,8 +39,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .p-warn{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07)}
 .p-it.film .p-time{color:#fff;font-weight:600;opacity:.85}
 .p-it{border-top-color:var(--line)}
-.p-cal:hover{background:rgba(255,255,255,.06);border-color:var(--line)}
-.p-cal.today{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.07)}
 .p-cal .d{color:var(--mute)}
 .p-poster{border-radius:5px;background:rgba(255,255,255,.06)}
 .p-ph{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
@@ -302,8 +300,6 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-abio.clip{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;overscroll-behavior:contain}
 
 /* calendrier : soirée dépliable */
-.p-cal.open{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
-.p-calx{margin:6px 0 14px}
 
 .p-unlinked{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .p-keyrow input{flex:1 1 auto;min-width:0;width:auto}
@@ -311,30 +307,11 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 /* Programmation : état vide, soirée du jour mise en avant */
 .p-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:208px;margin-top:10px;border:1px dashed var(--line);border-radius:8px;color:var(--mute);font-size:15px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .p-empty:hover,.p-empty:focus-visible{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.35);color:#fff;outline:none}
-.p-cal.today{padding:13px 12px;border:1.5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.14);border-radius:8px}
 .p-cal.today .d{color:#fff;font-weight:700}
 .p-cal.today .f{font-weight:600}
-.p-cal.today+.p-calx{margin-top:8px}
-.p-cal.today+.p-calx .p-night{border:1.5px solid rgba(255,255,255,.9);background:rgba(255,255,255,.09)}
 .p-calbar{flex-wrap:wrap;row-gap:8px}
 .p-calact{display:flex;gap:8px;margin-left:auto}
 @media (max-width:560px){.p-cal,.p-night{scroll-margin-top:112px}}
-/* autres jours : fond noir comme la page, simples contours fins et discrets */
-.p-cal:not(.today){background:transparent;border:1px solid rgba(255,255,255,.1)}
-.p-cal:not(.today):hover,.p-cal:not(.today).open{background:transparent;border-color:rgba(255,255,255,.2)}
-.p-cal:not(.today)+.p-calx .p-night{background:transparent;border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:none;backdrop-filter:none}
-.p-cal:not(.today)+.p-calx{margin-top:6px}
-/* soirée du jour : bordures de la couleur des séparateurs */
-.p-cal.today,.p-cal.today+.p-calx .p-night{border-color:var(--line)}
-.p-cal.today:hover{border-color:var(--line)}
-/* jour déplié : ligne et bloc fusionnés en un seul bloc, séparateur avec marges */
-.p-daybox{border:1px solid rgba(255,255,255,.12);border-radius:8px;margin:2px 0 6px}
-.p-daybox .p-cal,.p-daybox .p-cal:hover{background:transparent;border:0;border-radius:0;padding:13px 18px}
-.p-daybox .p-daydiv{height:1px;background:var(--line);margin:0 18px}
-.p-daybox .p-night,.p-daybox .p-night.p-today{background:transparent;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.p-daybox .p-nhead+.p-it{border-top:0}
-.p-todaybox{border:1.5px solid var(--line);background:rgba(255,255,255,.09)}
-.p-todaybox .p-cal.today,.p-todaybox .p-cal.today:hover{cursor:default}
 /* pied de bloc : nombre de films à gauche, ajouter un film à droite */
 .p-nfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px}
 .p-nfoot .p-capgrp{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -342,3 +319,16 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-nfoot .p-capbar .p-mood{padding:6px 0;min-width:34px;width:34px;text-align:center}
 .p-nfoot .p-capbar .p-mood:first-child{width:auto;padding:6px 10px}
 .p-nfoot .p-addbtn{margin-left:auto;flex:none}
+
+/* lignes de la liste : géométrie identique repliée ou dépliée, séparateurs fins seulement */
+.p-cal{padding:11px 18px;border:0;border-radius:0;background-color:transparent;background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;background-position:18px 100%;background-size:calc(100% - 36px) 1px}
+.p-cal:hover{background-color:rgba(255,255,255,.04);border:0}
+.p-cal.today{padding:13px 18px;border:0;background-color:transparent;cursor:default}
+.p-cal.today .d{color:#fff;font-weight:700}
+.p-cal.today .f{font-weight:600}
+/* jour déplié : un cadre arrondi apparaît autour de la ligne et du bloc, sans rien déplacer */
+.p-daybox{border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.12);margin:0 0 8px}
+.p-daybox .p-cal,.p-daybox .p-cal:hover{background-color:transparent;border-radius:8px 8px 0 0}
+.p-daybox .p-night,.p-daybox .p-night.p-today{background:transparent;border:0;border-radius:0 0 8px 8px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.p-daybox .p-nhead+.p-it{border-top:0}
+.p-todaybox{box-shadow:0 0 0 1.5px var(--line);background:rgba(255,255,255,.09)}

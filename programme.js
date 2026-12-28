@@ -1540,12 +1540,15 @@ function renderCal(){
     const toggle=()=>{
       if(!canOpen){return}
       if(isT)return;
+      const top0=row.getBoundingClientRect().top;
       if(calAll&&has){if(calHide.has(day))calHide.delete(day);else calHide.add(day)}
       else calOpen=calOpen===day?null:day;
       render();
+      const bd=body(),r2=bd&&bd.querySelector('.p-cal[data-day="'+day+'"]');
+      if(r2)bd.scrollTop+=r2.getBoundingClientRect().top-top0;
     };
     const row=h('div',{class:'p-cal'+(isT?' today':'')+(has?'':' empty')+(open?' open':''),'data-day':day,'aria-expanded':canOpen&&!isT?(open?'true':'false'):null,onclick:toggle},h('div',{class:'d'},dayLabel(day)),f);
-    if(open)list.append(h('div',{class:'p-daybox'+(isT?' p-todaybox':'')},row,h('div',{class:'p-daydiv'}),renderNight(day,true)));
+    if(open)list.append(h('div',{class:'p-daybox'+(isT?' p-todaybox':'')},row,renderNight(day,true)));
     else list.append(row);
   }
   root.append(list);
