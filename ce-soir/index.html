@@ -9,7 +9,7 @@
 <link rel="icon" href="../icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tierlist et programme cinéma</title>
-<link rel="stylesheet" href="../programme.css?v=202612280054">
+<link rel="stylesheet" href="../programme.css?v=202612280055">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -35,11 +35,11 @@ header{flex:none;padding:12px 20px 10px;border-bottom:1px solid var(--line);disp
 h1{font-family:var(--display);font-size:24px;margin:0;font-weight:700;letter-spacing:.2px}
 .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;color:var(--mute)}
 .meta b{color:var(--ink);font-variant-numeric:tabular-nums}
-button{font:inherit;font-size:14.5px;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button{font:inherit;font-size:14.5px;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:3px;padding:6px 10px;cursor:pointer}
 button:hover{border-color:var(--mute)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button.primary{background:var(--accent);color:#241a05;border-color:var(--accent);font-weight:700}
-#bar{min-height:46px;border:1px dashed var(--line);border-radius:8px;padding:7px 10px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mute)}
+#bar{min-height:46px;border:1px dashed var(--line);border-radius:4px;padding:7px 10px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mute)}
 #bar.on{border:1px solid var(--accent);background:rgba(226,179,79,.08);color:var(--ink)}
 #bar .t{font-weight:700;font-size:16.5px}
 #bar .c{color:var(--mute)}
@@ -62,7 +62,7 @@ button.primary{background:var(--accent);color:#241a05;border-color:var(--accent)
 
 <style>
 #tiers{flex:1;min-height:0;overflow-y:auto;padding:12px 18px 16px;-webkit-overflow-scrolling:touch}
-.tier{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);margin-bottom:8px;min-height:68px}
+.tier{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--panel);margin-bottom:8px;min-height:68px}
 .lab{flex:none;width:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
 .lab .n{font-family:var(--display);font-size:33px;font-weight:700;line-height:1}
 .lab .k{font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;line-height:1.15}
@@ -79,7 +79,7 @@ button.primary{background:var(--accent);color:#241a05;border-color:var(--accent)
 .ph{flex:none;display:flex;align-items:center;gap:8px;padding:8px 18px;flex-wrap:wrap}
 .ph h2{margin:0;font-family:var(--display);font-size:17.5px;font-weight:600;margin-right:auto}
 .ph h2 span{font-family:var(--body);font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
-input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 9px;width:150px;min-width:0}
+input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:6px 9px;width:150px;min-width:0}
 #pool{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 16px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;-webkit-overflow-scrolling:touch}
 .legend{font-size:12px;color:var(--mute);padding:0 18px 4px;flex:none}
 </style>
@@ -92,27 +92,27 @@ input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:v
 </div>
 
 <style>
-.chip{background:var(--paper);color:var(--paper-ink);border-radius:5px;padding:5px 8px 5px 8px;max-width:210px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-left:4px solid #b9ad97;line-height:1.2;touch-action:manipulation}
+.chip{background:var(--paper);color:var(--paper-ink);border-radius:2.5px;padding:5px 8px 5px 8px;max-width:210px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-left:4px solid #b9ad97;line-height:1.2;touch-action:manipulation}
 .chip .t{font-size:14.5px;font-weight:700;display:block}
 .chip .c{font-size:12px;opacity:.72;display:block;margin-top:1px}
 .chip.doc{border-left:4px solid var(--doc)}
 .chip.wait{border-left-color:var(--accent)}
 .chip.doc.wait{border-left-color:var(--doc)}
 .chip.sel{outline:3px solid var(--accent);outline-offset:1px}
-.chip .tag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.4px;background:var(--paper-ink);color:var(--paper);border-radius:3px;padding:1px 4px;margin-left:5px;vertical-align:1px}
+.chip .tag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.4px;background:var(--paper-ink);color:var(--paper);border-radius:1.5px;padding:1px 4px;margin-left:5px;vertical-align:1px}
 .ghost{opacity:.35}
 .dragging{opacity:.95;box-shadow:0 8px 22px rgba(0,0,0,.55)}
 .hide{display:none!important}
-#tip{position:fixed;z-index:40;max-width:min(340px,calc(100vw - 24px));background:#2a2231;color:var(--ink);border:1px solid var(--accent);border-radius:8px;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.6);pointer-events:none;display:none}
+#tip{position:fixed;z-index:40;max-width:min(340px,calc(100vw - 24px));background:#2a2231;color:var(--ink);border:1px solid var(--accent);border-radius:4px;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.6);pointer-events:none;display:none}
 #tip.on{display:block}
 #tip .tt{font-family:var(--display);font-weight:700;font-size:17.5px;line-height:1.2}
 #tip .tm{font-size:12.5px;color:var(--accent);margin:3px 0 6px}
 #tip .tn{font-size:14.5px;line-height:1.45}
 #dlg{position:fixed;inset:0;background:rgba(10,7,12,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 #dlg.on{display:flex}
-#dlg .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:min(640px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;padding:14px}
+#dlg .box{background:var(--panel);border:1px solid var(--line);border-radius:5px;width:min(640px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;padding:14px}
 #dlg h3{margin:0;font-family:var(--display);font-size:20px}
-#dlg textarea{flex:1;min-height:240px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;font:12.5px/1.45 var(--body)}
+#dlg textarea{flex:1;min-height:240px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:8px;font:12.5px/1.45 var(--body)}
 #dlg .row{display:flex;gap:8px;justify-content:flex-end;align-items:center}
 #dlg .msg{margin-right:auto;font-size:13px;color:var(--mute)}
 </style>
@@ -124,10 +124,10 @@ input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:v
   <div class="row"><span class="msg" id="cmsg"></span><button id="cp" class="primary" type="button">Copier</button><button id="cl" type="button">Fermer</button></div>
 </div></div>
 
-<script src="../shim.js?v=202612280054"></script>
+<script src="../shim.js?v=202612280055"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-<link rel="stylesheet" href="../theme.css?v=202612280054">
-<script src="../catalog.js?v=202612280054"></script>
+<link rel="stylesheet" href="../theme.css?v=202612280055">
+<script src="../catalog.js?v=202612280055"></script>
 <script>
 if(typeof FILMS==='undefined'){document.body.textContent='Catalogue introuvable (catalog.js). Recharge la page.';throw new Error('catalog')}
 const TIERS=[["Tout de suite","#c8553d"],["Très envie","#d9803f"],["Envie","#dba94a"],["Plutôt envie","#b3b04d"],["Curieuse","#7fae6a"],["Neutre","#58a39a"],["Plus tard","#4f8fb5"],["Un jour","#6a7bb8"],["Peu envie","#8a71a8"],["Tout au fond","#6e6a78"]];
@@ -312,6 +312,6 @@ counts();bar();
   }catch(e){$('#save').textContent='Enregistré sur cet appareil'}
 })();
 </script>
-<script src="../programme.js?v=202612280054"></script>
+<script src="../programme.js?v=202612280055"></script>
 </body>
 </html>
