@@ -1642,6 +1642,10 @@ function openExport(){
   box.append(renderExport());
   dlg.classList.add('on');
 }
+const markExported=ok=>{if(!ok)return;try{localStorage.setItem('ics-exported',icsSig())}catch(e){}if(currentPage()==='programmation'&&tab==='cal')render()};
+function canShareFile(){
+  try{return MPA&&!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.ics',{type:'text/calendar'})]})}catch(e){return false}
+}
 function renderExport(){
   const root=h('div');
   const evs=buildEvents();
@@ -1652,7 +1656,13 @@ function renderExport(){
       h('div',null,evs.length+' séances, dont '+seen+' déjà vues : elles restent toutes dans le fichier.'),
       h('div',{class:'p-mute',style:'margin-top:6px'},'Pour importer sans doublons : dans Calendrier, supprime d’abord l’ancien calendrier « films », puis ouvre ce fichier. N’importe jamais deux versions ensemble.'),
       h('div',{class:'p-row',style:'margin-top:10px'},
-        h('button',{type:'button',class:'primary',onclick:async()=>{const ok=await saveFile('programme-cinema.ics',wrapCal(buildEvents()),out);if(ok){try{localStorage.setItem('ics-exported',icsSig())}catch(e){}}if(ok&&currentPage()==='programmation'&&tab==='cal')render()}},'Télécharger tout le programme (.ics)'))),
+        h('button',{type:'button',class:'primary',onclick:async()=>{const ok=await saveFile('programme-cinema.ics',wrapCal(buildEvents()),out);markExported(ok)}},'Télécharger tout le programme (.ics)'),
+        canShareFile()?h('button',{type:'button',onclick:async()=>{
+          const f=new File([wrapCal(buildEvents())],'programme-cinema.ics',{type:'text/calendar'});
+          try{await navigator.share({files:[f],title:'Programme cinéma'});out.textContent='';markExported(true)}
+          catch(e){if(!(e&&e.name==='AbortError'))out.textContent='Le partage n’a pas fonctionné sur cet appareil. Utilise le bouton de téléchargement.'}
+        }},'Envoyer… (mail, Fichiers)'):null),
+      canShareFile()?h('div',{class:'p-mute',style:'margin-top:8px'},'Sur iPhone, « Envoyer… » ouvre le menu de partage : choisis « Enregistrer dans Fichiers », Mail, AirDrop, etc. sans passer par l’ajout direct au calendrier.'):null),
     h('div',{style:'margin-top:12px'},out));
   return root;
 }

@@ -37,7 +37,10 @@
       return {async get(){return snap()},onSnapshot(next){const f=()=>next(snap());subs.push(f);f();return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}}}}
   };
   const downloads={async save(r){
-    const mime=/\.ics$/i.test(r.filename)?'text/calendar;charset=utf-8':/\.json$/i.test(r.filename)?'application/json;charset=utf-8':'text/plain;charset=utf-8';
+    // iPhone/iPad : un .ics en « text/calendar » s'ouvre directement dans Calendrier (et rien n'est enregistré si on ferme).
+    // En « octet-stream », Safari propose de le télécharger dans Fichiers.
+    const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    const mime=/\.ics$/i.test(r.filename)?(ios?'application/octet-stream':'text/calendar;charset=utf-8'):/\.json$/i.test(r.filename)?'application/json;charset=utf-8':'text/plain;charset=utf-8';
     const blob=new Blob([r.data],{type:mime});
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');a.href=url;a.download=r.filename;document.body.appendChild(a);a.click();
