@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:p6-1@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261024T160000
 DTEND:20261024T161400
 SUMMARY:🎬 Le Voyage dans la Lune (Méliès\, 1902)
@@ -19,8 +19,8 @@ DESCRIPTION:Méliès\, 1902 · environ 14 min\n\nDéjà vu. Un des premiers
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-2@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261025T162900
 DTEND:20261025T192400
 SUMMARY:🎬 Intolérance (Griffith\, 1916)
@@ -31,8 +31,8 @@ DESCRIPTION:Griffith\, 1916 · environ 175 min\n\nDéjà vu. Griffith entre
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-3@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261026T160000
 DTEND:20261026T165000
 SUMMARY:🎬 Anders als die Andern (Différent des autres) (Oswald\, 1919)
@@ -43,8 +43,8 @@ DESCRIPTION:Oswald\, 1919 · environ 50 min\n\nUn des premiers films à pla
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-4@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261027T160000
 DTEND:20261027T171700
 SUMMARY:🎬 Le Cabinet du docteur Caligari (Wiene\, 1920)
@@ -55,8 +55,8 @@ DESCRIPTION:Wiene\, 1920 · environ 77 min\n\nDéjà vu. Le point de dépar
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-5@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261030T190000
 DTEND:20261030T201200
 SUMMARY:🎬 It (Badger\, 1927)
@@ -68,8 +68,8 @@ DESCRIPTION:Badger\, 1927 · environ 72 min\n\nClara Bow\, la première «
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-6@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261030T223000
 DTEND:20261031T000000
 SUMMARY:🎬 À bout de souffle (Godard\, 1960)
@@ -79,8 +79,8 @@ DESCRIPTION:Godard\, 1960 · environ 90 min\n\nPremier film de Godard \, to
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-7@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261031T200800
 DTEND:20261031T222100
 SUMMARY:🎬 Loulou (Pabst\, 1929)
@@ -91,8 +91,8 @@ DESCRIPTION:Pabst\, 1929 · environ 133 min\n\nLouise Brooks et son carré
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-8@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261101T160000
 DTEND:20261101T172700
 SUMMARY:🎬 A Hard Day's Night (Lester\, 1964)
@@ -103,8 +103,8 @@ DESCRIPTION:Lester\, 1964 · environ 87 min\n\nUne journée avec les Beatle
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-9@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261101T173000
 DTEND:20261101T202800
 SUMMARY:🎬 Les Amants réguliers (Garrel\, 2005)
@@ -117,8 +117,8 @@ DESCRIPTION:Garrel\, 2005 · environ 178 min\n\nParis\, l'après-Mai 68 : d
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-10@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261103T160000
 DTEND:20261103T173000
 SUMMARY:Finir Loulou
@@ -129,16 +129,16 @@ DESCRIPTION:Pabst\, 1929 · environ 133 min\n\nLouise Brooks et son carré
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-11@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261103T173000
 DTEND:20261103T193000
 SUMMARY:Finir les amants maudits
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-12@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261104T200000
 DTEND:20261104T214000
 SUMMARY:🎬 Jubilee (Jarman\, 1978)
@@ -148,8 +148,8 @@ DESCRIPTION:Jarman\, 1978 · environ 100 min\n\nLa reine Élisabeth Ire est
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-13@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261105T164500
 DTEND:20261105T183500
 SUMMARY:🎬 Le Portrait de Dorian Gray (Lewin\, 1945)
@@ -160,8 +160,8 @@ DESCRIPTION:Lewin\, 1945 · environ 110 min\n\nAdaptation du roman de ton c
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-14@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261105T184500
 DTEND:20261105T202500
 SUMMARY:🎬 Finir Jubilee (Jarman\, 1978)
@@ -171,8 +171,8 @@ DESCRIPTION:Jarman\, 1978 · environ 100 min\n\nLa reine Élisabeth Ire est
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-16@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261106T185400
 DTEND:20261106T203300
 SUMMARY:🎬 Les Quatre Aventures de Reinette et Mirabelle (Rohmer\, 1987)
@@ -184,8 +184,8 @@ DESCRIPTION:Rohmer\, 1987 · environ 99 min\n\nDeux amies\, Reinette la cam
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-18@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261107T182700
 DTEND:20261107T200800
 SUMMARY:🎬 Belle de jour (Buñuel\, 1967)
@@ -196,8 +196,8 @@ DESCRIPTION:Buñuel\, 1967 · environ 101 min\n\nCatherine Deneuve joue une
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-27@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261110T210000
 DTEND:20261110T223200
 SUMMARY:🎬 Help! (Lester\, 1965)
@@ -209,8 +209,8 @@ DESCRIPTION:Lester\, 1965 · environ 92 min\n\nLes Beatles sont poursuivis
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-37@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261111T200000
 DTEND:20261111T220300
 SUMMARY:🎬 Only Lovers Left Alive (Jarmusch\, 2013)
@@ -221,8 +221,8 @@ DESCRIPTION:Jarmusch\, 2013 · environ 123 min\n\nDeux vampires amoureux\,
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-31@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261112T194500
 DTEND:20261112T211500
 SUMMARY:🎬 Yellow Submarine (Dunning\, 1968)
@@ -233,8 +233,8 @@ DESCRIPTION:Dunning\, 1968 · environ 90 min\n\nLes Beatles en dessin anim
 END:VEVENT
 BEGIN:VEVENT
 UID:p6-21@programme-cinema
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261118T160000
 DTEND:20261118T174300
 SUMMARY:🎬 Le Mépris (Godard\, 1963)
@@ -245,8 +245,8 @@ DESCRIPTION:Godard\, 1963 · environ 103 min\n\nGodard : Brigitte Bardot\,
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2026-11-19-438-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261119T160000
 DTEND:20261119T173500
 SUMMARY:🎬 Easy Rider (Hopper\, 1969)
@@ -257,8 +257,8 @@ DESCRIPTION:Hopper\, 1969 · environ 95 min\n\nDeux motards traversent l'Am
 END:VEVENT
 BEGIN:VEVENT
 UID:6be2d7de-76d2-5c12-a7d1-4cb17bb2ba2c@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261216T160000
 DTEND:20261216T181400
 SUMMARY:🎬 Qu'est-il arrivé à Baby Jane ? (Aldrich\, 1962)
@@ -272,8 +272,8 @@ DESCRIPTION:Aldrich\, 1962 · environ 134 min\n\nBette Davis et Joan Crawfo
 END:VEVENT
 BEGIN:VEVENT
 UID:b984605f-1fd1-5d1a-ac10-1f025a07e217@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261217T160000
 DTEND:20261217T181900
 SUMMARY:🎬 L'Homme qui venait d'ailleurs (Roeg\, 1976)
@@ -286,8 +286,8 @@ DESCRIPTION:Roeg\, 1976 · environ 139 min\n\nDavid Bowie\, dans son premie
 END:VEVENT
 BEGIN:VEVENT
 UID:66d92180-ed92-5969-abdf-ae5f724c51d4@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261218T175000
 DTEND:20261218T192000
 SUMMARY:🎬 Cléo de 5 à 7 (Varda\, 1962)
@@ -300,8 +300,8 @@ DESCRIPTION:Varda\, 1962 · environ 90 min\n\nDeux heures dans la vie d'une
 END:VEVENT
 BEGIN:VEVENT
 UID:77df7098-4a8b-54f3-8709-397640a58875@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261219T160000
 DTEND:20261219T175300
 SUMMARY:🎬 Chicago (Marshall\, 2002)
@@ -313,8 +313,8 @@ DESCRIPTION:Marshall\, 2002 · environ 113 min\n\nDeux danseuses\, Roxie (R
 END:VEVENT
 BEGIN:VEVENT
 UID:acdb0582-8f20-5fd6-8f95-6b0d110e15a1@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261219T180800
 DTEND:20261219T194700
 SUMMARY:🎬 Les 400 Coups (Truffaut\, 1959)
@@ -327,8 +327,8 @@ DESCRIPTION:Truffaut\, 1959 · environ 99 min\n\nAntoine Doinel\, 13 ans\,
 END:VEVENT
 BEGIN:VEVENT
 UID:9ff48fe7-9eda-5e73-9b28-1ab2a5f1e7d1@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261222T160000
 DTEND:20261222T173500
 SUMMARY:🎬 Bande à part (Godard\, 1964)
@@ -339,8 +339,8 @@ DESCRIPTION:Godard\, 1964 · environ 95 min\n\nGodard : trois jeunes prépa
 END:VEVENT
 BEGIN:VEVENT
 UID:df854941-4d24-5b7f-8d27-2b2e70540ef6@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261222T175000
 DTEND:20261222T181200
 SUMMARY:🎬 Entr'acte (Clair\, 1924)
@@ -353,8 +353,8 @@ DESCRIPTION:Clair\, 1924 · environ 22 min\n\nUn court dada de René Clair
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2026-12-28-89-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261228T232000
 DTEND:20261229T004500
 SUMMARY:🎬 Vivre sa vie (Godard\, 1962)
@@ -363,24 +363,30 @@ DESCRIPTION:Godard\, 1962 · environ 85 min\n\nGodard : Anna Karina en 12 t
  ure devant La Passion de Jeanne d'Arc dans une scène qui fait écho à to
  n programme. Un portrait féminin au cœur de la Nouvelle Vague.\n\nTon cl
  assement : n° 11 (« Tout de suite »).\n\nFil Godard : film 4 sur 9. Le 
- suivant\, « La Chinoise »\, dans 4 jours.
+ suivant\, « La Chinoise »\, dans 6 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2026-12-30-98-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+UID:film-2026-12-30-439-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261230T203000
-DTEND:20261230T222100
-SUMMARY:🎬 Blow-Up (Antonioni\, 1966)
-DESCRIPTION:Antonioni\, 1966 · environ 111 min\n\nUn photographe de mode c
- roit avoir saisi un crime dans une photo. Swinging London\, concert des Ya
- rdbirds\, mystère sans réponse. Un film sur la réalité et l'image\, em
- blématique des sixties.\n\nTon classement : n° 7 (« Tout de suite »).
+DTEND:20261230T220200
+SUMMARY:🎬 Zazie dans le métro (Malle\, 1960)
+DESCRIPTION:Malle\, 1960 · environ 92 min\n\nZazie\, dix ans\, passe deux 
+ jours à Paris chez son oncle Gabriel (Philippe Noiret)\, danseur de cabar
+ et\, pendant que sa mère retrouve son amant. Elle ne rêve que de prendre
+  le métro\, mais il est en grève : elle file seule dans la ville\, insol
+ ente\, et sème le chaos sur son passage. Louis Malle adapte le roman de R
+ aymond Queneau avec tous les trucs du cinéma (accélérés\, images sacca
+ dées\, décors truqués)\, comme un dessin animé en prises de vues réel
+ les. Une comédie délirante\, très Nouvelle Vague d'esprit\, menée par 
+ une gamine sans aucun respect.\n\nMême cinéaste : « Ascenseur pour l'é
+ chafaud » dans 21 jours.
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2026-12-31-108-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20261231T160000
 DTEND:20261231T180600
 SUMMARY:🎬 Les Demoiselles de Rochefort (Demy\, 1967)
@@ -388,55 +394,100 @@ DESCRIPTION:Demy\, 1967 · environ 126 min\n\nDeux sœurs jumelles\, Cather
  ine Deneuve et Françoise Dorléac\, rêvent d'amour dans une ville color
  ée. Une comédie musicale solaire avec Gene Kelly. Parfait pour retrouver
   l'esprit pop des sixties.\n\nTon classement : n° 94 (« Curieuse »).\n\
- nMême cinéaste : « Peau d'âne » dans 13 jours. Même cinéaste : « L
- es Parapluies de Cherbourg » dans 140 jours.
+ nMême cinéaste : « Peau d'âne » dans 15 jours. Même cinéaste : « L
+ es Parapluies de Cherbourg » dans 142 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-01-106-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+UID:film-2027-01-01-15-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20270101T160000
-DTEND:20270101T173600
+DTEND:20270101T165000
+SUMMARY:🎬 Le Sang d'un poète (Cocteau\, 1930)
+DESCRIPTION:Cocteau\, 1930 · environ 50 min\n\nLe premier film de Cocteau 
+ : un poète traverse un miroir et parcourt un couloir d'hôtel aux portes 
+ secrètes. Des images de rêve et d'obsession artistique\, financées par 
+ le vicomte de Noailles. C'est le premier volet de ce que Cocteau appellera
+  sa trilogie orphique.\n\nTon classement : n° 10 (« Tout de suite »).\n
+ \nMême cinéaste : « Le Testament d'Orphée » dans 5 jours. Même ciné
+ aste : « La Belle et la Bête » dans 38 jours.\n\nCe soir aussi : Blonde
+  Venus.
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-01-19-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270101T170500
+DTEND:20270101T183800
+SUMMARY:🎬 Blonde Venus (von Sternberg\, 1932)
+DESCRIPTION:von Sternberg\, 1932 · environ 93 min\n\nMarlene Dietrich en c
+ hanteuse de cabaret devenue mère\, qui retourne à la scène pour payer l
+ es soins de son mari\, puis prend la fuite avec son fils. Cary Grant joue 
+ un riche admirateur. Dietrich y chante en costume de gorille\, une scène 
+ célèbre. Un mélodrame où elle tient tout le cadre.\n\nTon classement :
+  n° 12 (« Tout de suite »).\n\nMême cinéaste : « L'Ange bleu » dans
+  9 jours. Même cinéaste : « Shanghai Express » dans 48 jours.\n\nCe so
+ ir aussi : Le Sang d'un poète.
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-02-99-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270102T160000
+DTEND:20270102T171600
+SUMMARY:🎬 Les Petites Marguerites (Chytilová\, 1966)
+DESCRIPTION:Chytilová\, 1966 · environ 76 min\n\nDeux jeunes femmes déci
+ dent de se comporter mal\, et détruisent tout sur leur passage. Un film d
+ e la Nouvelle Vague tchèque\, interdit dans son pays. Joyeux\, féministe
+  et anarchiste.\n\nTon classement : n° 37 (« Très envie »).
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-03-106-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270103T160000
+DTEND:20270103T173600
 SUMMARY:🎬 La Chinoise (Godard\, 1967)
 DESCRIPTION:Godard\, 1967 · environ 96 min\n\nGodard : de jeunes maoïstes
   jouent à la révolution dans un appartement parisien. Un film qui annonc
  e Mai 68\, avec un humour distant. Le plus radical de ta série.\n\nTon cl
  assement : n° 11 (« Tout de suite »).\n\nFil Godard : film 5 sur 9. Le 
- suivant\, « Une femme est une femme »\, dans 13 jours.
+ suivant\, « Une femme est une femme »\, dans 14 jours.\n\nCe soir aussi 
+ : Blow-Up.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-02-389-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270102T160000
-DTEND:20270102T180800
+UID:film-2027-01-03-98-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270103T175100
+DTEND:20270103T194200
+SUMMARY:🎬 Blow-Up (Antonioni\, 1966)
+DESCRIPTION:Antonioni\, 1966 · environ 111 min\n\nUn photographe de mode c
+ roit avoir saisi un crime dans une photo. Swinging London\, concert des Ya
+ rdbirds\, mystère sans réponse. Un film sur la réalité et l'image\, em
+ blématique des sixties.\n\nTon classement : n° 7 (« Tout de suite »).\
+ n\nCe soir aussi : La Chinoise.
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-04-389-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270104T160000
+DTEND:20270104T180800
 SUMMARY:🎬 Julie (en 12 chapitres) (Trier\, 2021)
 DESCRIPTION:Trier\, 2021 · environ 128 min\n\nJulie (Renate Reinsve\, prix
   d'interprétation à Cannes) a trente ans\, change d'études\, de métier
   et d'amoureux dans un Oslo très doux. Le film est en douze chapitres\, a
  vec un prologue et un épilogue\, et ne juge jamais son héroïne. Titre o
  riginal : The Worst Person in the World.\n\nTon classement : n° 6 (« Tou
- t de suite »).\n\nCe soir aussi : Les Petites Marguerites.
+ t de suite »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-02-99-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270102T182300
-DTEND:20270102T193900
-SUMMARY:🎬 Les Petites Marguerites (Chytilová\, 1966)
-DESCRIPTION:Chytilová\, 1966 · environ 76 min\n\nDeux jeunes femmes déci
- dent de se comporter mal\, et détruisent tout sur leur passage. Un film d
- e la Nouvelle Vague tchèque\, interdit dans son pays. Joyeux\, féministe
-  et anarchiste.\n\nTon classement : n° 37 (« Très envie »).\n\nCe soir
-  aussi : Julie (en 12 chapitres).
-END:VEVENT
-BEGIN:VEVENT
-UID:film-2027-01-03-391-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270103T160000
-DTEND:20270103T173700
+UID:film-2027-01-05-391-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270105T160000
+DTEND:20270105T173700
 SUMMARY:🎬 Sadie Thompson (Walsh\, 1928)
 DESCRIPTION:Walsh\, 1928 · environ 97 min\n\nSadie\, une prostituée de Pa
  go Pago\, aux îles Samoa\, qui cherche à repartir de zéro\, se heurte 
@@ -449,11 +500,11 @@ DESCRIPTION:Walsh\, 1928 · environ 97 min\n\nSadie\, une prostituée de Pa
   Plaisir.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-03-360-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270103T175200
-DTEND:20270103T192900
+UID:film-2027-01-05-360-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270105T175200
+DTEND:20270105T192900
 SUMMARY:🎬 Le Plaisir (Ophuls\, 1952)
 DESCRIPTION:Ophuls\, 1952 · environ 97 min\n\nTrois contes de Maupassant\,
   dont la maison close de « La Maison Tellier »\, avec Danielle Darrieux\
@@ -462,11 +513,11 @@ DESCRIPTION:Ophuls\, 1952 · environ 97 min\n\nTrois contes de Maupassant\,
  oir aussi : Sadie Thompson.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-04-67-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270104T160000
-DTEND:20270104T175700
+UID:film-2027-01-06-67-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270106T160000
+DTEND:20270106T175700
 SUMMARY:🎬 Les Diaboliques (Clouzot\, 1955)
 DESCRIPTION:Clouzot\, 1955 · environ 117 min\n\nDeux femmes\, l'épouse et
   la maîtresse\, s'allient contre un homme tyrannique. Un thriller à susp
@@ -476,26 +527,27 @@ DESCRIPTION:Clouzot\, 1955 · environ 117 min\n\nDeux femmes\, l'épouse et
   » dans 74 jours.\n\nCe soir aussi : Le Testament d'Orphée.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-04-78-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270104T181200
-DTEND:20270104T193500
+UID:film-2027-01-06-78-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270106T181200
+DTEND:20270106T193500
 SUMMARY:🎬 Le Testament d'Orphée (Cocteau\, 1960)
 DESCRIPTION:Cocteau\, 1960 · environ 83 min\n\nCocteau y joue son propre r
  ôle\, un vieux poète qui voyage dans le temps et croise Picasso et Jean-
  Pierre Léaud. François Truffaut a aidé à le produire. Le dernier volet
   de la trilogie orphique : un adieu\, drôle et étrange\, à son propre c
  inéma.\n\nTon classement : n° 8 (« Tout de suite »).\n\nMême cinéast
- e : « Le Sang d'un poète » dans 3 jours. Même cinéaste : « La Belle 
- et la Bête » dans 33 jours.\n\nCe soir aussi : Les Diaboliques.
+ e : tu auras vu « Le Sang d'un poète » il y a 5 jours. Même cinéaste 
+ : « La Belle et la Bête » dans 33 jours.\n\nCe soir aussi : Les Diaboli
+ ques.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-05-84-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270105T160000
-DTEND:20270105T180400
+UID:film-2027-01-07-84-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270107T160000
+DTEND:20270107T180400
 SUMMARY:🎬 Splendor in the Grass (Kazan\, 1961)
 DESCRIPTION:Kazan\, 1961 · environ 124 min\n\nKansas\, 1928 : Deanie (Nata
  lie Wood) et Bud (Warren Beatty\, dans son premier rôle) s'aiment\, mais 
@@ -506,11 +558,11 @@ DESCRIPTION:Kazan\, 1961 · environ 124 min\n\nKansas\, 1928 : Deanie (Nata
  ais » dans 78 jours.\n\nCe soir aussi : Cris et chuchotements.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-05-131-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270105T181900
-DTEND:20270105T195000
+UID:film-2027-01-07-131-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270107T181900
+DTEND:20270107T195000
 SUMMARY:🎬 Cris et chuchotements (Bergman\, 1972)
 DESCRIPTION:Bergman\, 1972 · environ 91 min\n\nTrois sœurs et une servant
  e au chevet d'une mourante\, dans des intérieurs rouge sang. Un film sur 
@@ -520,26 +572,39 @@ DESCRIPTION:Bergman\, 1972 · environ 91 min\n\nTrois sœurs et une servant
  n\nCe soir aussi : Splendor in the Grass.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-06-351-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270106T160000
-DTEND:20270106T173100
+UID:film-2027-01-08-202-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270108T160000
+DTEND:20270108T181400
+SUMMARY:🎬 Lost Highway (Lynch\, 1997)
+DESCRIPTION:Lynch\, 1997 · environ 134 min\n\nLynch : un musicien se trans
+ forme en un autre homme. Une structure en boucle\, une bande-son avec Bowi
+ e et Nine Inch Nails. Un cauchemar élégant\, entre Blue Velvet et Mulhol
+ land Drive.\n\nTon classement : n° 14 (« Très envie »).\n\nFil Lynch :
+  film 1 sur 8. Le suivant\, « Mulholland Drive »\, dans 50 jours.
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-09-351-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270109T160000
+DTEND:20270109T173100
 SUMMARY:🎬 Le Quai des brumes (Carné\, 1938)
 DESCRIPTION:Carné\, 1938 · environ 91 min\n\nUn déserteur (Jean Gabin) r
  encontre une jeune femme (Michèle Morgan) au Havre\, dans le brouillard. 
  Scénario de Jacques Prévert : le réalisme poétique\, avant Hôtel du N
  ord et Les Enfants du paradis.\n\nTon classement : n° 5 (« Tout de suite
-  »).\n\nMême cinéaste : « Les Enfants du paradis » dans 10 jours. Mê
- me cinéaste : « Les Visiteurs du soir » dans 94 jours.\n\nCe soir aussi
-  : Le Roman d'un tricheur.
+  »).\n\nMême cinéaste : « Les Enfants du paradis » dans 7 jours. Mêm
+ e cinéaste : « Les Visiteurs du soir » dans 93 jours.\n\nCe soir aussi 
+ : Le Roman d'un tricheur.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-06-414-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270106T174600
-DTEND:20270106T190600
+UID:film-2027-01-09-414-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270109T174600
+DTEND:20270109T190600
 SUMMARY:🎬 Le Roman d'un tricheur (Guitry\, 1936)
 DESCRIPTION:Guitry\, 1936 · environ 80 min\n\nDans un café de Paris\, un 
  homme raconte sa vie de tricheur\, presque entièrement en voix off : Sach
@@ -551,71 +616,25 @@ DESCRIPTION:Guitry\, 1936 · environ 80 min\n\nDans un café de Paris\, un
  (« Tout de suite »).\n\nCe soir aussi : Le Quai des brumes.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-07-15-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270107T160000
-DTEND:20270107T165000
-SUMMARY:🎬 Le Sang d'un poète (Cocteau\, 1930)
-DESCRIPTION:Cocteau\, 1930 · environ 50 min\n\nLe premier film de Cocteau 
- : un poète traverse un miroir et parcourt un couloir d'hôtel aux portes 
- secrètes. Des images de rêve et d'obsession artistique\, financées par 
- le vicomte de Noailles. C'est le premier volet de ce que Cocteau appellera
-  sa trilogie orphique.\n\nTon classement : n° 10 (« Tout de suite »).\n
- \nMême cinéaste : tu auras vu « Le Testament d'Orphée » il y a 3 jour
- s. Même cinéaste : « La Belle et la Bête » dans 30 jours.\n\nCe soir 
- aussi : L'Ange bleu.
-END:VEVENT
-BEGIN:VEVENT
-UID:film-2027-01-07-13-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270107T170500
-DTEND:20270107T185100
+UID:film-2027-01-10-13-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270110T160000
+DTEND:20270110T174600
 SUMMARY:🎬 L'Ange bleu (von Sternberg\, 1930)
 DESCRIPTION:von Sternberg\, 1930 · environ 106 min\n\nMarlene Dietrich dan
  s le rôle de Lola Lola\, chanteuse de cabaret qui fait chuter un professe
  ur respectable. Elle y devient une star mondiale. À regarder avant Cabare
  t\, qui en reprend l'atmosphère.\n\nTon classement : n° 12 (« Tout de s
- uite »).\n\nMême cinéaste : « Blonde Venus » dans 2 jours. Même cin
- éaste : « Shanghai Express » dans 40 jours.\n\nCe soir aussi : Le Sang 
- d'un poète.
+ uite »).\n\nMême cinéaste : tu auras vu « Blonde Venus » il y a 9 jou
+ rs. Même cinéaste : « Shanghai Express » dans 39 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-08-202-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270108T160000
-DTEND:20270108T181400
-SUMMARY:🎬 Lost Highway (Lynch\, 1997)
-DESCRIPTION:Lynch\, 1997 · environ 134 min\n\nLynch : un musicien se trans
- forme en un autre homme. Une structure en boucle\, une bande-son avec Bowi
- e et Nine Inch Nails. Un cauchemar élégant\, entre Blue Velvet et Mulhol
- land Drive.\n\nTon classement : n° 14 (« Très envie »).\n\nFil Lynch :
-  film 1 sur 8. Le suivant\, « Mulholland Drive »\, dans 48 jours.
-END:VEVENT
-BEGIN:VEVENT
-UID:film-2027-01-09-19-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270109T160000
-DTEND:20270109T173300
-SUMMARY:🎬 Blonde Venus (von Sternberg\, 1932)
-DESCRIPTION:von Sternberg\, 1932 · environ 93 min\n\nMarlene Dietrich en c
- hanteuse de cabaret devenue mère\, qui retourne à la scène pour payer l
- es soins de son mari\, puis prend la fuite avec son fils. Cary Grant joue 
- un riche admirateur. Dietrich y chante en costume de gorille\, une scène 
- célèbre. Un mélodrame où elle tient tout le cadre.\n\nTon classement :
-  n° 12 (« Tout de suite »).\n\nMême cinéaste : tu auras vu « L'Ange 
- bleu » il y a 2 jours. Même cinéaste : « Shanghai Express » dans 38 j
- ours.\n\nCe soir aussi : Viva.
-END:VEVENT
-BEGIN:VEVENT
-UID:film-2027-01-09-415-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270109T174800
-DTEND:20270109T194800
+UID:film-2027-01-11-415-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270111T160000
+DTEND:20270111T180000
 SUMMARY:🎬 Viva (Biller\, 2007)
 DESCRIPTION:Biller\, 2007 · environ 120 min\n\nBarbi\, jeune épouse déla
  issée par son mari\, se laisse entraîner par une amie dans le Los Angele
@@ -626,14 +645,14 @@ DESCRIPTION:Biller\, 2007 · environ 120 min\n\nBarbi\, jeune épouse déla
  ide et artificiel. Un premier film kitsch et féministe\, drôle et déran
  geant\, du même univers que The Love Witch.\n\nTon classement : n° 13 (
  « Tout de suite »).\n\nMême cinéaste : « The Face of Horror » dans 1
- 40 jours.\n\nCe soir aussi : Blonde Venus.
+ 40 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-10-212-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270110T160000
-DTEND:20270110T173700
+UID:film-2027-01-12-212-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270112T160000
+DTEND:20270112T173700
 SUMMARY:🎬 Virgin Suicides (Coppola\, 1999)
 DESCRIPTION:Coppola\, 1999 · environ 97 min\n\nLes cinq sœurs Lisbon\, da
  ns une banlieue des années 70\, vues par les garçons qui les observent. 
@@ -643,26 +662,26 @@ DESCRIPTION:Coppola\, 1999 · environ 97 min\n\nLes cinq sœurs Lisbon\, da
  .
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-10-27-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270110T175200
-DTEND:20270110T185200
+UID:film-2027-01-12-27-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270112T175200
+DTEND:20270112T185200
 SUMMARY:🎬 Female (Curtiz\, 1933)
 DESCRIPTION:Curtiz\, 1933 · environ 60 min\n\nRuth Chatterton dirige une g
  rande entreprise et traite les hommes comme ceux-ci traitent les femmes. C
  ourt\, incisif\, très inhabituel pour l'époque. Un film sur les rôles d
  e genre avant la censure.\n\nTon classement : n° 14 (« Très envie »).\
- n\nMême cinéaste : « Le Roman de Mildred Pierce » dans 4 jours. Même 
+ n\nMême cinéaste : « Le Roman de Mildred Pierce » dans 5 jours. Même 
  cinéaste : « Casablanca » dans 124 jours.\n\nCe soir aussi : Virgin Sui
  cides.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-11-311-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270111T160000
-DTEND:20270111T173000
+UID:film-2027-01-13-311-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270113T160000
+DTEND:20270113T173000
 SUMMARY:🎬 The Golden Bed (DeMille\, 1925)
 DESCRIPTION:DeMille\, 1925 · environ 90 min\n\nMélodrame muet de Cecil B.
   DeMille\, d'après la nouvelle « Tomorrow's Bread » de Wallace Irwin : 
@@ -674,11 +693,11 @@ DESCRIPTION:DeMille\, 1925 · environ 90 min\n\nMélodrame muet de Cecil B.
  lm muet et un film parlant.\n\nCe soir aussi : Roméo + Juliette.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-11-314-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270111T174500
-DTEND:20270111T194500
+UID:film-2027-01-13-314-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270113T174500
+DTEND:20270113T194500
 SUMMARY:🎬 Roméo + Juliette (Luhrmann\, 1996)
 DESCRIPTION:Luhrmann\, 1996 · environ 120 min\n\nBaz Luhrmann garde le tex
  te de Shakespeare mais l'installe dans une ville moderne\, avec pistolets\
@@ -689,11 +708,11 @@ DESCRIPTION:Luhrmann\, 1996 · environ 120 min\n\nBaz Luhrmann garde le tex
  in Rouge ! » dans 95 jours.\n\nCe soir aussi : The Golden Bed.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-12-315-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270112T160000
-DTEND:20270112T182000
+UID:film-2027-01-14-315-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270114T160000
+DTEND:20270114T182000
 SUMMARY:🎬 Mort sur le Nil (Guillermin\, 1978)
 DESCRIPTION:Guillermin\, 1978 · environ 140 min\n\nHercule Poirot (Peter U
  stinov) sur un bateau en Égypte\, un meurtre et une pleine poignée de su
@@ -704,11 +723,11 @@ DESCRIPTION:Guillermin\, 1978 · environ 140 min\n\nHercule Poirot (Peter U
  ° 15 (« Très envie »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-13-329-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270113T160000
-DTEND:20270113T174500
+UID:film-2027-01-15-329-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270115T160000
+DTEND:20270115T174500
 SUMMARY:🎬 Répulsion (Polanski\, 1965)
 DESCRIPTION:Polanski\, 1965 · environ 105 min\n\nCatherine Deneuve\, manuc
  ure à Londres\, sombre dans la paranoïa lorsqu'elle reste seule dans l'a
@@ -719,11 +738,11 @@ DESCRIPTION:Polanski\, 1965 · environ 105 min\n\nCatherine Deneuve\, manuc
  wn » dans 47 jours.\n\nCe soir aussi : Peau d'âne.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-13-322-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270113T180000
-DTEND:20270113T193000
+UID:film-2027-01-15-322-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270115T180000
+DTEND:20270115T193000
 SUMMARY:🎬 Peau d'âne (Demy\, 1970)
 DESCRIPTION:Demy\, 1970 · environ 90 min\n\nCatherine Deneuve en princesse
   qui fuit son père\, le roi bleu (Jean Marais)\, dans une adaptation du c
@@ -732,72 +751,13 @@ DESCRIPTION:Demy\, 1970 · environ 90 min\n\nCatherine Deneuve en princesse
  éléphone). Delphine Seyrig en fée des Lilas\, Jacques Perrin en prince.
   Un conte à la Cocteau.\n\nTon classement : n° 17 (« Très envie »).\n
  \nMême cinéaste : tu auras vu « Les Demoiselles de Rochefort » il y a 
- 13 jours. Même cinéaste : « Les Parapluies de Cherbourg » dans 127 jou
+ 15 jours. Même cinéaste : « Les Parapluies de Cherbourg » dans 127 jou
  rs.\n\nCe soir aussi : Répulsion.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-14-320-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270114T160000
-DTEND:20270114T172400
-SUMMARY:🎬 Une femme est une femme (Godard\, 1961)
-DESCRIPTION:Godard\, 1961 · environ 84 min\n\nAnna Karina veut un bébé t
- out de suite\, son compagnon (Jean-Claude Brialy) n'est pas pressé\, et J
- ean-Paul Belmondo passe par là. Le premier film en couleurs et en cinéma
- scope de Godard : une comédie musicale pour rire\, pleine de clins d'œil
-  au cinéma. Le film d'amour de Godard et Karina\, avant Vivre sa vie.\n\n
- Ton classement : n° 17 (« Très envie »).\n\nFil Godard : film 6 sur 9.
-  Le suivant\, « Pierrot le fou »\, dans 29 jours.\n\nCe soir aussi : Le 
- Roman de Mildred Pierce.
-END:VEVENT
-BEGIN:VEVENT
-UID:film-2027-01-14-386-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270114T173900
-DTEND:20270114T193000
-SUMMARY:🎬 Le Roman de Mildred Pierce (Curtiz\, 1945)
-DESCRIPTION:Curtiz\, 1945 · environ 111 min\n\nUne mère (Joan Crawford) b
- âtit un empire de restaurants pour sa fille (Ann Blyth)\, qui la méprise
- . Un film noir et mélodrame : Crawford a reçu l'Oscar pour ce rôle.\n\n
- Ton classement : n° 18 (« Très envie »).\n\nMême cinéaste : tu auras
-  vu « Female » il y a 4 jours. Même cinéaste : « Casablanca » dans 1
- 20 jours.\n\nCe soir aussi : Une femme est une femme.
-END:VEVENT
-BEGIN:VEVENT
-UID:film-2027-01-15-385-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270115T160000
-DTEND:20270115T171500
-SUMMARY:🎬 La Fiancée de Frankenstein (Whale\, 1935)
-DESCRIPTION:Whale\, 1935 · environ 75 min\n\nLe monstre (Boris Karloff) ve
- ut une compagne\, et Elsa Lanchester joue à la fois Mary Shelley et la fi
- ancée à la coiffure célèbre. James Whale\, ouvertement homosexuel\, y 
- met beaucoup d'humour et de camp. Une suite plus réussie que le premier.\
- n\nTon classement : n° 18 (« Très envie »).\n\nCe soir aussi : Ninotch
- ka.
-END:VEVENT
-BEGIN:VEVENT
-UID:film-2027-01-15-383-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270115T173000
-DTEND:20270115T192000
-SUMMARY:🎬 Ninotchka (Lubitsch\, 1939)
-DESCRIPTION:Lubitsch\, 1939 · environ 110 min\n\nGreta Garbo en envoyée s
- oviétique\, très sévère\, à Paris\, qui tombe amoureuse (Melvyn Dougl
- as). « Garbo rit » : c'était l'argument de l'affiche. Billy Wilder a co
- -écrit le scénario.\n\nTon classement : n° 19 (« Très envie »).\n\nM
- ême cinéaste : « Haute pègre » dans 58 jours. Même cinéaste : « De
- sign for Living » dans 110 jours.\n\nCe soir aussi : La Fiancée de Frank
- enstein.
-END:VEVENT
-BEGIN:VEVENT
 UID:film-2027-01-16-334-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20270116T160000
 DTEND:20270116T171900
 SUMMARY:🎞️ Nanouk l'Esquimau (Flaherty\, 1922)
@@ -811,8 +771,8 @@ DESCRIPTION:Flaherty\, 1922 · environ 79 min\n\nUn documentaire muet sur u
 END:VEVENT
 BEGIN:VEVENT
 UID:film-2027-01-16-46-1@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20270116T173400
 DTEND:20270116T190900
 SUMMARY:🎬 Les Enfants du paradis — partie 1/2 (Carné\, 1945)
@@ -820,15 +780,74 @@ DESCRIPTION:Carné\, 1945 · partie 1/2 · environ 95 min\n\nUne fresque su
  r le théâtre populaire parisien\, tournée sous l'Occupation. Arletty y 
  est lumineuse.\n\nTon classement : n° 4 (« Tout de suite »).\n\nFilm lo
  ng\, coupé en deux soirées : la suite est le lendemain.\n\nMême cinéas
- te : tu auras vu « Le Quai des brumes » il y a 10 jours. Même cinéaste
-  : « Les Visiteurs du soir » dans 84 jours.
+ te : tu auras vu « Le Quai des brumes » il y a 7 jours. Même cinéaste 
+ : « Les Visiteurs du soir » dans 86 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-17-46-2@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
+UID:film-2027-01-17-320-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
 DTSTART:20270117T160000
-DTEND:20270117T173500
+DTEND:20270117T172400
+SUMMARY:🎬 Une femme est une femme (Godard\, 1961)
+DESCRIPTION:Godard\, 1961 · environ 84 min\n\nAnna Karina veut un bébé t
+ out de suite\, son compagnon (Jean-Claude Brialy) n'est pas pressé\, et J
+ ean-Paul Belmondo passe par là. Le premier film en couleurs et en cinéma
+ scope de Godard : une comédie musicale pour rire\, pleine de clins d'œil
+  au cinéma. Le film d'amour de Godard et Karina\, avant Vivre sa vie.\n\n
+ Ton classement : n° 17 (« Très envie »).\n\nFil Godard : film 6 sur 9.
+  Le suivant\, « Pierrot le fou »\, dans 28 jours.\n\nCe soir aussi : Le 
+ Roman de Mildred Pierce.
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-17-386-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270117T173900
+DTEND:20270117T193000
+SUMMARY:🎬 Le Roman de Mildred Pierce (Curtiz\, 1945)
+DESCRIPTION:Curtiz\, 1945 · environ 111 min\n\nUne mère (Joan Crawford) b
+ âtit un empire de restaurants pour sa fille (Ann Blyth)\, qui la méprise
+ . Un film noir et mélodrame : Crawford a reçu l'Oscar pour ce rôle.\n\n
+ Ton classement : n° 18 (« Très envie »).\n\nMême cinéaste : tu auras
+  vu « Female » il y a 5 jours. Même cinéaste : « Casablanca » dans 1
+ 19 jours.\n\nCe soir aussi : Une femme est une femme.
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-18-385-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270118T160000
+DTEND:20270118T171500
+SUMMARY:🎬 La Fiancée de Frankenstein (Whale\, 1935)
+DESCRIPTION:Whale\, 1935 · environ 75 min\n\nLe monstre (Boris Karloff) ve
+ ut une compagne\, et Elsa Lanchester joue à la fois Mary Shelley et la fi
+ ancée à la coiffure célèbre. James Whale\, ouvertement homosexuel\, y 
+ met beaucoup d'humour et de camp. Une suite plus réussie que le premier.\
+ n\nTon classement : n° 18 (« Très envie »).\n\nCe soir aussi : Ninotch
+ ka.
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-18-383-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270118T173000
+DTEND:20270118T192000
+SUMMARY:🎬 Ninotchka (Lubitsch\, 1939)
+DESCRIPTION:Lubitsch\, 1939 · environ 110 min\n\nGreta Garbo en envoyée s
+ oviétique\, très sévère\, à Paris\, qui tombe amoureuse (Melvyn Dougl
+ as). « Garbo rit » : c'était l'argument de l'affiche. Billy Wilder a co
+ -écrit le scénario.\n\nTon classement : n° 19 (« Très envie »).\n\nM
+ ême cinéaste : « Haute pègre » dans 57 jours. Même cinéaste : « De
+ sign for Living » dans 109 jours.\n\nCe soir aussi : La Fiancée de Frank
+ enstein.
+END:VEVENT
+BEGIN:VEVENT
+UID:film-2027-01-19-46-2@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270119T160000
+DTEND:20270119T173500
 SUMMARY:🎬 Les Enfants du paradis — partie 2/2 (Carné\, 1945)
 DESCRIPTION:Carné\, 1945 · partie 2/2 · environ 95 min\n\nUne fresque su
  r le théâtre populaire parisien\, tournée sous l'Occupation. Arletty y 
@@ -836,11 +855,11 @@ DESCRIPTION:Carné\, 1945 · partie 2/2 · environ 95 min\n\nUne fresque su
  me partie\, la suite d'hier.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-17-375-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270117T175000
-DTEND:20270117T192700
+UID:film-2027-01-19-375-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270119T175000
+DTEND:20270119T192700
 SUMMARY:🎬 Les Trois Lumières (Lang\, 1921)
 DESCRIPTION:Lang\, 1921 · environ 97 min\n\nUne jeune femme négocie avec 
  la Mort la vie de son fiancé : trois histoires (Orient\, Venise\, Chine) 
@@ -851,24 +870,25 @@ DESCRIPTION:Lang\, 1921 · environ 97 min\n\nUne jeune femme négocie avec
  de comptes » dans 58 jours.\n\nCe soir aussi : Les Enfants du paradis.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-18-371-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270118T160000
-DTEND:20270118T173100
+UID:film-2027-01-20-371-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270120T160000
+DTEND:20270120T173100
 SUMMARY:🎬 Ascenseur pour l'échafaud (Malle\, 1958)
 DESCRIPTION:Malle\, 1958 · environ 91 min\n\nUn meurtre parfait qui échou
  e parce qu'un homme reste coincé dans l'ascenseur\, pendant que sa maîtr
  esse (Jeanne Moreau) l'attend dans les rues de Paris. La musique de Miles 
  Davis est improvisée devant l'image.\n\nTon classement : n° 21 (« Très
-  envie »).\n\nCe soir aussi : Les Oiseaux.
+  envie »).\n\nMême cinéaste : tu auras vu « Zazie dans le métro » il
+  y a 21 jours.\n\nCe soir aussi : Les Oiseaux.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-18-374-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270118T174600
-DTEND:20270118T194500
+UID:film-2027-01-20-374-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270120T174600
+DTEND:20270120T194500
 SUMMARY:🎬 Les Oiseaux (Hitchcock\, 1963)
 DESCRIPTION:Hitchcock\, 1963 · environ 119 min\n\nTippi Hedren arrive dans
   une petite ville côtière de Californie\, où les oiseaux se mettent à 
@@ -879,11 +899,11 @@ DESCRIPTION:Hitchcock\, 1963 · environ 119 min\n\nTippi Hedren arrive dans
  enseur pour l'échafaud.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-19-362-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270119T160000
-DTEND:20270119T172800
+UID:film-2027-01-21-362-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270121T160000
+DTEND:20270121T172800
 SUMMARY:🎬 Les Vacances de Monsieur Hulot (Tati\, 1953)
 DESCRIPTION:Tati\, 1953 · environ 88 min\n\nMonsieur Hulot arrive dans une
   station balnéaire et dérange tout le monde sans le vouloir. Presque mue
@@ -892,11 +912,11 @@ DESCRIPTION:Tati\, 1953 · environ 88 min\n\nMonsieur Hulot arrive dans une
  vie »).\n\nCe soir aussi : Certains l'aiment chaud.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-19-373-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270119T174300
-DTEND:20270119T194400
+UID:film-2027-01-21-373-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270121T174300
+DTEND:20270121T194400
 SUMMARY:🎬 Certains l'aiment chaud (Wilder\, 1959)
 DESCRIPTION:Wilder\, 1959 · environ 121 min\n\nDeux musiciens (Tony Curtis
   et Jack Lemmon) fuient la mafia déguisés en femmes\, dans un orchestre 
@@ -907,11 +927,11 @@ DESCRIPTION:Wilder\, 1959 · environ 121 min\n\nDeux musiciens (Tony Curtis
  : Les Vacances de Monsieur Hulot.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-20-359-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270120T160000
-DTEND:20270120T172600
+UID:film-2027-01-22-359-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270122T160000
+DTEND:20270122T172600
 SUMMARY:🎬 Le Silence de la mer (Melville\, 1949)
 DESCRIPTION:Melville\, 1949 · environ 86 min\n\nUn officier allemand culti
  vé s'installe chez un vieil homme et sa nièce\, qui refusent de lui parl
@@ -920,11 +940,11 @@ DESCRIPTION:Melville\, 1949 · environ 86 min\n\nUn officier allemand culti
   Soif du mal.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-20-370-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270120T174100
-DTEND:20270120T193200
+UID:film-2027-01-22-370-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270122T174100
+DTEND:20270122T193200
 SUMMARY:🎬 La Soif du mal (Welles\, 1958)
 DESCRIPTION:Welles\, 1958 · environ 111 min\n\nUne ville frontière entre 
  le Mexique et les États-Unis\, un policier corrompu (Welles)\, un enquêt
@@ -935,11 +955,11 @@ DESCRIPTION:Welles\, 1958 · environ 111 min\n\nUne ville frontière entre
  ans 120 jours.\n\nCe soir aussi : Le Silence de la mer.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-21-372-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270121T160000
-DTEND:20270121T181600
+UID:film-2027-01-23-372-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270123T160000
+DTEND:20270123T181600
 SUMMARY:🎬 La Mort aux trousses (Hitchcock\, 1959)
 DESCRIPTION:Hitchcock\, 1959 · environ 136 min\n\nCary Grant\, pris pour u
  n espion\, est poursuivi à travers l'Amérique : l'avion dans le champ de
@@ -949,11 +969,11 @@ DESCRIPTION:Hitchcock\, 1959 · environ 136 min\n\nCary Grant\, pris pour u
  x » il y a 3 jours. Même cinéaste : « Lifeboat » dans 11 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-22-353-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270122T160000
-DTEND:20270122T174200
+UID:film-2027-01-24-353-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270124T160000
+DTEND:20270124T174200
 SUMMARY:🎬 Le Magicien d'Oz (Fleming\, 1939)
 DESCRIPTION:Fleming\, 1939 · environ 102 min\n\nJudy Garland en Dorothy\, 
  de Kansas en noir et blanc à Oz en Technicolor. Un film très culte\, aus
@@ -962,11 +982,11 @@ DESCRIPTION:Fleming\, 1939 · environ 102 min\n\nJudy Garland en Dorothy\,
  : « Bombshell » dans 101 jours.\n\nCe soir aussi : Les Temps modernes.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-22-348-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270122T175700
-DTEND:20270122T192400
+UID:film-2027-01-24-348-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270124T175700
+DTEND:20270124T192400
 SUMMARY:🎬 Les Temps modernes (Chaplin\, 1936)
 DESCRIPTION:Chaplin\, 1936 · environ 87 min\n\nCharlot ouvrier à la chaî
  ne\, puis chômeur\, puis chanteur de café\, avec une jeune fugitive (Pau
@@ -977,11 +997,11 @@ DESCRIPTION:Chaplin\, 1936 · environ 87 min\n\nCharlot ouvrier à la chaî
  » dans 3 jours.\n\nCe soir aussi : Le Magicien d'Oz.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-23-18-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270123T160000
-DTEND:20270123T175700
+UID:film-2027-01-25-18-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270125T160000
+DTEND:20270125T175700
 SUMMARY:🎬 M le Maudit (Lang\, 1931)
 DESCRIPTION:Lang\, 1931 · environ 117 min\n\nUne ville traque un tueur d'e
  nfants\, et la pègre s'y met aussi. Lang interroge la justice populaire e
@@ -992,11 +1012,11 @@ DESCRIPTION:Lang\, 1931 · environ 117 min\n\nUne ville traque un tueur d'e
  e Rencontre.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-23-357-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270123T181200
-DTEND:20270123T193800
+UID:film-2027-01-25-357-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270125T181200
+DTEND:20270125T193800
 SUMMARY:🎬 Brève Rencontre (Lean\, 1945)
 DESCRIPTION:Lean\, 1945 · environ 86 min\n\nDeux inconnus mariés (Celia J
  ohnson et Trevor Howard) se rencontrent dans un buffet de gare et tombent 
@@ -1005,11 +1025,11 @@ DESCRIPTION:Lean\, 1945 · environ 86 min\n\nDeux inconnus mariés (Celia J
  i : M le Maudit.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-24-358-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270124T160000
-DTEND:20270124T181000
+UID:film-2027-01-26-358-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270126T160000
+DTEND:20270126T181000
 SUMMARY:🎬 La vie est belle (Capra\, 1946)
 DESCRIPTION:Capra\, 1946 · environ 130 min\n\nUn homme (James Stewart) veu
  t mourir le soir de Noël\, et un ange lui montre ce que le monde serait s
@@ -1018,11 +1038,11 @@ DESCRIPTION:Capra\, 1946 · environ 130 min\n\nUn homme (James Stewart) veu
  ste : « New York-Miami » dans 57 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-25-354-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270125T160000
-DTEND:20270125T180500
+UID:film-2027-01-27-354-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270127T160000
+DTEND:20270127T180500
 SUMMARY:🎬 Le Dictateur (Chaplin\, 1940)
 DESCRIPTION:Chaplin\, 1940 · environ 125 min\n\nChaplin joue à la fois un
   barbier juif et un dictateur qui ressemble à Hitler (Hynkel). Son premie
@@ -1033,11 +1053,11 @@ DESCRIPTION:Chaplin\, 1940 · environ 125 min\n\nChaplin joue à la fois un
  ir aussi : Les Lumières de la ville.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-25-344-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270125T182000
-DTEND:20270125T194700
+UID:film-2027-01-27-344-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270127T182000
+DTEND:20270127T194700
 SUMMARY:🎬 Les Lumières de la ville (Chaplin\, 1931)
 DESCRIPTION:Chaplin\, 1931 · environ 87 min\n\nCharlot tombe amoureux d'un
  e fleuriste aveugle (Virginia Cherrill) et se lie avec un millionnaire qui
@@ -1049,11 +1069,11 @@ DESCRIPTION:Chaplin\, 1931 · environ 87 min\n\nCharlot tombe amoureux d'un
   3 jours.\n\nCe soir aussi : Le Dictateur.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-26-346-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270126T160000
-DTEND:20270126T174000
+UID:film-2027-01-28-346-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270128T160000
+DTEND:20270128T174000
 SUMMARY:🎬 King Kong (Cooper et Schoedsack\, 1933)
 DESCRIPTION:Cooper et Schoedsack\, 1933 · environ 100 min\n\nUne actrice (
  Fay Wray) est capturée par un gorille géant sur une île\, puis ramenée
@@ -1062,11 +1082,11 @@ DESCRIPTION:Cooper et Schoedsack\, 1933 · environ 100 min\n\nUne actrice (
  ès envie »).\n\nCe soir aussi : Scarface.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-26-345-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270126T175500
-DTEND:20270126T192800
+UID:film-2027-01-28-345-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270128T175500
+DTEND:20270128T192800
 SUMMARY:🎬 Scarface (Hawks\, 1932)
 DESCRIPTION:Hawks\, 1932 · environ 93 min\n\nUn gangster à Chicago (Paul 
  Muni) et sa sœur (Ann Dvorak)\, dans un film d'avant le code Hays\, viole
@@ -1077,11 +1097,11 @@ DESCRIPTION:Hawks\, 1932 · environ 93 min\n\nUn gangster à Chicago (Paul
  oir aussi : King Kong.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-27-343-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270127T160000
-DTEND:20270127T170800
+UID:film-2027-01-29-343-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270129T160000
+DTEND:20270129T170800
 SUMMARY:🎞️ L'Homme à la caméra (Vertov\, 1929)
 DESCRIPTION:Vertov\, 1929 · environ 68 min\n\nUne journée dans les villes
   soviétiques\, sans intertitres ni acteurs : le cinéaste\, sa caméra\, 
@@ -1092,11 +1112,11 @@ DESCRIPTION:Vertov\, 1929 · environ 68 min\n\nUne journée dans les villes
  ion le même soir.\n\nCe soir aussi : La Grande Illusion.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-27-349-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270127T172300
-DTEND:20270127T191600
+UID:film-2027-01-29-349-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270129T172300
+DTEND:20270129T191600
 SUMMARY:🎬 La Grande Illusion (Renoir\, 1937)
 DESCRIPTION:Renoir\, 1937 · environ 113 min\n\nDes prisonniers de guerre f
  rançais\, un officier allemand (Erich von Stroheim) et la question des cl
@@ -1106,11 +1126,11 @@ DESCRIPTION:Renoir\, 1937 · environ 113 min\n\nDes prisonniers de guerre f
  e du jeu » dans 99 jours.\n\nCe soir aussi : L'Homme à la caméra.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-28-338-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270128T160000
-DTEND:20270128T171500
+UID:film-2027-01-30-338-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270130T160000
+DTEND:20270130T171500
 SUMMARY:🎬 Le Cuirassé Potemkine (Eisenstein\, 1925)
 DESCRIPTION:Eisenstein\, 1925 · environ 75 min\n\nLa mutinerie d'un navire
   russe en 1905 et la scène de l'escalier d'Odessa. Eisenstein y invente l
@@ -1119,11 +1139,11 @@ DESCRIPTION:Eisenstein\, 1925 · environ 75 min\n\nLa mutinerie d'un navire
  ° 29 (« Très envie »).\n\nFilm muet.\n\nCe soir aussi : Les Rapaces.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-28-336-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270128T173000
-DTEND:20270128T195000
+UID:film-2027-01-30-336-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270130T173000
+DTEND:20270130T195000
 SUMMARY:🎬 Les Rapaces (von Stroheim\, 1924)
 DESCRIPTION:von Stroheim\, 1924 · environ 140 min\n\nUn dentiste\, sa femm
  e et leur obsession de l'or\, jusqu'à la Vallée de la Mort. Stroheim l'a
@@ -1134,11 +1154,11 @@ DESCRIPTION:von Stroheim\, 1924 · environ 140 min\n\nUn dentiste\, sa femm
  kine.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-29-55-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270129T160000
-DTEND:20270129T175000
+UID:film-2027-01-31-55-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270131T160000
+DTEND:20270131T175000
 SUMMARY:🎬 Boulevard du crépuscule (Wilder\, 1950)
 DESCRIPTION:Wilder\, 1950 · environ 110 min\n\nNorma Desmond\, ancienne st
  ar du muet\, refuse de disparaître. Gloria Swanson y est géniale. Un reg
@@ -1149,11 +1169,11 @@ DESCRIPTION:Wilder\, 1950 · environ 110 min\n\nNorma Desmond\, ancienne st
  ame Sans-Gêne.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-29-393-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270129T180500
-DTEND:20270129T194500
+UID:film-2027-01-31-393-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270131T180500
+DTEND:20270131T194500
 SUMMARY:🎬 Madame Sans-Gêne (Perret\, 1925)
 DESCRIPTION:Perret\, 1925 · environ 100 min\n\nCatherine Hubscher (Swanson
  )\, blanchisseuse franche et sans manières\, devient duchesse sous Napol
@@ -1164,11 +1184,11 @@ DESCRIPTION:Perret\, 1925 · environ 100 min\n\nCatherine Hubscher (Swanson
  et et un film parlant.\n\nCe soir aussi : Boulevard du crépuscule.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-30-392-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270130T160000
-DTEND:20270130T174000
+UID:film-2027-02-01-392-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270201T160000
+DTEND:20270201T174000
 SUMMARY:🎬 Queen Kelly (von Stroheim\, 1929)
 DESCRIPTION:von Stroheim\, 1929 · environ 100 min\n\nUne orpheline de couv
  ent (Swanson) séduit un prince (Walter Byron)\, fiancé à une reine foll
@@ -1181,11 +1201,11 @@ DESCRIPTION:von Stroheim\, 1929 · environ 100 min\n\nUne orpheline de couv
  rs.\n\nCe soir aussi : Tueur à gages.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-30-397-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270130T175500
-DTEND:20270130T191600
+UID:film-2027-02-01-397-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270201T175500
+DTEND:20270201T191600
 SUMMARY:🎬 Tueur à gages (Tuttle\, 1942)
 DESCRIPTION:Tuttle\, 1942 · environ 81 min\n\nUn tueur à gages (Alan Ladd
  ) est trahi par ses commanditaires et fuit avec une chanteuse de cabaret (
@@ -1195,11 +1215,11 @@ DESCRIPTION:Tuttle\, 1942 · environ 81 min\n\nUn tueur à gages (Alan Ladd
  i : Queen Kelly.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-31-396-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270131T160000
-DTEND:20270131T171700
+UID:film-2027-02-02-396-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270202T160000
+DTEND:20270202T171700
 SUMMARY:🎬 Ma femme est une sorcière (Clair\, 1942)
 DESCRIPTION:Clair\, 1942 · environ 77 min\n\nUne sorcière (Veronica Lake)
  \, brûlée au XVIIe siècle\, revient de nos jours et veut se venger du d
@@ -1207,15 +1227,15 @@ DESCRIPTION:Clair\, 1942 · environ 77 min\n\nUne sorcière (Veronica Lake)
   Une comédie fantastique\, drôle et légère\, tournée par René Clair\
  , le réalisateur d'Entr'acte\, pendant son exil à Hollywood. Elle a insp
  iré la série Ma sorcière bien-aimée.\n\nTon classement : n° 32 (« Tr
- ès envie »).\n\nMême cinéaste : tu as vu « Entr'acte » il y a 40 jou
+ ès envie »).\n\nMême cinéaste : tu as vu « Entr'acte » il y a 42 jou
  rs.\n\nCe soir aussi : Pension d'artistes.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-01-31-399-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270131T173200
-DTEND:20270131T190400
+UID:film-2027-02-02-399-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270202T173200
+DTEND:20270202T190400
 SUMMARY:🎬 Pension d'artistes (La Cava\, 1937)
 DESCRIPTION:La Cava\, 1937 · environ 92 min\n\nDans une pension de Broadwa
  y pour jeunes actrices\, des filles sans argent se disputent les rôles et
@@ -1227,11 +1247,11 @@ DESCRIPTION:La Cava\, 1937 · environ 92 min\n\nDans une pension de Broadwa
  emme est une sorcière.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-01-400-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270201T160000
-DTEND:20270201T173700
+UID:film-2027-02-03-400-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270203T160000
+DTEND:20270203T173700
 SUMMARY:🎬 Lifeboat (Hitchcock\, 1944)
 DESCRIPTION:Hitchcock\, 1944 · environ 97 min\n\nDes survivants d'un navir
  e torpillé\, dans un seul canot de sauvetage\, avec un officier allemand 
@@ -1245,11 +1265,11 @@ DESCRIPTION:Hitchcock\, 1944 · environ 97 min\n\nDes survivants d'un navir
  d the Deep.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-01-401-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270201T175200
-DTEND:20270201T190400
+UID:film-2027-02-03-401-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270203T175200
+DTEND:20270203T190400
 SUMMARY:🎬 Devil and the Deep (Gering\, 1932)
 DESCRIPTION:Gering\, 1932 · environ 72 min\n\nUne femme (Tallulah Bankhead
  ) mariée à un commandant de sous-marin jaloux (Charles Laughton) tombe a
@@ -1259,11 +1279,11 @@ DESCRIPTION:Gering\, 1932 · environ 72 min\n\nUne femme (Tallulah Bankhead
  33 (« Très envie »).\n\nCe soir aussi : Lifeboat.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-02-170-1@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270202T160000
-DTEND:20270202T173400
+UID:film-2027-02-04-170-1@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270204T160000
+DTEND:20270204T173400
 SUMMARY:🎬 Fanny et Alexandre — partie 1/2 (Bergman\, 1983)
 DESCRIPTION:Bergman\, 1983 · partie 1/2 · environ 94 min\n\nDeux enfants 
  confrontés à la tyrannie de leur beau-père\, un évêque. Bergman fait 
@@ -1273,11 +1293,11 @@ DESCRIPTION:Bergman\, 1983 · partie 1/2 · environ 94 min\n\nDeux enfants
   Même cinéaste : « Le Septième Sceau » dans 18 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-03-170-2@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270203T160000
-DTEND:20270203T173400
+UID:film-2027-02-05-170-2@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270205T160000
+DTEND:20270205T173400
 SUMMARY:🎬 Fanny et Alexandre — partie 2/2 (Bergman\, 1983)
 DESCRIPTION:Bergman\, 1983 · partie 2/2 · environ 94 min\n\nDeux enfants 
  confrontés à la tyrannie de leur beau-père\, un évêque. Bergman fait 
@@ -1285,11 +1305,11 @@ DESCRIPTION:Bergman\, 1983 · partie 2/2 · environ 94 min\n\nDeux enfants
   : n° 34 (« Très envie »).\n\nDeuxième partie\, la suite d'hier.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-04-407-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270204T160000
-DTEND:20270204T174600
+UID:film-2027-02-06-407-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270206T160000
+DTEND:20270206T174600
 SUMMARY:🎬 Adieu Philippine (Rozier\, 1962)
 DESCRIPTION:Rozier\, 1962 · environ 106 min\n\nUne pierre angulaire de la 
  Nouvelle Vague. Un jeune technicien de télévision\, qui sera bientôt ap
@@ -1302,11 +1322,11 @@ DESCRIPTION:Rozier\, 1962 · environ 106 min\n\nUne pierre angulaire de la
  e soir aussi : Pink Flamingos.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-04-413-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270204T180100
-DTEND:20270204T193400
+UID:film-2027-02-06-413-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270206T180100
+DTEND:20270206T193400
 SUMMARY:🎬 Pink Flamingos (Waters\, 1972)
 DESCRIPTION:Waters\, 1972 · environ 93 min\n\nLe film culte du « cinéma 
  de mauvais goût » de John Waters\, tourné à Baltimore avec presque rie
@@ -1320,11 +1340,11 @@ DESCRIPTION:Waters\, 1972 · environ 93 min\n\nLe film culte du « cinéma
  ir aussi : Adieu Philippine.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-05-398-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270205T160000
-DTEND:20270205T175200
+UID:film-2027-02-07-398-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270207T160000
+DTEND:20270207T175200
 SUMMARY:🎬 Indiscrétions (Cukor\, 1940)
 DESCRIPTION:Cukor\, 1940 · environ 112 min\n\nTracy Lord (Katharine Hepbur
  n)\, jeune femme riche et fière\, doit se remarier\, mais son ex-mari (Ca
@@ -1335,11 +1355,11 @@ DESCRIPTION:Cukor\, 1940 · environ 112 min\n\nTracy Lord (Katharine Hepbur
  Life.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-05-231-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270205T180700
-DTEND:20270205T195600
+UID:film-2027-02-07-231-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270207T180700
+DTEND:20270207T195600
 SUMMARY:🎞️ Dream of Life (Sebring\, 2008)
 DESCRIPTION:Sebring\, 2008 · environ 109 min\n\nUn portrait de Patti Smith
  \, tourné sur de nombreuses années\, entre poésie\, concerts et convers
@@ -1349,11 +1369,11 @@ DESCRIPTION:Sebring\, 2008 · environ 109 min\n\nUn portrait de Patti Smith
   Indiscrétions.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-06-421-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270206T160000
-DTEND:20270206T174500
+UID:film-2027-02-08-421-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270208T160000
+DTEND:20270208T174500
 SUMMARY:🎬 Le Mouton enragé (Deville\, 1974)
 DESCRIPTION:Deville\, 1974 · environ 105 min\n\nNicolas (Jean-Louis Trinti
  gnant)\, petit employé de banque timide\, est poussé par son ami l'écri
@@ -1366,26 +1386,26 @@ DESCRIPTION:Deville\, 1974 · environ 105 min\n\nNicolas (Jean-Louis Trinti
   aussi : La Belle et la Bête.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-06-48-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270206T180000
-DTEND:20270206T193600
+UID:film-2027-02-08-48-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270208T180000
+DTEND:20270208T193600
 SUMMARY:🎬 La Belle et la Bête (Cocteau\, 1946)
 DESCRIPTION:Cocteau\, 1946 · environ 96 min\n\nCocteau en poète : bras qu
  i tiennent des chandeliers\, décors oniriques\, magie faite sans effets n
  umériques. Un conte qui mêle romance et étrangeté. Il a inspiré de no
  mbreux cinéastes\, de Lynch à Disney.\n\nTon classement : n° 38 (« Env
- ie »).\n\nMême cinéaste : tu auras vu « Le Sang d'un poète » il y a 
- 30 jours. Même cinéaste : tu auras vu « Le Testament d'Orphée » il y 
- a 33 jours.\n\nCe soir aussi : Le Mouton enragé.
+ ie »).\n\nMême cinéaste : tu auras vu « Le Testament d'Orphée » il y
+  a 33 jours. Même cinéaste : tu auras vu « Le Sang d'un poète » il y 
+ a 38 jours.\n\nCe soir aussi : Le Mouton enragé.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-07-419-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270207T160000
-DTEND:20270207T175500
+UID:film-2027-02-09-419-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270209T160000
+DTEND:20270209T175500
 SUMMARY:🎬 Picnic at Hanging Rock (Weir\, 1975)
 DESCRIPTION:Weir\, 1975 · environ 115 min\n\nLe jour de la Saint-Valentin 
  1900\, les pensionnaires d'un collège pour jeunes filles d'élite partent
@@ -1399,25 +1419,25 @@ DESCRIPTION:Weir\, 1975 · environ 115 min\n\nLe jour de la Saint-Valentin
  cle des poètes disparus » dans 19 jours.\n\nCe soir aussi : The Tempest.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-07-158-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270207T181000
-DTEND:20270207T194500
+UID:film-2027-02-09-158-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270209T181000
+DTEND:20270209T194500
 SUMMARY:🎬 The Tempest (Jarman\, 1979)
 DESCRIPTION:Jarman\, 1979 · environ 95 min\n\nDerek Jarman adapte Shakespe
  are : Prospero en magicien fatigué\, Toyah Willcox en Miranda\, et Elisab
  eth Welch qui chante « Stormy Weather » à la fin. Le Jarman d'après Ju
  bilee\, plus rêveur.\n\nTon classement : n° 40 (« Envie »).\n\nMême c
- inéaste : tu as vu « Jubilee » il y a 95 jours.\n\nCe soir aussi : Picn
+ inéaste : tu as vu « Jubilee » il y a 97 jours.\n\nCe soir aussi : Picn
  ic at Hanging Rock.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-08-7-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270208T160000
-DTEND:20270208T175400
+UID:film-2027-02-10-7-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270210T160000
+DTEND:20270210T175400
 SUMMARY:🎬 La Passion de Jeanne d'Arc (Dreyer\, 1928)
 DESCRIPTION:Dreyer\, 1928 · environ 114 min\n\nUn procès filmé presque u
  niquement en gros plans\, avec Falconetti dans un rôle bouleversant. Jean
@@ -1426,11 +1446,11 @@ DESCRIPTION:Dreyer\, 1928 · environ 114 min\n\nUn procès filmé presque u
   »).\n\nFilm muet.\n\nMême cinéaste : « Ordet » dans 43 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-09-104-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270209T160000
-DTEND:20270209T175100
+UID:film-2027-02-11-104-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270211T160000
+DTEND:20270211T175100
 SUMMARY:🎬 Bonnie and Clyde (Penn\, 1967)
 DESCRIPTION:Penn\, 1967 · environ 111 min\n\nUn couple de braqueurs devien
  t légende pendant la Grande Dépression. Faye Dunaway et Warren Beatty en
@@ -1438,25 +1458,25 @@ DESCRIPTION:Penn\, 1967 · environ 111 min\n\nUn couple de braqueurs devien
  sa violence.\n\nTon classement : n° 39 (« Envie »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-10-136-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270210T160000
-DTEND:20270210T175500
+UID:film-2027-02-12-136-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270212T160000
+DTEND:20270212T175500
 SUMMARY:🎬 La Nuit américaine (Truffaut\, 1973)
 DESCRIPTION:Truffaut\, 1973 · environ 115 min\n\nUn film sur le tournage d
  'un film : chaque crise\, chaque amour\, chaque bricolage. Truffaut décla
  re son amour au cinéma. Une porte d'entrée idéale pour ne plus avoir pe
  ur du cinéma.\n\nTon classement : n° 39 (« Envie »).\n\nMême cinéast
  e : « Jules et Jim » dans 2 jours. Même cinéaste : tu as vu « Les 400
-  Coups » il y a 53 jours.
+  Coups » il y a 55 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-11-120-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270211T160000
-DTEND:20270211T181700
+UID:film-2027-02-13-120-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270213T160000
+DTEND:20270213T181700
 SUMMARY:🎬 Rosemary's Baby (Polanski\, 1968)
 DESCRIPTION:Polanski\, 1968 · environ 137 min\n\nUne jeune femme enceinte 
  soupçonne ses voisins de comploter. Mia Farrow\, coupe courte\, y devient
@@ -1467,11 +1487,11 @@ DESCRIPTION:Polanski\, 1968 · environ 137 min\n\nUne jeune femme enceinte
  ste : tu auras vu « Répulsion » il y a 29 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-12-97-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270212T160000
-DTEND:20270212T175000
+UID:film-2027-02-14-97-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270214T160000
+DTEND:20270214T175000
 SUMMARY:🎬 Pierrot le fou (Godard\, 1965)
 DESCRIPTION:Godard\, 1965 · environ 110 min\n\nGodard : une cavale en coul
  eurs entre Anna Karina et Belmondo\, pleine de poèmes\, de pop art et de 
@@ -1481,26 +1501,26 @@ DESCRIPTION:Godard\, 1965 · environ 110 min\n\nGodard : une cavale en coul
  oir aussi : Jules et Jim.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-12-86-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270212T180500
-DTEND:20270212T195000
+UID:film-2027-02-14-86-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270214T180500
+DTEND:20270214T195000
 SUMMARY:🎬 Jules et Jim (Truffaut\, 1962)
 DESCRIPTION:Truffaut\, 1962 · environ 105 min\n\nDeux amis aiment la même
   femme\, Catherine\, jouée par Jeanne Moreau. Elle refuse les règles\, a
  u prix de drames. Un triangle amoureux libre et mélancolique\, avec un pe
  rsonnage féminin qui mène l'histoire.\n\nTon classement : n° 41 (« Env
  ie »).\n\nMême cinéaste : tu auras vu « La Nuit américaine » il y a 
- 2 jours. Même cinéaste : tu as vu « Les 400 Coups » il y a 55 jours.\n
+ 2 jours. Même cinéaste : tu as vu « Les 400 Coups » il y a 57 jours.\n
  \nCe soir aussi : Pierrot le fou.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-13-283-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270213T160000
-DTEND:20270213T183800
+UID:film-2027-02-15-283-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270215T160000
+DTEND:20270215T183800
 SUMMARY:🎬 Tár (Field\, 2022)
 DESCRIPTION:Field\, 2022 · environ 158 min\n\nCate Blanchett joue une chef
  fe d'orchestre célèbre\, et sa chute. Un film sur le pouvoir\, la cultur
@@ -1508,11 +1528,11 @@ DESCRIPTION:Field\, 2022 · environ 158 min\n\nCate Blanchett joue une chef
   »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-14-11-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270214T160000
-DTEND:20270214T171700
+UID:film-2027-02-16-11-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270216T160000
+DTEND:20270216T171700
 SUMMARY:🎬 The Wild Party (Arzner\, 1929)
 DESCRIPTION:Arzner\, 1929 · environ 77 min\n\nClara Bow dans son premier f
  ilm parlant\, réalisé par Dorothy Arzner\, l'une des rares réalisatrice
@@ -1521,11 +1541,11 @@ DESCRIPTION:Arzner\, 1929 · environ 77 min\n\nClara Bow dans son premier f
  nTon classement : n° 42 (« Envie »).\n\nCe soir aussi : Persona.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-14-101-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270214T173200
-DTEND:20270214T185500
+UID:film-2027-02-16-101-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270216T173200
+DTEND:20270216T185500
 SUMMARY:🎬 Persona (Bergman\, 1966)
 DESCRIPTION:Bergman\, 1966 · environ 83 min\n\nUne actrice mutique et son 
  infirmière se confondent peu à peu. Bergman filme deux femmes qui fusion
@@ -1535,11 +1555,11 @@ DESCRIPTION:Bergman\, 1966 · environ 83 min\n\nUne actrice mutique et son
  n été avec Monika » dans 6 jours.\n\nCe soir aussi : The Wild Party.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-15-14-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270215T160000
-DTEND:20270215T170300
+UID:film-2027-02-17-14-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270217T160000
+DTEND:20270217T170300
 SUMMARY:🎬 L'Âge d'or (Buñuel\, 1930)
 DESCRIPTION:Buñuel\, 1930 · environ 63 min\n\nBuñuel et Dalí s'attaquen
  t à l'Église\, à la bourgeoisie et à la morale sexuelle. Le film a dé
@@ -1547,14 +1567,14 @@ DESCRIPTION:Buñuel\, 1930 · environ 63 min\n\nBuñuel et Dalí s'attaquen
  ge Un chien andalou avec une charge plus directe contre l'ordre établi.\n
  \nTon classement : n° 43 (« Envie »).\n\nMême cinéaste : « Un chien 
  andalou » dans 49 jours. Même cinéaste : tu as vu « Belle de jour » i
- l y a 100 jours.\n\nCe soir aussi : Petite Maman.
+ l y a 102 jours.\n\nCe soir aussi : Petite Maman.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-15-275-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270215T171800
-DTEND:20270215T183000
+UID:film-2027-02-17-275-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270217T171800
+DTEND:20270217T183000
 SUMMARY:🎬 Petite Maman (Sciamma\, 2021)
 DESCRIPTION:Sciamma\, 2021 · environ 72 min\n\nUne fillette rencontre une 
  enfant du même âge dans les bois\, qui est sa mère. 72 minutes de douce
@@ -1562,11 +1582,11 @@ DESCRIPTION:Sciamma\, 2021 · environ 72 min\n\nUne fillette rencontre une
  44 (« Envie »).\n\nCe soir aussi : L'Âge d'or.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-16-22-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270216T160000
-DTEND:20270216T172200
+UID:film-2027-02-18-22-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270218T160000
+DTEND:20270218T172200
 SUMMARY:🎬 Shanghai Express (von Sternberg\, 1932)
 DESCRIPTION:von Sternberg\, 1932 · environ 82 min\n\nMarlene Dietrich en 
  « Shanghai Lily »\, courtisane célèbre\, dans un train arrêté par un
@@ -1578,11 +1598,11 @@ DESCRIPTION:von Sternberg\, 1932 · environ 82 min\n\nMarlene Dietrich en
   aussi : Baby Face.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-16-23-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270216T173700
-DTEND:20270216T184800
+UID:film-2027-02-18-23-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270218T173700
+DTEND:20270218T184800
 SUMMARY:🎬 Baby Face (Green\, 1933)
 DESCRIPTION:Green\, 1933 · environ 71 min\n\nBarbara Stanwyck joue une jeu
  ne femme qui s'élève en jouant des hommes et de leurs règles. Un exempl
@@ -1591,11 +1611,11 @@ DESCRIPTION:Green\, 1933 · environ 71 min\n\nBarbara Stanwyck joue une jeu
  \nCe soir aussi : Shanghai Express.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-17-16-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270217T160000
-DTEND:20270217T173200
+UID:film-2027-02-19-16-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270219T160000
+DTEND:20270219T173200
 SUMMARY:🎬 Morocco (von Sternberg\, 1930)
 DESCRIPTION:von Sternberg\, 1930 · environ 92 min\n\nMarlene Dietrich en s
  moking\, qui embrasse une femme sur scène : une scène devenue légendair
@@ -1606,11 +1626,11 @@ DESCRIPTION:von Sternberg\, 1930 · environ 92 min\n\nMarlene Dietrich en s
  ase.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-17-26-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270217T174700
-DTEND:20270217T191500
+UID:film-2027-02-19-26-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270219T174700
+DTEND:20270219T191500
 SUMMARY:🎬 Extase (Machatý\, 1933)
 DESCRIPTION:Machatý\, 1933 · environ 88 min\n\nHedy Lamarr\, alors Hedy K
  iesler\, à 19 ans dans ce film tchécoslovaque qui a fait scandale pour s
@@ -1619,11 +1639,11 @@ DESCRIPTION:Machatý\, 1933 · environ 88 min\n\nHedy Lamarr\, alors Hedy K
  r aussi : Morocco.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-18-28-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270218T160000
-DTEND:20270218T173700
+UID:film-2027-02-20-28-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270220T160000
+DTEND:20270220T173700
 SUMMARY:🎬 Queen Christina (Mamoulian\, 1933)
 DESCRIPTION:Mamoulian\, 1933 · environ 97 min\n\nGreta Garbo en reine de S
  uède qui refuse qu'on décide de sa vie. Elle s'habille parfois en homme 
@@ -1632,11 +1652,11 @@ DESCRIPTION:Mamoulian\, 1933 · environ 97 min\n\nGreta Garbo en reine de S
  n° 46 (« Envie »).\n\nCe soir aussi : Le Port de l'angoisse.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-18-44-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270218T175200
-DTEND:20270218T193200
+UID:film-2027-02-20-44-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270220T175200
+DTEND:20270220T193200
 SUMMARY:🎬 Le Port de l'angoisse (Hawks\, 1944)
 DESCRIPTION:Hawks\, 1944 · environ 100 min\n\nPremier film de Lauren Bacal
  l à 19 ans\, face à Humphrey Bogart. Elle y est insolente et dominante\,
@@ -1647,11 +1667,11 @@ DESCRIPTION:Hawks\, 1944 · environ 100 min\n\nPremier film de Lauren Bacal
  3 jours.\n\nCe soir aussi : Queen Christina.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-19-59-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270219T160000
-DTEND:20270219T180700
+UID:film-2027-02-21-59-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270221T160000
+DTEND:20270221T180700
 SUMMARY:🎬 Les Contes d'Hoffmann (Powell et Pressburger\, 1951)
 DESCRIPTION:Powell et Pressburger\, 1951 · environ 127 min\n\nPowell et Pr
  essburger filment l'opéra d'Offenbach en couleurs éclatantes\, avec Moir
@@ -1661,11 +1681,11 @@ DESCRIPTION:Powell et Pressburger\, 1951 · environ 127 min\n\nPowell et Pr
   Black Narcissus » dans 73 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-20-69-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270220T160000
-DTEND:20270220T173600
+UID:film-2027-02-22-69-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270222T160000
+DTEND:20270222T173600
 SUMMARY:🎬 Le Septième Sceau (Bergman\, 1957)
 DESCRIPTION:Bergman\, 1957 · environ 96 min\n\nUn chevalier revient des cr
  oisades et joue aux échecs avec la Mort pendant la peste. L'image la plus
@@ -1675,11 +1695,11 @@ DESCRIPTION:Bergman\, 1957 · environ 96 min\n\nUn chevalier revient des cr
  s.\n\nCe soir aussi : Un été avec Monika.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-20-63-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270220T175100
-DTEND:20270220T192700
+UID:film-2027-02-22-63-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270222T175100
+DTEND:20270222T192700
 SUMMARY:🎬 Un été avec Monika (Bergman\, 1953)
 DESCRIPTION:Bergman\, 1953 · environ 96 min\n\nDeux jeunes gens quittent S
  tockholm pour un été en bateau. Harriet Andersson regarde la caméra dro
@@ -1689,11 +1709,11 @@ DESCRIPTION:Bergman\, 1953 · environ 96 min\n\nDeux jeunes gens quittent S
  dans 1 jours.\n\nCe soir aussi : Le Septième Sceau.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-21-74-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270221T160000
-DTEND:20270221T175400
+UID:film-2027-02-23-74-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270223T160000
+DTEND:20270223T175400
 SUMMARY:🎬 Soudain l'été dernier (Mankiewicz\, 1959)
 DESCRIPTION:Mankiewicz\, 1959 · environ 114 min\n\nKatharine Hepburn veut 
  faire interner sa nièce (Liz Taylor) pour étouffer un secret. Tennessee 
@@ -1703,11 +1723,11 @@ DESCRIPTION:Mankiewicz\, 1959 · environ 114 min\n\nKatharine Hepburn veut
  urs.\n\nCe soir aussi : La Source.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-21-77-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270221T180900
-DTEND:20270221T193800
+UID:film-2027-02-23-77-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270223T180900
+DTEND:20270223T193800
 SUMMARY:🎬 La Source (Bergman\, 1960)
 DESCRIPTION:Bergman\, 1960 · environ 89 min\n\nSuède médiévale : un pè
  re venge sa fille. Max von Sydow dans un film âpre\, aux images très pur
@@ -1718,11 +1738,11 @@ DESCRIPTION:Bergman\, 1960 · environ 89 min\n\nSuède médiévale : un pè
  y a 1 jours.\n\nCe soir aussi : Soudain l'été dernier.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-22-70-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270222T160000
-DTEND:20270222T174800
+UID:film-2027-02-24-70-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270224T160000
+DTEND:20270224T174800
 SUMMARY:🎬 La Chatte sur un toit brûlant (Brooks\, 1958)
 DESCRIPTION:Brooks\, 1958 · environ 108 min\n\nLiz Taylor et Paul Newman d
  ans une grande maison du Sud\, d'après Tennessee Williams : un mariage en
@@ -1731,11 +1751,11 @@ DESCRIPTION:Brooks\, 1958 · environ 108 min\n\nLiz Taylor et Paul Newman d
  he Hunger.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-22-171-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270222T180300
-DTEND:20270222T194000
+UID:film-2027-02-24-171-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270224T180300
+DTEND:20270224T194000
 SUMMARY:🎬 The Hunger (Tony Scott\, 1983)
 DESCRIPTION:Tony Scott\, 1983 · environ 97 min\n\nCatherine Deneuve en vam
  pire immortelle\, David Bowie qui vieillit en quelques jours\, Susan Saran
@@ -1745,11 +1765,11 @@ DESCRIPTION:Tony Scott\, 1983 · environ 97 min\n\nCatherine Deneuve en vam
  it brûlant.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-23-90-1@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270223T160000
-DTEND:20270223T180000
+UID:film-2027-02-25-90-1@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270225T160000
+DTEND:20270225T180000
 SUMMARY:🎬 Cléopâtre — partie 1/2 (Mankiewicz\, 1963)
 DESCRIPTION:Mankiewicz\, 1963 · partie 1/2 · environ 120 min\n\nLe film-m
  onument de Liz Taylor\, avec Richard Burton\, dont le tournage a failli ru
@@ -1760,11 +1780,11 @@ DESCRIPTION:Mankiewicz\, 1963 · partie 1/2 · environ 120 min\n\nLe film-m
   Ève » dans 18 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-24-90-2@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270224T160000
-DTEND:20270224T180000
+UID:film-2027-02-26-90-2@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270226T160000
+DTEND:20270226T180000
 SUMMARY:🎬 Cléopâtre — partie 2/2 (Mankiewicz\, 1963)
 DESCRIPTION:Mankiewicz\, 1963 · partie 2/2 · environ 120 min\n\nLe film-m
  onument de Liz Taylor\, avec Richard Burton\, dont le tournage a failli ru
@@ -1773,11 +1793,11 @@ DESCRIPTION:Mankiewicz\, 1963 · partie 2/2 · environ 120 min\n\nLe film-m
  \, la suite d'hier.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-25-218-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270225T160000
-DTEND:20270225T182700
+UID:film-2027-02-27-218-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270227T160000
+DTEND:20270227T182700
 SUMMARY:🎬 Mulholland Drive (Lynch\, 2001)
 DESCRIPTION:Lynch\, 2001 · environ 147 min\n\nLynch : une actrice et une a
  mnésique à Hollywood. Un film en deux moitiés\, classé n°1 du XXIe si
@@ -1787,11 +1807,11 @@ DESCRIPTION:Lynch\, 2001 · environ 147 min\n\nLynch : une actrice et une a
  jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-26-182-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270226T160000
-DTEND:20270226T180800
+UID:film-2027-02-28-182-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270228T160000
+DTEND:20270228T180800
 SUMMARY:🎬 Le Cercle des poètes disparus (Weir\, 1989)
 DESCRIPTION:Weir\, 1989 · environ 128 min\n\nUn professeur de poésie pous
  se ses élèves à vivre pleinement. Un film sentimental\, dans un pension
@@ -1800,11 +1820,11 @@ DESCRIPTION:Weir\, 1989 · environ 128 min\n\nUn professeur de poésie pous
  : tu auras vu « Picnic at Hanging Rock » il y a 19 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-27-88-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270227T160000
-DTEND:20270227T174200
+UID:film-2027-03-01-88-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270301T160000
+DTEND:20270301T174200
 SUMMARY:🎬 Le Signe du lion (Rohmer\, 1962)
 DESCRIPTION:Rohmer\, 1962 · environ 102 min\n\nLe premier long métrage de
   Rohmer : un Américain bohème à Paris attend un héritage\, ne le reço
@@ -1812,15 +1832,15 @@ DESCRIPTION:Rohmer\, 1962 · environ 102 min\n\nLe premier long métrage de
  ris de Nouvelle Vague\, très loin de ses comédies tardives.\n\nTon class
  ement : n° 50 (« Envie »).\n\nMême cinéaste : « Perceval le Gallois 
  » dans 43 jours. Même cinéaste : tu as vu « Les Quatre Aventures de Re
- inette et Mirabelle » il y a 113 jours.\n\nCe soir aussi : Before Sunrise
+ inette et Mirabelle » il y a 115 jours.\n\nCe soir aussi : Before Sunrise
  .
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-27-198-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270227T175700
-DTEND:20270227T193800
+UID:film-2027-03-01-198-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270301T175700
+DTEND:20270301T193800
 SUMMARY:🎬 Before Sunrise (Linklater\, 1995)
 DESCRIPTION:Linklater\, 1995 · environ 101 min\n\nUne rencontre dans un tr
  ain\, une nuit à Vienne\, et des conversations sans fin. Du romantisme sa
@@ -1829,24 +1849,24 @@ DESCRIPTION:Linklater\, 1995 · environ 101 min\n\nUne rencontre dans un tr
  Nouvelle Vague » dans 106 jours.\n\nCe soir aussi : Le Signe du lion.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-02-28-252-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270228T160000
-DTEND:20270228T175800
+UID:film-2027-03-02-252-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270302T160000
+DTEND:20270302T175800
 SUMMARY:🎬 Paterson (Jarmusch\, 2016)
 DESCRIPTION:Jarmusch\, 2016 · environ 118 min\n\nUn chauffeur de bus écri
  t des poèmes pendant sa semaine. Adam Driver\, calme\, concentré. Un fil
  m sur la poésie des petits moments.\n\nTon classement : n° 53 (« Envie 
  »).\n\nMême cinéaste : « Permanent Vacation » dans 37 jours. Même ci
- néaste : tu as vu « Only Lovers Left Alive » il y a 109 jours.
+ néaste : tu as vu « Only Lovers Left Alive » il y a 111 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-01-138-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270301T160000
-DTEND:20270301T181000
+UID:film-2027-03-03-138-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270303T160000
+DTEND:20270303T181000
 SUMMARY:🎬 Chinatown (Polanski\, 1974)
 DESCRIPTION:Polanski\, 1974 · environ 130 min\n\nUn détective privé creu
  se une affaire d'eau à Los Angeles et découvre un secret de famille atro
@@ -1857,11 +1877,11 @@ DESCRIPTION:Polanski\, 1974 · environ 130 min\n\nUn détective privé creu
  : tu auras vu « Répulsion » il y a 47 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-02-130-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270302T160000
-DTEND:20270302T180400
+UID:film-2027-03-04-130-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270304T160000
+DTEND:20270304T180400
 SUMMARY:🎬 Cabaret (Fosse\, 1972)
 DESCRIPTION:Fosse\, 1972 · environ 124 min\n\nLiza Minnelli dans le Berlin
   de 1931\, entre cabaret et montée du nazisme. Le film mélange décadenc
@@ -1870,11 +1890,11 @@ DESCRIPTION:Fosse\, 1972 · environ 124 min\n\nLiza Minnelli dans le Berlin
   » dans 78 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-03-100-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270303T160000
-DTEND:20270303T175000
+UID:film-2027-03-05-100-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270305T160000
+DTEND:20270305T175000
 SUMMARY:🎬 Masculin féminin (Godard\, 1966)
 DESCRIPTION:Godard\, 1966 · environ 110 min\n\nGodard : Jean-Pierre Léaud
   et Chantal Goya\, des jeunes de 1966 « enfants de Marx et de Coca-Cola 
@@ -1883,24 +1903,24 @@ DESCRIPTION:Godard\, 1966 · environ 110 min\n\nGodard : Jean-Pierre Léaud
  odard : film 8 sur 9.\n\nCe soir aussi : Sans toit ni loi.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-03-175-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270303T180500
-DTEND:20270303T195000
+UID:film-2027-03-05-175-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270305T180500
+DTEND:20270305T195000
 SUMMARY:🎬 Sans toit ni loi (Varda\, 1985)
 DESCRIPTION:Varda\, 1985 · environ 105 min\n\nMona\, une jeune vagabonde\,
   est retrouvée morte au début. Le film remonte son parcours. Varda filme
   une liberté radicale\, et son prix. Lion d'or 1985.\n\nTon classement : 
  n° 57 (« Envie »).\n\nMême cinéaste : tu as vu « Cléo de 5 à 7 » 
- il y a 75 jours.\n\nCe soir aussi : Masculin féminin.
+ il y a 77 jours.\n\nCe soir aussi : Masculin féminin.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-04-208-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270304T160000
-DTEND:20270304T175800
+UID:film-2027-03-06-208-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270306T160000
+DTEND:20270306T175800
 SUMMARY:🎬 Velvet Goldmine (Haynes\, 1998)
 DESCRIPTION:Haynes\, 1998 · environ 118 min\n\nLe glam rock inspiré de Bo
  wie et d'Iggy Pop\, vu comme l'héritier de Wilde. Todd Haynes y mêle fê
@@ -1909,11 +1929,11 @@ DESCRIPTION:Haynes\, 1998 · environ 118 min\n\nLe glam rock inspiré de Bo
  urs.\n\nCe soir aussi : La matriarca (The Libertine).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-04-307-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270304T181300
-DTEND:20270304T194700
+UID:film-2027-03-06-307-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270306T181300
+DTEND:20270306T194700
 SUMMARY:🎬 La matriarca (The Libertine) (Festa Campanile\, 1968)
 DESCRIPTION:Festa Campanile\, 1968 · environ 94 min\n\nComédie érotique 
  italienne de 1968 : une jeune veuve (Catherine Spaak) découvre que son ma
@@ -1923,11 +1943,11 @@ DESCRIPTION:Festa Campanile\, 1968 · environ 94 min\n\nComédie érotique
  : n° 57 (« Envie »).\n\nCe soir aussi : Velvet Goldmine.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-05-164-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270305T160000
-DTEND:20270305T175700
+UID:film-2027-03-07-164-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270307T160000
+DTEND:20270307T175700
 SUMMARY:🎬 Blade Runner (Scott\, 1982)
 DESCRIPTION:Scott\, 1982 · environ 117 min\n\nUn chasseur de répliquants 
  dans un Los Angeles pluvieux et néon. Un film noir de science-fiction\, d
@@ -1937,11 +1957,11 @@ DESCRIPTION:Scott\, 1982 · environ 117 min\n\nUn chasseur de répliquants
  Ghezal).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-05-306-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270305T181200
-DTEND:20270305T183700
+UID:film-2027-03-07-306-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270307T181200
+DTEND:20270307T183700
 SUMMARY:🎬 La Fille de Carthage (Aïn-el-Ghezal) (Samama Chikli\, 1924)
 DESCRIPTION:Samama Chikli\, 1924 · environ 25 min\n\nConsidéré comme le 
  premier long métrage de l'histoire du cinéma tunisien\, écrit et joué 
@@ -1953,11 +1973,11 @@ DESCRIPTION:Samama Chikli\, 1924 · environ 25 min\n\nConsidéré comme le
  lm muet et un film parlant.\n\nCe soir aussi : Blade Runner.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-06-65-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270306T160000
-DTEND:20270306T175100
+UID:film-2027-03-08-65-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270308T160000
+DTEND:20270308T175100
 SUMMARY:🎬 La Fureur de vivre (Ray\, 1955)
 DESCRIPTION:Ray\, 1955 · environ 111 min\n\nLe film fondateur de la révol
  te adolescente\, avec James Dean\, mort avant sa sortie. La veste rouge\, 
@@ -1967,11 +1987,11 @@ DESCRIPTION:Ray\, 1955 · environ 111 min\n\nLe film fondateur de la révol
  Fleur écarlate (The Scarlet Flower).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-06-305-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270306T180600
-DTEND:20270306T191200
+UID:film-2027-03-08-305-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270308T180600
+DTEND:20270308T191200
 SUMMARY:🎬 La Fleur écarlate (The Scarlet Flower) (Povolotskaya\, 1977)
 DESCRIPTION:Povolotskaya\, 1977 · environ 66 min\n\nConte soviétique en p
  rises de vues réelles\, d'après Sergueï Aksakov\, version russe de La B
@@ -1982,11 +2002,11 @@ DESCRIPTION:Povolotskaya\, 1977 · environ 66 min\n\nConte soviétique en p
  Envie »).\n\nCe soir aussi : La Fureur de vivre.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-07-328-1@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270307T160000
-DTEND:20270307T173000
+UID:film-2027-03-09-328-1@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270309T160000
+DTEND:20270309T173000
 SUMMARY:🎬 Inland Empire — partie 1/2 (Lynch\, 2006)
 DESCRIPTION:Lynch\, 2006 · partie 1/2 · environ 90 min\n\nLaura Dern en a
  ctrice qui se perd entre le tournage d'un film\, son personnage et d'autre
@@ -1997,11 +2017,11 @@ DESCRIPTION:Lynch\, 2006 · partie 1/2 · environ 90 min\n\nLaura Dern en a
  e suivant\, « Eraserhead »\, dans 69 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-08-328-2@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270308T160000
-DTEND:20270308T173000
+UID:film-2027-03-10-328-2@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270310T160000
+DTEND:20270310T173000
 SUMMARY:🎬 Inland Empire — partie 2/2 (Lynch\, 2006)
 DESCRIPTION:Lynch\, 2006 · partie 2/2 · environ 90 min\n\nLaura Dern en a
  ctrice qui se perd entre le tournage d'un film\, son personnage et d'autre
@@ -2011,11 +2031,11 @@ DESCRIPTION:Lynch\, 2006 · partie 2/2 · environ 90 min\n\nLaura Dern en a
   suite d'hier.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-09-324-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270309T160000
-DTEND:20270309T173800
+UID:film-2027-03-11-324-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270311T160000
+DTEND:20270311T173800
 SUMMARY:🎬 Barbarella (Vadim\, 1968)
 DESCRIPTION:Vadim\, 1968 · environ 98 min\n\nJane Fonda en astronaute dans
   un futur kitsch et psychédélique\, avec des costumes à la Paco Rabanne
@@ -2025,11 +2045,11 @@ DESCRIPTION:Vadim\, 1968 · environ 98 min\n\nJane Fonda en astronaute dans
  ir aussi : Valérie et sa semaine de merveilles.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-09-323-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270309T175300
-DTEND:20270309T191000
+UID:film-2027-03-11-323-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270311T175300
+DTEND:20270311T191000
 SUMMARY:🎬 Valérie et sa semaine de merveilles (Jireš\, 1970)
 DESCRIPTION:Jireš\, 1970 · environ 77 min\n\nUne jeune fille de treize an
  s vit une semaine de rêves : vampires\, grand-mère étrange\, prêtre\, 
@@ -2039,11 +2059,11 @@ DESCRIPTION:Jireš\, 1970 · environ 77 min\n\nUne jeune fille de treize an
  vie »).\n\nCe soir aussi : Barbarella.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-10-321-1@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270310T160000
-DTEND:20270310T173600
+UID:film-2027-03-12-321-1@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270312T160000
+DTEND:20270312T173600
 SUMMARY:🎬 Céline et Julie vont en bateau — partie 1/2 (Rivette\, 1974
  )
 DESCRIPTION:Rivette\, 1974 · partie 1/2 · environ 96 min\n\nDeux amies (J
@@ -2055,11 +2075,11 @@ DESCRIPTION:Rivette\, 1974 · partie 1/2 · environ 96 min\n\nDeux amies (J
  : la suite est le lendemain.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-11-321-2@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270311T160000
-DTEND:20270311T173700
+UID:film-2027-03-13-321-2@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270313T160000
+DTEND:20270313T173700
 SUMMARY:🎬 Céline et Julie vont en bateau — partie 2/2 (Rivette\, 1974
  )
 DESCRIPTION:Rivette\, 1974 · partie 2/2 · environ 97 min\n\nDeux amies (J
@@ -2070,11 +2090,11 @@ DESCRIPTION:Rivette\, 1974 · partie 2/2 · environ 97 min\n\nDeux amies (J
  classement : n° 60 (« Envie »).\n\nDeuxième partie\, la suite d'hier.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-12-319-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270312T160000
-DTEND:20270312T172000
+UID:film-2027-03-14-319-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270314T160000
+DTEND:20270314T172000
 SUMMARY:🎬 Le Diable est une femme (von Sternberg\, 1935)
 DESCRIPTION:von Sternberg\, 1935 · environ 80 min\n\nLe dernier film de St
  ernberg avec Marlene Dietrich : une femme fatale en Espagne\, pendant le c
@@ -2086,11 +2106,11 @@ DESCRIPTION:von Sternberg\, 1935 · environ 80 min\n\nLe dernier film de St
  'Impossible Monsieur Bébé.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-12-384-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270312T173500
-DTEND:20270312T191700
+UID:film-2027-03-14-384-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270314T173500
+DTEND:20270314T191700
 SUMMARY:🎬 L'Impossible Monsieur Bébé (Hawks\, 1938)
 DESCRIPTION:Hawks\, 1938 · environ 102 min\n\nKatharine Hepburn\, excentri
  que et pleine d'énergie\, entraîne un paléontologue (Cary Grant) avec u
@@ -2100,11 +2120,11 @@ DESCRIPTION:Hawks\, 1938 · environ 102 min\n\nKatharine Hepburn\, excentri
  arface » il y a 45 jours.\n\nCe soir aussi : Le Diable est une femme.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-13-318-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270313T160000
-DTEND:20270313T181800
+UID:film-2027-03-15-318-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270315T160000
+DTEND:20270315T181800
 SUMMARY:🎬 Ève (Mankiewicz\, 1950)
 DESCRIPTION:Mankiewicz\, 1950 · environ 138 min\n\nBette Davis en grande a
  ctrice de théâtre\, Margo Channing\, qu'une jeune admiratrice (Anne Baxt
@@ -2116,26 +2136,26 @@ DESCRIPTION:Mankiewicz\, 1950 · environ 138 min\n\nBette Davis en grande a
  Soudain l'été dernier » il y a 20 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-14-382-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270314T160000
-DTEND:20270314T172300
+UID:film-2027-03-16-382-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270316T160000
+DTEND:20270316T172300
 SUMMARY:🎬 Haute pègre (Lubitsch\, 1932)
 DESCRIPTION:Lubitsch\, 1932 · environ 83 min\n\nDeux voleurs de classe (He
  rbert Marshall et Miriam Hopkins) se rencontrent à Venise\, puis plongent
   chez une riche veuve (Kay Francis). La comédie d'avant le code Hays\, tr
  ès élégante : « la touche Lubitsch ».\n\nTon classement : n° 62 (« 
  Envie »).\n\nMême cinéaste : « Design for Living » dans 52 jours. Mê
- me cinéaste : tu auras vu « Ninotchka » il y a 58 jours.\n\nCe soir aus
+ me cinéaste : tu auras vu « Ninotchka » il y a 57 jours.\n\nCe soir aus
  si : La Croisière du Navigator.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-14-380-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270314T173800
-DTEND:20270314T183700
+UID:film-2027-03-16-380-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270316T173800
+DTEND:20270316T183700
 SUMMARY:🎬 La Croisière du Navigator (Keaton et Crisp\, 1924)
 DESCRIPTION:Keaton et Crisp\, 1924 · environ 59 min\n\nUn riche et sa vois
  ine se retrouvent seuls sur un grand paquebot à la dérive. Keaton\, trè
@@ -2146,11 +2166,11 @@ DESCRIPTION:Keaton et Crisp\, 1924 · environ 59 min\n\nUn riche et sa vois
   pègre.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-15-381-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270315T160000
-DTEND:20270315T171000
+UID:film-2027-03-17-381-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270317T160000
+DTEND:20270317T171000
 SUMMARY:🎬 Monte là-dessus ! (Newmeyer et Taylor\, 1923)
 DESCRIPTION:Newmeyer et Taylor\, 1923 · environ 70 min\n\nHarold Lloyd\, l
  unettes rondes\, grimpe aux étages d'un immeuble pour une publicité\, et
@@ -2160,11 +2180,11 @@ DESCRIPTION:Newmeyer et Taylor\, 1923 · environ 70 min\n\nHarold Lloyd\, l
  : Cadet d'eau douce.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-15-379-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270315T172500
-DTEND:20270315T183500
+UID:film-2027-03-17-379-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270317T172500
+DTEND:20270317T183500
 SUMMARY:🎬 Cadet d'eau douce (Reisner\, 1928)
 DESCRIPTION:Reisner\, 1928 · environ 70 min\n\nKeaton\, fils d'un capitain
  e de bateau à vapeur\, arrive en ville avec son chapeau et sa moustache. 
@@ -2173,11 +2193,11 @@ DESCRIPTION:Reisner\, 1928 · environ 70 min\n\nKeaton\, fils d'un capitain
   (« Envie »).\n\nFilm muet.\n\nCe soir aussi : Monte là-dessus !.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-16-378-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270316T160000
-DTEND:20270316T173000
+UID:film-2027-03-18-378-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270318T160000
+DTEND:20270318T173000
 SUMMARY:🎬 Règlement de comptes (Lang\, 1953)
 DESCRIPTION:Lang\, 1953 · environ 90 min\n\nUn policier (Glenn Ford) cherc
  he à venger sa femme et affronte la mafia d'une ville. Avec Gloria Graham
@@ -2187,11 +2207,11 @@ DESCRIPTION:Lang\, 1953 · environ 90 min\n\nUn policier (Glenn Ford) cherc
  nt du docteur Mabuse » dans 1 jours.\n\nCe soir aussi : La Rue rouge.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-16-377-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270316T174500
-DTEND:20270316T192700
+UID:film-2027-03-18-377-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270318T174500
+DTEND:20270318T192700
 SUMMARY:🎬 La Rue rouge (Lang\, 1945)
 DESCRIPTION:Lang\, 1945 · environ 102 min\n\nUn caissier timide (Edward G.
   Robinson) qui peint le dimanche tombe amoureux d'une jeune femme (Joan Be
@@ -2202,11 +2222,11 @@ DESCRIPTION:Lang\, 1945 · environ 102 min\n\nUn caissier timide (Edward G.
  es.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-17-376-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270317T160000
-DTEND:20270317T180200
+UID:film-2027-03-19-376-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270319T160000
+DTEND:20270319T180200
 SUMMARY:🎬 Le Testament du docteur Mabuse (Lang\, 1933)
 DESCRIPTION:Lang\, 1933 · environ 122 min\n\nUn criminel enfermé dans un 
  asile dicte encore des ordres\, et la police cherche qui est derrière. Le
@@ -2217,11 +2237,11 @@ DESCRIPTION:Lang\, 1933 · environ 122 min\n\nUn criminel enfermé dans un
  ire.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-17-369-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270317T181700
-DTEND:20270317T194500
+UID:film-2027-03-19-369-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270319T181700
+DTEND:20270319T194500
 SUMMARY:🎬 Les Sentiers de la gloire (Kubrick\, 1957)
 DESCRIPTION:Kubrick\, 1957 · environ 88 min\n\nEn 1916\, des soldats fran
  çais sont jugés pour lâcheté\, et le colonel Dax (Kirk Douglas) les d
@@ -2232,11 +2252,11 @@ DESCRIPTION:Kubrick\, 1957 · environ 88 min\n\nEn 1916\, des soldats fran
  ce » dans 35 jours.\n\nCe soir aussi : Le Testament du docteur Mabuse.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-18-366-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270318T160000
-DTEND:20270318T175900
+UID:film-2027-03-20-366-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270320T160000
+DTEND:20270320T175900
 SUMMARY:🎬 La Prisonnière du désert (Ford\, 1956)
 DESCRIPTION:Ford\, 1956 · environ 119 min\n\nUn ancien soldat (John Wayne)
   cherche pendant des années sa nièce enlevée par des Comanches. Un des 
@@ -2246,11 +2266,11 @@ DESCRIPTION:Ford\, 1956 · environ 119 min\n\nUn ancien soldat (John Wayne)
  : Le Corbeau.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-18-356-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270318T181400
-DTEND:20270318T194600
+UID:film-2027-03-20-356-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270320T181400
+DTEND:20270320T194600
 SUMMARY:🎬 Le Corbeau (Clouzot\, 1943)
 DESCRIPTION:Clouzot\, 1943 · environ 92 min\n\nUne petite ville reçoit de
  s lettres anonymes signées « Le Corbeau ». Un film tourné sous l'Occup
@@ -2260,11 +2280,11 @@ DESCRIPTION:Clouzot\, 1943 · environ 92 min\n\nUne petite ville reçoit de
   » il y a 73 jours.\n\nCe soir aussi : La Prisonnière du désert.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-19-361-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270319T160000
-DTEND:20270319T181500
+UID:film-2027-03-21-361-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270321T160000
+DTEND:20270321T181500
 SUMMARY:🎬 Le Salaire de la peur (Clouzot\, 1953)
 DESCRIPTION:Clouzot\, 1953 · environ 135 min\n\nQuatre hommes conduisent d
  eux camions chargés de nitroglycérine à travers l'Amérique du Sud\, po
@@ -2274,11 +2294,11 @@ DESCRIPTION:Clouzot\, 1953 · environ 135 min\n\nQuatre hommes conduisent d
   tu auras vu « Les Diaboliques » il y a 74 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-20-367-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270320T160000
-DTEND:20270320T174100
+UID:film-2027-03-22-367-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270322T160000
+DTEND:20270322T174100
 SUMMARY:🎬 Un condamné à mort s'est échappé (Bresson\, 1956)
 DESCRIPTION:Bresson\, 1956 · environ 101 min\n\nUn résistant prépare son
   évasion de la prison de Montluc\, seul dans sa cellule\, avec une cuill
@@ -2287,11 +2307,11 @@ DESCRIPTION:Bresson\, 1956 · environ 101 min\n\nUn résistant prépare son
   : Fenêtre sur cour.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-20-363-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270320T175600
-DTEND:20270320T194800
+UID:film-2027-03-22-363-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270322T175600
+DTEND:20270322T194800
 SUMMARY:🎬 Fenêtre sur cour (Hitchcock\, 1954)
 DESCRIPTION:Hitchcock\, 1954 · environ 112 min\n\nUn photographe immobilis
  é (James Stewart) regarde par la fenêtre ses voisins et croit voir un me
@@ -2302,11 +2322,11 @@ DESCRIPTION:Hitchcock\, 1954 · environ 112 min\n\nUn photographe immobilis
  n condamné à mort s'est échappé.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-21-355-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270321T160000
-DTEND:20270321T174000
+UID:film-2027-03-23-355-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270323T160000
+DTEND:20270323T174000
 SUMMARY:🎬 Le Faucon maltais (Huston\, 1941)
 DESCRIPTION:Huston\, 1941 · environ 100 min\n\nHumphrey Bogart en détecti
  ve Sam Spade\, une femme fatale (Mary Astor)\, Peter Lorre et Sydney Green
@@ -2316,11 +2336,11 @@ DESCRIPTION:Huston\, 1941 · environ 100 min\n\nHumphrey Bogart en détecti
  tastique.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-21-352-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270321T175500
-DTEND:20270321T193100
+UID:film-2027-03-23-352-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270323T175500
+DTEND:20270323T193100
 SUMMARY:🎬 La Chevauchée fantastique (Ford\, 1939)
 DESCRIPTION:Ford\, 1939 · environ 96 min\n\nHuit personnes dans une dilige
  nce à travers Monument Valley\, avec une prostituée (Claire Trevor) reje
@@ -2330,11 +2350,11 @@ DESCRIPTION:Ford\, 1939 · environ 96 min\n\nHuit personnes dans une dilige
  nCe soir aussi : Le Faucon maltais.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-22-347-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270322T160000
-DTEND:20270322T174500
+UID:film-2027-03-24-347-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270324T160000
+DTEND:20270324T174500
 SUMMARY:🎬 New York-Miami (Capra\, 1934)
 DESCRIPTION:Capra\, 1934 · environ 105 min\n\nUne riche héritière (Claud
  ette Colbert) s'enfuit de chez son père\, et un journaliste (Clark Gable)
@@ -2344,11 +2364,11 @@ DESCRIPTION:Capra\, 1934 · environ 105 min\n\nUne riche héritière (Claud
  7 jours.\n\nCe soir aussi : Le Mécano de la Générale.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-22-340-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270322T180000
-DTEND:20270322T191900
+UID:film-2027-03-24-340-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270324T180000
+DTEND:20270324T191900
 SUMMARY:🎬 Le Mécano de la Générale (Keaton et Bruckman\, 1926)
 DESCRIPTION:Keaton et Bruckman\, 1926 · environ 79 min\n\nPendant la guerr
  e de Sécession\, Keaton poursuit sa locomotive volée par l'ennemi. Il fa
@@ -2360,11 +2380,11 @@ DESCRIPTION:Keaton et Bruckman\, 1926 · environ 79 min\n\nPendant la guerr
  nCe soir aussi : New York-Miami.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-23-365-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270323T160000
-DTEND:20270323T180600
+UID:film-2027-03-25-365-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270325T160000
+DTEND:20270325T180600
 SUMMARY:🎬 Ordet (Dreyer\, 1955)
 DESCRIPTION:Dreyer\, 1955 · environ 126 min\n\nDans une ferme danoise\, un
   homme se croit Jésus\, et la famille se déchire sur la foi. De longs pl
@@ -2374,11 +2394,11 @@ DESCRIPTION:Dreyer\, 1955 · environ 126 min\n\nDans une ferme danoise\, un
  urs.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-24-364-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270324T160000
-DTEND:20270324T174800
+UID:film-2027-03-26-364-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270326T160000
+DTEND:20270326T174800
 SUMMARY:🎬 Sur les quais (Kazan\, 1954)
 DESCRIPTION:Kazan\, 1954 · environ 108 min\n\nUn docker (Marlon Brando) do
  it choisir entre ses collègues et la vérité\, avec Eva Marie Saint. Le 
@@ -2388,11 +2408,11 @@ DESCRIPTION:Kazan\, 1954 · environ 108 min\n\nUn docker (Marlon Brando) do
   il y a 78 jours.\n\nCe soir aussi : La Ruée vers l'or.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-24-339-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270324T180300
-DTEND:20270324T193800
+UID:film-2027-03-26-339-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270326T180300
+DTEND:20270326T193800
 SUMMARY:🎬 La Ruée vers l'or (Chaplin\, 1925)
 DESCRIPTION:Chaplin\, 1925 · environ 95 min\n\nCharlot\, chercheur d'or da
  ns le Klondike : la cabane au bord du précipice\, le soulier mangé\, la 
@@ -2404,11 +2424,11 @@ DESCRIPTION:Chaplin\, 1925 · environ 95 min\n\nCharlot\, chercheur d'or da
  il y a 58 jours.\n\nCe soir aussi : Sur les quais.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-25-335-1@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270325T160000
-DTEND:20270325T181400
+UID:film-2027-03-27-335-1@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270327T160000
+DTEND:20270327T181400
 SUMMARY:🎬 Docteur Mabuse — partie 1/2 (Lang\, 1922)
 DESCRIPTION:Lang\, 1922 · partie 1/2 · environ 134 min\n\nUn maître du c
  rime qui hypnotise\, joue et déguise (Rudolf Klein-Rogge) dans le Berlin 
@@ -2420,11 +2440,11 @@ DESCRIPTION:Lang\, 1922 · partie 1/2 · environ 134 min\n\nUn maître du c
  inéaste : tu auras vu « Règlement de comptes » il y a 9 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-26-335-2@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270326T160000
-DTEND:20270326T181400
+UID:film-2027-03-28-335-2@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270328T160000
+DTEND:20270328T181400
 SUMMARY:🎬 Docteur Mabuse — partie 2/2 (Lang\, 1922)
 DESCRIPTION:Lang\, 1922 · partie 2/2 · environ 134 min\n\nUn maître du c
  rime qui hypnotise\, joue et déguise (Rudolf Klein-Rogge) dans le Berlin 
@@ -2434,11 +2454,11 @@ DESCRIPTION:Lang\, 1922 · partie 2/2 · environ 134 min\n\nUn maître du c
  partie\, la suite d'hier.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-27-402-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270327T160000
-DTEND:20270327T181500
+UID:film-2027-03-29-402-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270329T160000
+DTEND:20270329T181500
 SUMMARY:🎬 The Boy Friend (Russell\, 1971)
 DESCRIPTION:Russell\, 1971 · environ 135 min\n\nUne comédie musicale de K
  en Russell\, hommage aux revues de Busby Berkeley : dans un petit théâtr
@@ -2450,11 +2470,11 @@ DESCRIPTION:Russell\, 1971 · environ 135 min\n\nUne comédie musicale de K
  it 109 min.\n\nTon classement : n° 73 (« Envie »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-28-403-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270328T160000
-DTEND:20270328T172400
+UID:film-2027-03-30-403-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270330T160000
+DTEND:20270330T172400
 SUMMARY:🎬 The Devil Came from Akasava (Franco\, 1971)
 DESCRIPTION:Franco\, 1971 · environ 84 min\n\nUn film d'espionnage kitsch 
  et psychédélique de Jess Franco. Une agente du Secret Service (Soledad M
@@ -2467,11 +2487,11 @@ DESCRIPTION:Franco\, 1971 · environ 84 min\n\nUn film d'espionnage kitsch
  la nuit » dans 22 jours.\n\nCe soir aussi : L'Amour à la mer.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-28-404-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270328T173900
-DTEND:20270328T185200
+UID:film-2027-03-30-404-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270330T173900
+DTEND:20270330T185200
 SUMMARY:🎬 L'Amour à la mer (Gilles\, 1964)
 DESCRIPTION:Gilles\, 1964 · environ 73 min\n\nPremier long métrage de Guy
   Gilles\, tourné sur trois ans en noir et blanc et en couleur. Lors d'un 
@@ -2485,11 +2505,11 @@ DESCRIPTION:Gilles\, 1964 · environ 73 min\n\nPremier long métrage de Guy
  \nCe soir aussi : The Devil Came from Akasava.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-29-405-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270329T160000
-DTEND:20270329T170800
+UID:film-2027-03-31-405-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270331T160000
+DTEND:20270331T170800
 SUMMARY:🎬 Au pan coupé (Gilles\, 1968)
 DESCRIPTION:Gilles\, 1968 · environ 68 min\n\nJeanne (Macha Méril\, qui p
  roduit aussi le film) se souvient de son amour pour Jean (Patrick Jouané)
@@ -2502,11 +2522,11 @@ DESCRIPTION:Gilles\, 1968 · environ 68 min\n\nJeanne (Macha Méril\, qui p
  Clair de terre.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-29-406-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270329T172300
-DTEND:20270329T191000
+UID:film-2027-03-31-406-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270331T172300
+DTEND:20270331T191000
 SUMMARY:🎬 Le Clair de terre (Gilles\, 1970)
 DESCRIPTION:Gilles\, 1970 · environ 107 min\n\nPierre (Patrick Jouané) vi
  t avec son père dans le Marais\, à Paris\, et décide de partir pour Tun
@@ -2519,11 +2539,11 @@ DESCRIPTION:Gilles\, 1970 · environ 107 min\n\nPierre (Patrick Jouané) vi
  » il y a 1 jours.\n\nCe soir aussi : Au pan coupé.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-30-368-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270330T160000
-DTEND:20270330T173100
+UID:film-2027-04-01-368-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270401T160000
+DTEND:20270401T173100
 SUMMARY:🎬 Les Fraises sauvages (Bergman\, 1957)
 DESCRIPTION:Bergman\, 1957 · environ 91 min\n\nUn vieux professeur (Victor
   Sjöström) traverse la Suède pour recevoir un prix\, et rêve de son pa
@@ -2534,11 +2554,11 @@ DESCRIPTION:Bergman\, 1957 · environ 91 min\n\nUn vieux professeur (Victor
  leil.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-30-411-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270330T174600
-DTEND:20270330T192600
+UID:film-2027-04-01-411-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270401T174600
+DTEND:20270401T192600
 SUMMARY:🎞️ Sans soleil (Marker\, 1983)
 DESCRIPTION:Marker\, 1983 · environ 100 min\n\nUne femme lit et commente l
  es lettres d'un ami caméraman qui parcourt le monde\, du Japon à l'Afriq
@@ -2550,11 +2570,11 @@ DESCRIPTION:Marker\, 1983 · environ 100 min\n\nUne femme lit et commente l
   Joli Mai » dans 4 jours.\n\nCe soir aussi : Les Fraises sauvages.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-03-31-408-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270331T160000
-DTEND:20270331T183400
+UID:film-2027-04-02-408-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270402T160000
+DTEND:20270402T183400
 SUMMARY:🎬 Du côté d'Orouët (Rozier\, 1973)
 DESCRIPTION:Rozier\, 1973 · environ 154 min\n\nDes vacances au bord de la 
  mer de trois Parisiennes agitées\, filmées à la manière de Rozier : im
@@ -2566,11 +2586,11 @@ DESCRIPTION:Rozier\, 1973 · environ 154 min\n\nDes vacances au bord de la
  « Maine Océan » dans 2 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-01-409-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270401T160000
-DTEND:20270401T182000
+UID:film-2027-04-03-409-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270403T160000
+DTEND:20270403T182000
 SUMMARY:🎬 Les Naufragés de l'île de la Tortue (Rozier\, 1976)
 DESCRIPTION:Rozier\, 1976 · environ 140 min\n\nUne agence parisienne propo
  se des naufrages sur une île déserte pour 3 000 francs\, « rien compris
@@ -2582,11 +2602,11 @@ DESCRIPTION:Rozier\, 1976 · environ 140 min\n\nUne agence parisienne propo
  1 jours. Même cinéaste : « Maine Océan » dans 1 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-02-410-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270402T160000
-DTEND:20270402T181100
+UID:film-2027-04-04-410-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270404T160000
+DTEND:20270404T181100
 SUMMARY:🎬 Maine Océan (Rozier\, 1986)
 DESCRIPTION:Rozier\, 1986 · environ 131 min\n\nDejanira\, une jeune Brési
  lienne\, est confrontée à deux contrôleurs méticuleux (Bernard Menez e
@@ -2599,11 +2619,11 @@ DESCRIPTION:Rozier\, 1986 · environ 131 min\n\nDejanira\, une jeune Brési
  » il y a 2 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-03-412-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270403T160000
-DTEND:20270403T182500
+UID:film-2027-04-05-412-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270405T160000
+DTEND:20270405T182500
 SUMMARY:🎞️ Le Joli Mai (Marker\, 1962)
 DESCRIPTION:Marker\, 1962 · environ 145 min\n\nCo-réalisé avec Pierre Lh
  omme\, un portrait de Paris au printemps 1962\, après la fin de la guerre
@@ -2615,11 +2635,11 @@ DESCRIPTION:Marker\, 1962 · environ 145 min\n\nCo-réalisé avec Pierre Lh
  soleil » il y a 4 jours.\n\nCe soir aussi : Witchfinder General.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-03-420-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270403T184000
-DTEND:20270403T200700
+UID:film-2027-04-05-420-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270405T184000
+DTEND:20270405T200700
 SUMMARY:🎬 Witchfinder General (Reeves\, 1968)
 DESCRIPTION:Reeves\, 1968 · environ 87 min\n\nAngleterre\, guerre civile\,
   vers 1645. Matthew Hopkins (Vincent Price)\, « chasseur de sorcières »
@@ -2632,11 +2652,11 @@ DESCRIPTION:Reeves\, 1968 · environ 87 min\n\nAngleterre\, guerre civile\,
  Mai.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-04-418-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270404T160000
-DTEND:20270404T175600
+UID:film-2027-04-06-418-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270406T160000
+DTEND:20270406T175600
 SUMMARY:🎬 The Prime of Miss Jean Brodie (Neame\, 1969)
 DESCRIPTION:Neame\, 1969 · environ 116 min\n\nÉdimbourg\, années 30. Jea
  n Brodie (Maggie Smith) enseigne dans un pensionnat de filles et n'en fait
@@ -2650,11 +2670,11 @@ DESCRIPTION:Neame\, 1969 · environ 116 min\n\nÉdimbourg\, années 30. Jea
  nt : n° 78 (« Envie »).\n\nCe soir aussi : Zéro de conduite.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-04-29-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270404T181100
-DTEND:20270404T185200
+UID:film-2027-04-06-29-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270406T181100
+DTEND:20270406T185200
 SUMMARY:🎬 Zéro de conduite (Vigo\, 1933)
 DESCRIPTION:Vigo\, 1933 · environ 41 min\n\nDes pensionnaires se révolten
  t contre leurs surveillants. Le film a été interdit en France jusqu'en 1
@@ -2664,25 +2684,25 @@ DESCRIPTION:Vigo\, 1933 · environ 41 min\n\nDes pensionnaires se révolten
  r aussi : The Prime of Miss Jean Brodie.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-05-10-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270405T160000
-DTEND:20270405T175000
+UID:film-2027-04-07-10-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270407T160000
+DTEND:20270407T175000
 SUMMARY:🎬 Journal d'une fille perdue (Pabst\, 1929)
 DESCRIPTION:Pabst\, 1929 · environ 110 min\n\nBrooks encore\, dans un réc
  it où une jeune femme est envoyée dans une maison de correction puis dan
  s un bordel. Le film attaque l'hypocrisie bourgeoise. Il complète Loulou 
  et montre l'actrice dans un rôle plus tragique.\n\nTon classement : n° 8
  0 (« Plutôt envie »).\n\nFilm muet.\n\nMême cinéaste : tu as vu « Lo
- ulou » il y a 156 jours.\n\nCe soir aussi : Un chien andalou.
+ ulou » il y a 158 jours.\n\nCe soir aussi : Un chien andalou.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-05-12-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270405T180500
-DTEND:20270405T182100
+UID:film-2027-04-07-12-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270407T180500
+DTEND:20270407T182100
 SUMMARY:🎬 Un chien andalou (Buñuel et Dalí\, 1929)
 DESCRIPTION:Buñuel et Dalí\, 1929 · environ 16 min\n\n16 minutes de surr
  éalisme pur : un œil coupé\, des fourmis dans une main. Le film voulait
@@ -2690,14 +2710,14 @@ DESCRIPTION:Buñuel et Dalí\, 1929 · environ 16 min\n\n16 minutes de surr
  e rapport au rêve et à l'inconscient en vient.\n\nTon classement : n° 8
  1 (« Plutôt envie »).\n\nFilm muet.\n\nMême cinéaste : tu auras vu «
   L'Âge d'or » il y a 49 jours. Même cinéaste : tu as vu « Belle de jo
- ur » il y a 149 jours.\n\nCe soir aussi : Journal d'une fille perdue.
+ ur » il y a 151 jours.\n\nCe soir aussi : Journal d'une fille perdue.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-06-3-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270406T160000
-DTEND:20270406T174600
+UID:film-2027-04-08-3-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270408T160000
+DTEND:20270408T174600
 SUMMARY:🎬 Faust (Murnau\, 1926)
 DESCRIPTION:Murnau\, 1926 · environ 106 min\n\nLe dernier grand film allem
  and de Murnau avant Hollywood. Emil Jannings en Méphisto\, effets spécia
@@ -2708,11 +2728,11 @@ DESCRIPTION:Murnau\, 1926 · environ 106 min\n\nLe dernier grand film allem
  aussi : Permanent Vacation.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-06-160-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270406T180100
-DTEND:20270406T191600
+UID:film-2027-04-08-160-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270408T180100
+DTEND:20270408T191600
 SUMMARY:🎬 Permanent Vacation (Jarmusch\, 1980)
 DESCRIPTION:Jarmusch\, 1980 · environ 75 min\n\nLe tout premier long métr
  age de Jarmusch\, tourné presque sans argent dans un New York vidé de se
@@ -2720,14 +2740,14 @@ DESCRIPTION:Jarmusch\, 1980 · environ 75 min\n\nLe tout premier long métr
   au rythme du jazz. Le point de départ de tout son cinéma de l'errance.\
  n\nTon classement : n° 81 (« Plutôt envie »).\n\nMême cinéaste : tu 
  auras vu « Paterson » il y a 37 jours. Même cinéaste : tu as vu « Onl
- y Lovers Left Alive » il y a 146 jours.\n\nCe soir aussi : Faust.
+ y Lovers Left Alive » il y a 148 jours.\n\nCe soir aussi : Faust.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-07-17-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270407T160000
-DTEND:20270407T173000
+UID:film-2027-04-09-17-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270409T160000
+DTEND:20270409T173000
 SUMMARY:🎬 Jeunes filles en uniforme (Sagan\, 1931)
 DESCRIPTION:Sagan\, 1931 · environ 90 min\n\nUn pensionnat prussien de fil
  les d'officiers\, une élève qui tombe amoureuse d'une enseignante\, et u
@@ -2737,11 +2757,11 @@ DESCRIPTION:Sagan\, 1931 · environ 90 min\n\nUn pensionnat prussien de fil
  soir aussi : Salomé.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-07-1-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270407T174500
-DTEND:20270407T185900
+UID:film-2027-04-09-1-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270409T174500
+DTEND:20270409T185900
 SUMMARY:🎬 Salomé (Bryant et Nazimova\, 1922)
 DESCRIPTION:Bryant et Nazimova\, 1922 · environ 74 min\n\nLa pièce de Wil
  de adaptée par Alla Nazimova\, vedette du Hollywood queer des années 20\
@@ -2751,11 +2771,11 @@ DESCRIPTION:Bryant et Nazimova\, 1922 · environ 74 min\n\nLa pièce de Wil
  et un film parlant.\n\nCe soir aussi : Jeunes filles en uniforme.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-08-4-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270408T160000
-DTEND:20270408T173400
+UID:film-2027-04-10-4-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270410T160000
+DTEND:20270410T173400
 SUMMARY:🎬 L'Aurore (Murnau\, 1927)
 DESCRIPTION:Murnau\, 1927 · environ 94 min\n\nUn mélodrame ultra-romantiq
  ue de Murnau parti faire carrière à Hollywood\, tourné avec des moyens 
@@ -2766,11 +2786,11 @@ DESCRIPTION:Murnau\, 1927 · environ 94 min\n\nUn mélodrame ultra-romantiq
  urs.\n\nCe soir aussi : Our Dancing Daughters.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-08-9-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270408T174900
-DTEND:20270408T191400
+UID:film-2027-04-10-9-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270410T174900
+DTEND:20270410T191400
 SUMMARY:🎬 Our Dancing Daughters (Beaumont\, 1928)
 DESCRIPTION:Beaumont\, 1928 · environ 85 min\n\nJoan Crawford\, danseuse e
  t reine des soirées des Années folles\, entre une jeune femme qui incarn
@@ -2780,11 +2800,11 @@ DESCRIPTION:Beaumont\, 1928 · environ 85 min\n\nJoan Crawford\, danseuse e
  ore.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-09-31-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270409T160000
-DTEND:20270409T174400
+UID:film-2027-04-11-31-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270411T160000
+DTEND:20270411T174400
 SUMMARY:🎬 L'Impératrice rouge (von Sternberg\, 1934)
 DESCRIPTION:von Sternberg\, 1934 · environ 104 min\n\nMarlene Dietrich en 
  Catherine II de Russie\, qui passe de jeune princesse naïve à souveraine
@@ -2796,11 +2816,11 @@ DESCRIPTION:von Sternberg\, 1934 · environ 104 min\n\nMarlene Dietrich en
   : Assurance sur la mort.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-09-43-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270409T175900
-DTEND:20270409T194600
+UID:film-2027-04-11-43-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270411T175900
+DTEND:20270411T194600
 SUMMARY:🎬 Assurance sur la mort (Wilder\, 1944)
 DESCRIPTION:Wilder\, 1944 · environ 107 min\n\nBarbara Stanwyck en femme f
  atale\, et un scénario coécrit par Raymond Chandler. C'est le film noir 
@@ -2811,25 +2831,25 @@ DESCRIPTION:Wilder\, 1944 · environ 107 min\n\nBarbara Stanwyck en femme f
  0 jours.\n\nCe soir aussi : L'Impératrice rouge.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-10-41-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270410T160000
-DTEND:20270410T180000
+UID:film-2027-04-12-41-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270412T160000
+DTEND:20270412T180000
 SUMMARY:🎬 Les Visiteurs du soir (Carné\, 1942)
 DESCRIPTION:Carné\, 1942 · environ 120 min\n\nConte médiéval tourné so
  us l'Occupation : deux envoyés du diable (dont Arletty) viennent semer le
   trouble dans un château. Beau\, stylisé\, rêveur.\n\nTon classement : 
  n° 84 (« Plutôt envie »).\n\nMême cinéaste : « Hôtel du Nord » da
  ns 17 jours. Même cinéaste : tu auras vu « Les Enfants du paradis » il
-  y a 84 jours.\n\nCe soir aussi : La Dame de Shanghai.
+  y a 86 jours.\n\nCe soir aussi : La Dame de Shanghai.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-10-52-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270410T181500
-DTEND:20270410T194200
+UID:film-2027-04-12-52-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270412T181500
+DTEND:20270412T194200
 SUMMARY:🎬 La Dame de Shanghai (Welles\, 1947)
 DESCRIPTION:Welles\, 1947 · environ 87 min\n\nRita Hayworth\, ici les chev
  eux courts et blonds\, face à son ex-mari Welles. La scène finale\, dans
@@ -2840,11 +2860,11 @@ DESCRIPTION:Welles\, 1947 · environ 87 min\n\nRita Hayworth\, ici les chev
  teurs du soir.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-11-150-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270411T160000
-DTEND:20270411T182000
+UID:film-2027-04-13-150-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270413T160000
+DTEND:20270413T182000
 SUMMARY:🎬 Perceval le Gallois (Rohmer\, 1978)
 DESCRIPTION:Rohmer\, 1978 · environ 140 min\n\nRohmer adapte Chrétien de 
  Troyes dans des décors peints\, comme une enluminure en mouvement\, avec 
@@ -2852,14 +2872,14 @@ DESCRIPTION:Rohmer\, 1978 · environ 140 min\n\nRohmer adapte Chrétien de
  images : c'est un film plus étrange que ses autres.\n\nTon classement : n
  ° 86 (« Plutôt envie »).\n\nMême cinéaste : tu auras vu « Le Signe 
  du lion » il y a 43 jours. Même cinéaste : tu as vu « Les Quatre Avent
- ures de Reinette et Mirabelle » il y a 156 jours.
+ ures de Reinette et Mirabelle » il y a 158 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-12-83-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270412T160000
-DTEND:20270412T175500
+UID:film-2027-04-14-83-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270414T160000
+DTEND:20270414T175500
 SUMMARY:🎬 Petit déjeuner chez Tiffany (Edwards\, 1961)
 DESCRIPTION:Edwards\, 1961 · environ 115 min\n\nAudrey Hepburn en Holly Go
  lightly\, jeune New-Yorkaise qui vit de ses admirateurs et refuse de s'att
@@ -2871,11 +2891,11 @@ DESCRIPTION:Edwards\, 1961 · environ 115 min\n\nAudrey Hepburn en Holly Go
   Lynton).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-12-304-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270412T181000
-DTEND:20270412T193400
+UID:film-2027-04-14-304-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270414T181000
+DTEND:20270414T193400
 SUMMARY:🎬 Captive (Letty Lynton) (Brown\, 1932)
 DESCRIPTION:Brown\, 1932 · environ 84 min\n\nJoan Crawford en riche mondai
  ne qui vit une idylle sur un paquebot\, pendant que son ancien amant (Nils
@@ -2887,11 +2907,11 @@ DESCRIPTION:Brown\, 1932 · environ 84 min\n\nJoan Crawford en riche mondai
  uner chez Tiffany.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-13-116-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270413T160000
-DTEND:20270413T175100
+UID:film-2027-04-15-116-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270415T160000
+DTEND:20270415T175100
 SUMMARY:🎬 If…. (Anderson\, 1968)
 DESCRIPTION:Anderson\, 1968 · environ 111 min\n\nDes lycéens anglais pren
  nent les armes contre leur internat. Palme d'Or 1969\, avec Malcolm McDowe
@@ -2900,11 +2920,11 @@ DESCRIPTION:Anderson\, 1968 · environ 111 min\n\nDes lycéens anglais pren
  e soir aussi : Docteur Folamour.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-13-95-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270413T180600
-DTEND:20270413T194100
+UID:film-2027-04-15-95-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270415T180600
+DTEND:20270415T194100
 SUMMARY:🎬 Docteur Folamour (Kubrick\, 1964)
 DESCRIPTION:Kubrick\, 1964 · environ 95 min\n\nUn général devenu fou lan
  ce une attaque nucléaire contre l'URSS\, et des hommes en costume décide
@@ -2916,11 +2936,11 @@ DESCRIPTION:Kubrick\, 1964 · environ 95 min\n\nUn général devenu fou lan
  .
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-14-226-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270414T160000
-DTEND:20270414T175800
+UID:film-2027-04-16-226-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270416T160000
+DTEND:20270416T175800
 SUMMARY:🎬 Le Labyrinthe de Pan (del Toro\, 2006)
 DESCRIPTION:del Toro\, 2006 · environ 118 min\n\nDans l'Espagne franquiste
   de 1944\, une fillette rencontre un faune. Un conte sombre qui parle de f
@@ -2930,11 +2950,11 @@ DESCRIPTION:del Toro\, 2006 · environ 118 min\n\nDans l'Espagne franquiste
  ers from Mars.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-14-327-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270414T181300
-DTEND:20270414T194300
+UID:film-2027-04-16-327-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270416T181300
+DTEND:20270416T194300
 SUMMARY:🎞️ Ziggy Stardust and the Spiders from Mars (Pennebaker\, 1973
  )
 DESCRIPTION:Pennebaker\, 1973 · environ 90 min\n\nLe dernier concert de Bo
@@ -2947,11 +2967,11 @@ DESCRIPTION:Pennebaker\, 1973 · environ 90 min\n\nLe dernier concert de Bo
  aussi : Le Labyrinthe de Pan.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-15-308-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270415T160000
-DTEND:20270415T175900
+UID:film-2027-04-17-308-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270417T160000
+DTEND:20270417T175900
 SUMMARY:🎬 Moulin Rouge (Huston\, 1952)
 DESCRIPTION:Huston\, 1952 · environ 119 min\n\nParis\, fin du XIXe siècle
   : José Ferrer incarne Toulouse-Lautrec\, peintre brisé par son corps et
@@ -2963,11 +2983,11 @@ DESCRIPTION:Huston\, 1952 · environ 119 min\n\nParis\, fin du XIXe siècle
   jours.\n\nCe soir aussi : Faster\, Pussycat! Kill! Kill!.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-15-325-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270415T181400
-DTEND:20270415T193700
+UID:film-2027-04-17-325-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270417T181400
+DTEND:20270417T193700
 SUMMARY:🎬 Faster\, Pussycat! Kill! Kill! (Meyer\, 1965)
 DESCRIPTION:Meyer\, 1965 · environ 83 min\n\nTrois danseuses de go-go (Tur
  a Satana en tête) roulent dans le désert en voiture de sport\, et font l
@@ -2977,11 +2997,11 @@ DESCRIPTION:Meyer\, 1965 · environ 83 min\n\nTrois danseuses de go-go (Tur
   envie »).\n\nCe soir aussi : Moulin Rouge.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-16-326-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270416T160000
-DTEND:20270416T180700
+UID:film-2027-04-18-326-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270418T160000
+DTEND:20270418T180700
 SUMMARY:🎬 Moulin Rouge ! (Luhrmann\, 2001)
 DESCRIPTION:Luhrmann\, 2001 · environ 127 min\n\nNicole Kidman en courtisa
  ne et Ewan McGregor en poète\, dans le Paris de 1900 refait en clip\, ave
@@ -2992,11 +3012,11 @@ DESCRIPTION:Luhrmann\, 2001 · environ 127 min\n\nNicole Kidman en courtisa
  « Roméo + Juliette » il y a 95 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-17-317-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270417T160000
-DTEND:20270417T175000
+UID:film-2027-04-19-317-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270419T160000
+DTEND:20270419T175000
 SUMMARY:🎬 Johnny Guitar (Ray\, 1954)
 DESCRIPTION:Ray\, 1954 · environ 110 min\n\nUn western en couleurs très v
  ives où deux femmes se détestent : Joan Crawford\, qui tient un saloon\,
@@ -3007,11 +3027,11 @@ DESCRIPTION:Ray\, 1954 · environ 110 min\n\nUn western en couleurs très v
  y a 42 jours.\n\nCe soir aussi : Blanche-Neige et les sept nains.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-17-350-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270417T180500
-DTEND:20270417T192800
+UID:film-2027-04-19-350-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270419T180500
+DTEND:20270419T192800
 SUMMARY:🎬 Blanche-Neige et les sept nains (Disney\, 1937)
 DESCRIPTION:Disney\, 1937 · environ 83 min\n\nLe premier long métrage d'a
  nimation de Disney. Les décors sont magnifiques\, la sorcière est le plu
@@ -3020,11 +3040,11 @@ DESCRIPTION:Disney\, 1937 · environ 83 min\n\nLe premier long métrage d'a
   aussi : Johnny Guitar.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-18-316-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270418T160000
-DTEND:20270418T181300
+UID:film-2027-04-20-316-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270420T160000
+DTEND:20270420T181300
 SUMMARY:🎬 Chut… chut\, chère Charlotte (Aldrich\, 1964)
 DESCRIPTION:Aldrich\, 1964 · environ 133 min\n\nBette Davis\, enfermée da
  ns une grande maison du Sud\, voit sa cousine (Olivia de Havilland) arrive
@@ -3032,14 +3052,14 @@ DESCRIPTION:Aldrich\, 1964 · environ 133 min\n\nBette Davis\, enfermée da
  avec Joan Crawford d'abord prévue puis remplacée. Du gothique sudiste\, 
  avec Agnes Moorehead en servante.\n\nTon classement : n° 91 (« Plutôt e
  nvie »).\n\nMême cinéaste : tu as vu « Qu'est-il arrivé à Baby Jane 
- ? » il y a 123 jours.
+ ? » il y a 125 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-19-388-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270419T160000
-DTEND:20270419T172300
+UID:film-2027-04-21-388-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270421T160000
+DTEND:20270421T172300
 SUMMARY:🎬 Les Cauchemars naissent la nuit (Franco\, 1970)
 DESCRIPTION:Franco\, 1970 · environ 83 min\n\nAnna (Diana Lorys)\, une dan
  seuse de cabaret\, vit chez Cynthia\, qui lui promet de la lancer\, et fai
@@ -3051,11 +3071,11 @@ DESCRIPTION:Franco\, 1970 · environ 83 min\n\nAnna (Diana Lorys)\, une dan
  ussi : Les Chansons d'amour.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-19-390-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270419T173800
-DTEND:20270419T191300
+UID:film-2027-04-21-390-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270421T173800
+DTEND:20270421T191300
 SUMMARY:🎬 Les Chansons d'amour (Honoré\, 2007)
 DESCRIPTION:Honoré\, 2007 · environ 95 min\n\nUne comédie musicale paris
  ienne sur un trio amoureux (Louis Garrel\, Ludivine Sagnier\, Clotilde Hes
@@ -3067,11 +3087,11 @@ DESCRIPTION:Honoré\, 2007 · environ 95 min\n\nUne comédie musicale paris
   la nuit.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-20-417-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270420T160000
-DTEND:20270420T175000
+UID:film-2027-04-22-417-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270422T160000
+DTEND:20270422T175000
 SUMMARY:🎬 9 to 5 (Higgins\, 1980)
 DESCRIPTION:Higgins\, 1980 · environ 110 min\n\nViolet\, Judy et Doralee (
  Lily Tomlin\, Jane Fonda et Dolly Parton\, dont c'est le premier film) tra
@@ -3084,11 +3104,11 @@ DESCRIPTION:Higgins\, 1980 · environ 110 min\n\nViolet\, Judy et Doralee (
  .\n\nCe soir aussi : Feast of Friends / HWY: An American Pastoral.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-20-123-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270420T180500
-DTEND:20270420T193500
+UID:film-2027-04-22-123-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270422T180500
+DTEND:20270422T193500
 SUMMARY:🎞️ Feast of Friends / HWY: An American Pastoral (Ferrara / Mor
  rison\, 1970)
 DESCRIPTION:Ferrara / Morrison\, 1970 · environ 90 min\n\nDeux pièces du 
@@ -3099,11 +3119,11 @@ DESCRIPTION:Ferrara / Morrison\, 1970 · environ 90 min\n\nDeux pièces du
  vec une fiction le même soir.\n\nCe soir aussi : 9 to 5.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-21-112-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270421T160000
-DTEND:20270421T182900
+UID:film-2027-04-23-112-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270423T160000
+DTEND:20270423T182900
 SUMMARY:🎬 2001\, l'Odyssée de l'espace (Kubrick\, 1968)
 DESCRIPTION:Kubrick\, 1968 · environ 149 min\n\nUn film de science-fiction
   presque sans dialogue\, du premier outil à une naissance cosmique. La s
@@ -3114,11 +3134,11 @@ DESCRIPTION:Kubrick\, 1968 · environ 149 min\n\nUn film de science-fiction
  y a 35 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-22-115-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270422T160000
-DTEND:20270422T183100
+UID:film-2027-04-24-115-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270424T160000
+DTEND:20270424T183100
 SUMMARY:🎬 Funny Girl (Wyler\, 1968)
 DESCRIPTION:Wyler\, 1968 · environ 151 min\n\nBarbra Streisand dans son pr
  emier film\, dans le rôle de la star des Ziegfeld Follies Fanny Brice. El
@@ -3126,11 +3146,11 @@ DESCRIPTION:Wyler\, 1968 · environ 151 min\n\nBarbra Streisand dans son pr
  .\n\nTon classement : n° 95 (« Curieuse »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-23-56-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270423T160000
-DTEND:20270423T175200
+UID:film-2027-04-25-56-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270425T160000
+DTEND:20270425T175200
 SUMMARY:🎬 Orphée (Cocteau\, 1950)
 DESCRIPTION:Cocteau\, 1950 · environ 112 min\n\nUn poète parisien suit la
   Mort\, élégante\, qui circule en Rolls-Royce\, jusqu'aux Enfers\, en pa
@@ -3138,15 +3158,15 @@ DESCRIPTION:Cocteau\, 1950 · environ 112 min\n\nUn poète parisien suit la
   mythe d'Orphée avec la radio\, les motards et les miroirs \; le deuxièm
  e volet de sa trilogie orphique.\n\nTon classement : n° 96 (« Curieuse 
  »).\n\nMême cinéaste : tu auras vu « La Belle et la Bête » il y a 76
-  jours. Même cinéaste : tu auras vu « Le Sang d'un poète » il y a 106
-  jours.\n\nCe soir aussi : La Couleur de la grenade.
+  jours. Même cinéaste : tu auras vu « Le Testament d'Orphée » il y a 
+ 109 jours.\n\nCe soir aussi : La Couleur de la grenade.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-23-121-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270423T180700
-DTEND:20270423T192600
+UID:film-2027-04-25-121-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270425T180700
+DTEND:20270425T192600
 SUMMARY:🎬 La Couleur de la grenade (Parajanov\, 1969)
 DESCRIPTION:Parajanov\, 1969 · environ 79 min\n\nDes tableaux\, presque sa
  ns dialogue\, sur la vie du poète arménien Sayat-Nova. Parajanov a ensui
@@ -3156,11 +3176,11 @@ DESCRIPTION:Parajanov\, 1969 · environ 79 min\n\nDes tableaux\, presque sa
  « Curieuse »).\n\nCe soir aussi : Orphée.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-24-103-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270424T160000
-DTEND:20270424T181100
+UID:film-2027-04-26-103-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270426T160000
+DTEND:20270426T181100
 SUMMARY:🎬 Qui a peur de Virginia Woolf ? (Nichols\, 1966)
 DESCRIPTION:Nichols\, 1966 · environ 131 min\n\nLiz Taylor et Richard Burt
  on\, couple qui se déchire à coups de mots et d'alcool devant deux invit
@@ -3169,11 +3189,11 @@ DESCRIPTION:Nichols\, 1966 · environ 131 min\n\nLiz Taylor et Richard Burt
  t » dans 17 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-25-21-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270425T160000
-DTEND:20270425T171900
+UID:film-2027-04-27-21-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270427T160000
+DTEND:20270427T171900
 SUMMARY:🎬 Red-Headed Woman (Conway\, 1932)
 DESCRIPTION:Conway\, 1932 · environ 79 min\n\nJean Harlow en arriviste san
  s scrupules : humour mordant et sexualité assumée. Un autre visage de la
@@ -3181,11 +3201,11 @@ DESCRIPTION:Conway\, 1932 · environ 79 min\n\nJean Harlow en arriviste san
  use »).\n\nCe soir aussi : Sherlock Junior.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-25-2-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270425T173400
-DTEND:20270425T181900
+UID:film-2027-04-27-2-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270427T173400
+DTEND:20270427T181900
 SUMMARY:🎬 Sherlock Junior (Keaton\, 1924)
 DESCRIPTION:Keaton\, 1924 · environ 45 min\n\nUn projectionniste entre lit
  téralement dans l'écran. Keaton réfléchit au pouvoir du cinéma avec 4
@@ -3197,11 +3217,11 @@ DESCRIPTION:Keaton\, 1924 · environ 45 min\n\nUn projectionniste entre lit
  l y a 42 jours.\n\nCe soir aussi : Red-Headed Woman.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-26-5-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270426T160000
-DTEND:20270426T183000
+UID:film-2027-04-28-5-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270428T160000
+DTEND:20270428T183000
 SUMMARY:🎬 Metropolis (Lang\, 1927)
 DESCRIPTION:Lang\, 1927 · environ 150 min\n\nUne ville du futur où les ou
  vriers vivent sous terre pendant que l'élite s'amuse en haut. Le robot Ma
@@ -3213,11 +3233,11 @@ DESCRIPTION:Lang\, 1927 · environ 150 min\n\nUne ville du futur où les ou
   : tu auras vu « Le Testament du docteur Mabuse » il y a 40 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-27-34-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270427T160000
-DTEND:20270427T173500
+UID:film-2027-04-29-34-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270429T160000
+DTEND:20270429T173500
 SUMMARY:🎬 Hôtel du Nord (Carné\, 1938)
 DESCRIPTION:Carné\, 1938 · environ 95 min\n\nLe canal Saint-Martin\, un h
  ôtel\, des destins qui s'y croisent. Arletty y lance son célèbre « Atm
@@ -3225,14 +3245,14 @@ DESCRIPTION:Carné\, 1938 · environ 95 min\n\nLe canal Saint-Martin\, un h
  dio par Trauner. Ton film préféré d'Arletty.\n\nTon classement : n° 99
   (« Curieuse »).\n\nMême cinéaste : tu auras vu « Les Visiteurs du so
  ir » il y a 17 jours. Même cinéaste : tu auras vu « Les Enfants du par
- adis » il y a 101 jours.\n\nCe soir aussi : Chantons sous la pluie.
+ adis » il y a 103 jours.\n\nCe soir aussi : Chantons sous la pluie.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-27-60-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270427T175000
-DTEND:20270427T193300
+UID:film-2027-04-29-60-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270429T175000
+DTEND:20270429T193300
 SUMMARY:🎬 Chantons sous la pluie (Donen et Kelly\, 1952)
 DESCRIPTION:Donen et Kelly\, 1952 · environ 103 min\n\nUne comédie musica
  le sur le passage du muet au parlant. Gene Kelly sous la pluie : une scèn
@@ -3241,11 +3261,11 @@ DESCRIPTION:Donen et Kelly\, 1952 · environ 103 min\n\nUne comédie musica
  Hôtel du Nord.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-28-141-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270428T160000
-DTEND:20270428T183500
+UID:film-2027-04-30-141-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270430T160000
+DTEND:20270430T183500
 SUMMARY:🎬 Une femme sous influence (Cassavetes\, 1974)
 DESCRIPTION:Cassavetes\, 1974 · environ 155 min\n\nGena Rowlands joue une 
  mère de famille que son entourage juge folle\, parce qu'elle sort des cad
@@ -3254,11 +3274,11 @@ DESCRIPTION:Cassavetes\, 1974 · environ 155 min\n\nGena Rowlands joue une
  Curieuse »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-29-57-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270429T160000
-DTEND:20270429T172800
+UID:film-2027-05-01-57-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270501T160000
+DTEND:20270501T172800
 SUMMARY:🎬 Rashōmon (Kurosawa\, 1950)
 DESCRIPTION:Kurosawa\, 1950 · environ 88 min\n\nQuatre témoins racontent 
  un même crime de manière contradictoire. Le film a ouvert le cinéma jap
@@ -3267,11 +3287,11 @@ DESCRIPTION:Kurosawa\, 1950 · environ 88 min\n\nQuatre témoins racontent
  aussi : Alien.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-29-152-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270429T174300
-DTEND:20270429T194000
+UID:film-2027-05-01-152-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270501T174300
+DTEND:20270501T194000
 SUMMARY:🎬 Alien (Scott\, 1979)
 DESCRIPTION:Scott\, 1979 · environ 117 min\n\nUn équipage coincé avec un
  e créature dans un vaisseau. Ripley est l'une des premières grandes hér
@@ -3281,11 +3301,11 @@ DESCRIPTION:Scott\, 1979 · environ 117 min\n\nUn équipage coincé avec un
  : Rashōmon.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-04-30-92-1@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270430T160000
-DTEND:20270430T173300
+UID:film-2027-05-02-92-1@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270502T160000
+DTEND:20270502T173300
 SUMMARY:🎬 Le Guépard — partie 1/2 (Visconti\, 1963)
 DESCRIPTION:Visconti\, 1963 · partie 1/2 · environ 93 min\n\nSicile\, 186
  0 : le prince Salina (Burt Lancaster) regarde l'aristocratie céder la pla
@@ -3295,11 +3315,11 @@ DESCRIPTION:Visconti\, 1963 · partie 1/2 · environ 93 min\n\nSicile\, 186
  le lendemain.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-01-92-2@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270501T160000
-DTEND:20270501T173300
+UID:film-2027-05-03-92-2@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270503T160000
+DTEND:20270503T173300
 SUMMARY:🎬 Le Guépard — partie 2/2 (Visconti\, 1963)
 DESCRIPTION:Visconti\, 1963 · partie 2/2 · environ 93 min\n\nSicile\, 186
  0 : le prince Salina (Burt Lancaster) regarde l'aristocratie céder la pla
@@ -3308,11 +3328,11 @@ DESCRIPTION:Visconti\, 1963 · partie 2/2 · environ 93 min\n\nSicile\, 186
  1 (« Curieuse »).\n\nDeuxième partie\, la suite d'hier.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-02-53-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270502T160000
-DTEND:20270502T181300
+UID:film-2027-05-04-53-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270504T160000
+DTEND:20270504T181300
 SUMMARY:🎬 Les Chaussons rouges (Powell et Pressburger\, 1948)
 DESCRIPTION:Powell et Pressburger\, 1948 · environ 133 min\n\nUne danseuse
   doit choisir entre l'amour et son art. Un Technicolor flamboyant\, qui a 
@@ -3322,11 +3342,11 @@ DESCRIPTION:Powell et Pressburger\, 1948 · environ 133 min\n\nUne danseuse
  ras vu « Les Contes d'Hoffmann » il y a 72 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-03-51-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270503T160000
-DTEND:20270503T174000
+UID:film-2027-05-05-51-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270505T160000
+DTEND:20270505T174000
 SUMMARY:🎬 Black Narcissus (Powell et Pressburger\, 1947)
 DESCRIPTION:Powell et Pressburger\, 1947 · environ 100 min\n\nDes religieu
  ses anglaises installent un couvent dans un ancien palais de l'Himalaya\, 
@@ -3339,11 +3359,11 @@ DESCRIPTION:Powell et Pressburger\, 1947 · environ 100 min\n\nDes religieu
  n » il y a 73 jours.\n\nCe soir aussi : Bombshell.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-03-24-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270503T175500
-DTEND:20270503T193100
+UID:film-2027-05-05-24-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270505T175500
+DTEND:20270505T193100
 SUMMARY:🎬 Bombshell (Fleming\, 1933)
 DESCRIPTION:Fleming\, 1933 · environ 96 min\n\nJean Harlow en star pressur
  ée par Hollywood\, son studio et sa famille. Une comédie sur la célébr
@@ -3353,11 +3373,11 @@ DESCRIPTION:Fleming\, 1933 · environ 96 min\n\nJean Harlow en star pressur
  si : Black Narcissus.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-04-256-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270504T160000
-DTEND:20270504T181200
+UID:film-2027-05-06-256-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270506T160000
+DTEND:20270506T181200
 SUMMARY:🎬 Call Me by Your Name (Guadagnino\, 2017)
 DESCRIPTION:Guadagnino\, 2017 · environ 132 min\n\nUn été de 1983 dans l
  e nord de l'Italie : Elio\, 17 ans\, tombe amoureux d'Oliver\, le doctoran
@@ -3367,26 +3387,26 @@ DESCRIPTION:Guadagnino\, 2017 · environ 132 min\n\nUn été de 1983 dans l
  ts.\n\nTon classement : n° 103 (« Curieuse »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-05-25-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270505T160000
-DTEND:20270505T173100
+UID:film-2027-05-07-25-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270507T160000
+DTEND:20270507T173100
 SUMMARY:🎬 Design for Living (Lubitsch\, 1933)
 DESCRIPTION:Lubitsch\, 1933 · environ 91 min\n\nDeux amis et une femme qui
   refuse de choisir entre eux : une comédie où les conventions amoureuses
   explosent. Lubitsch\, d'après Noël Coward\, avec Miriam Hopkins\, juste
   avant l'application stricte du code Hays.\n\nTon classement : n° 104 («
   Curieuse »).\n\nMême cinéaste : tu auras vu « Haute pègre » il y a 
- 52 jours. Même cinéaste : tu auras vu « Ninotchka » il y a 110 jours.\
+ 52 jours. Même cinéaste : tu auras vu « Ninotchka » il y a 109 jours.\
  n\nCe soir aussi : Fric-Frac.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-05-35-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270505T174600
-DTEND:20270505T191600
+UID:film-2027-05-07-35-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270507T174600
+DTEND:20270507T191600
 SUMMARY:🎬 Fric-Frac (Lehmann\, 1939)
 DESCRIPTION:Lehmann\, 1939 · environ 90 min\n\nUne comédie de cambrioleur
  s avec Fernandel\, Michel Simon et Arletty. Léger\, bavard\, un peu canai
@@ -3394,11 +3414,11 @@ DESCRIPTION:Lehmann\, 1939 · environ 90 min\n\nUne comédie de cambrioleur
  euse »).\n\nCe soir aussi : Design for Living.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-06-36-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270506T160000
-DTEND:20270506T175000
+UID:film-2027-05-08-36-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270508T160000
+DTEND:20270508T175000
 SUMMARY:🎬 La Règle du jeu (Renoir\, 1939)
 DESCRIPTION:Renoir\, 1939 · environ 110 min\n\nUne satire d'une fête bour
  geoise où maîtres et domestiques jouent aux mêmes jeux d'amour. Elle a 
@@ -3408,11 +3428,11 @@ DESCRIPTION:Renoir\, 1939 · environ 110 min\n\nUne satire d'une fête bour
  aussi : Meshes of the Afternoon.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-06-42-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270506T180500
-DTEND:20270506T181900
+UID:film-2027-05-08-42-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270508T180500
+DTEND:20270508T181900
 SUMMARY:🎬 Meshes of the Afternoon (Deren\, 1943)
 DESCRIPTION:Deren\, 1943 · environ 14 min\n\n14 minutes de cauchemar domes
  tique tournées par Maya Deren\, pionnière du cinéma d'avant-garde. Un s
@@ -3422,11 +3442,11 @@ DESCRIPTION:Deren\, 1943 · environ 14 min\n\n14 minutes de cauchemar domes
  gle du jeu.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-07-38-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270507T160000
-DTEND:20270507T181000
+UID:film-2027-05-09-38-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270509T160000
+DTEND:20270509T181000
 SUMMARY:🎬 Rebecca (Hitchcock\, 1940)
 DESCRIPTION:Hitchcock\, 1940 · environ 130 min\n\nUne jeune femme sans nom
   épouse un veuf et vit dans l'ombre de sa première épouse. Mrs Danvers\
@@ -3436,11 +3456,11 @@ DESCRIPTION:Hitchcock\, 1940 · environ 130 min\n\nUne jeune femme sans nom
  te : tu auras vu « Fenêtre sur cour » il y a 48 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-08-45-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270508T160000
-DTEND:20270508T175000
+UID:film-2027-05-10-45-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270510T160000
+DTEND:20270510T175000
 SUMMARY:🎬 Leave Her to Heaven (Stahl\, 1945)
 DESCRIPTION:Stahl\, 1945 · environ 110 min\n\nUn des rares films noirs en 
  Technicolor : Gene Tierney en épouse magnifique et possessive dont l'amou
@@ -3449,11 +3469,11 @@ DESCRIPTION:Stahl\, 1945 · environ 110 min\n\nUn des rares films noirs en
  se »).\n\nCe soir aussi : L'Ange.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-08-166-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270508T180500
-DTEND:20270508T191500
+UID:film-2027-05-10-166-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270510T180500
+DTEND:20270510T191500
 SUMMARY:🎬 L'Ange (Bokanowski\, 1982)
 DESCRIPTION:Bokanowski\, 1982 · environ 70 min\n\nUn film expérimental de
   Patrick Bokanowski\, tourné en images retravaillées à la main\, sans d
@@ -3462,11 +3482,11 @@ DESCRIPTION:Bokanowski\, 1982 · environ 70 min\n\nUn film expérimental de
  e »).\n\nCe soir aussi : Leave Her to Heaven.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-09-165-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270509T160000
-DTEND:20270509T171000
+UID:film-2027-05-11-165-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270511T160000
+DTEND:20270511T171000
 SUMMARY:🎬 Chronopolis (Kamler\, 1982)
 DESCRIPTION:Kamler\, 1982 · environ 70 min\n\nUn film d'animation de Piotr
   Kamler où des créatures immortelles fabriquent le temps dans une ville 
@@ -3474,11 +3494,11 @@ DESCRIPTION:Kamler\, 1982 · environ 70 min\n\nUn film d'animation de Piotr
  7 (« Curieuse »).\n\nCe soir aussi : Algiers.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-09-33-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270509T172500
-DTEND:20270509T190000
+UID:film-2027-05-11-33-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270511T172500
+DTEND:20270511T190000
 SUMMARY:🎬 Algiers (Cromwell\, 1938)
 DESCRIPTION:Cromwell\, 1938 · environ 95 min\n\nSes débuts à Hollywood :
   Hedy Lamarr\, chargée de séduire Charles Boyer dans la Casbah d'Alger. 
@@ -3487,11 +3507,11 @@ DESCRIPTION:Cromwell\, 1938 · environ 95 min\n\nSes débuts à Hollywood :
  oir aussi : Chronopolis.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-10-179-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270510T160000
-DTEND:20270510T173000
+UID:film-2027-05-12-179-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270512T160000
+DTEND:20270512T173000
 SUMMARY:🎬 Aria (collectif\, 1987)
 DESCRIPTION:collectif\, 1987 · environ 90 min\n\nDix réalisateurs (dont G
  odard\, Jarman\, Altman\, Roeg\, Russell) filment chacun un air d'opéra 
@@ -3499,11 +3519,11 @@ DESCRIPTION:collectif\, 1987 · environ 90 min\n\nDix réalisateurs (dont G
  ent : n° 108 (« Curieuse »).\n\nCe soir aussi : When You're Strange.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-10-234-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270510T174500
-DTEND:20270510T191500
+UID:film-2027-05-12-234-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270512T174500
+DTEND:20270512T191500
 SUMMARY:🎞️ When You're Strange (DiCillo\, 2009)
 DESCRIPTION:DiCillo\, 2009 · environ 90 min\n\nUn documentaire sur les Doo
  rs\, raconté par Johnny Depp\, avec des images d'archives. Jim Morrison y
@@ -3512,11 +3532,11 @@ DESCRIPTION:DiCillo\, 2009 · environ 90 min\n\nUn documentaire sur les Doo
  ec une fiction le même soir.\n\nCe soir aussi : Aria.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-11-107-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270511T160000
-DTEND:20270511T174600
+UID:film-2027-05-13-107-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270513T160000
+DTEND:20270513T174600
 SUMMARY:🎬 Le Lauréat (Nichols\, 1967)
 DESCRIPTION:Nichols\, 1967 · environ 106 min\n\nUn jeune diplômé perdu s
  éduit une femme plus âgée puis tombe amoureux de sa fille. Les chansons
@@ -3526,11 +3546,11 @@ DESCRIPTION:Nichols\, 1967 · environ 106 min\n\nUn jeune diplômé perdu s
  ours.\n\nCe soir aussi : L'Heure du loup.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-11-117-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270511T180100
-DTEND:20270511T192900
+UID:film-2027-05-13-117-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270513T180100
+DTEND:20270513T192900
 SUMMARY:🎬 L'Heure du loup (Bergman\, 1968)
 DESCRIPTION:Bergman\, 1968 · environ 88 min\n\nUn peintre (Max von Sydow) 
  et sa femme (Liv Ullmann) sur une île isolée\, harcelés par des figures
@@ -3541,11 +3561,11 @@ DESCRIPTION:Bergman\, 1968 · environ 88 min\n\nUn peintre (Max von Sydow)
  éat.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-12-309-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270512T160000
-DTEND:20270512T175000
+UID:film-2027-05-14-309-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270514T160000
+DTEND:20270514T175000
 SUMMARY:🎬 American Graffiti (Lucas\, 1973)
 DESCRIPTION:Lucas\, 1973 · environ 110 min\n\nUne nuit de 1962 dans une pe
  tite ville californienne : des lycéens traînent en voiture\, entre derni
@@ -3557,11 +3577,11 @@ DESCRIPTION:Lucas\, 1973 · environ 110 min\n\nUne nuit de 1962 dans une pe
  i : Cómo ser mujer y no morir en el intento.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-12-310-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270512T180500
-DTEND:20270512T194500
+UID:film-2027-05-14-310-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270514T180500
+DTEND:20270514T194500
 SUMMARY:🎬 Cómo ser mujer y no morir en el intento (Ana Belén\, 1991)
 DESCRIPTION:Ana Belén\, 1991 · environ 100 min\n\nComédie espagnole\, la
   première réalisation d'Ana Belén\, d'après le best-seller de Carmen R
@@ -3573,11 +3593,11 @@ DESCRIPTION:Ana Belén\, 1991 · environ 100 min\n\nComédie espagnole\, la
  (« Curieuse »).\n\nCe soir aussi : American Graffiti.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-13-312-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270513T160000
-DTEND:20270513T180000
+UID:film-2027-05-15-312-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270515T160000
+DTEND:20270515T180000
 SUMMARY:🎬 Coward (Dhont\, 2026)
 DESCRIPTION:Dhont\, 2026 · environ 120 min\n\nDrame de guerre de Lukas Dho
  nt\, en compétition à Cannes en 2026\, où ses deux acteurs ont partagé
@@ -3590,11 +3610,11 @@ DESCRIPTION:Dhont\, 2026 · environ 120 min\n\nDrame de guerre de Lukas Dho
  se »).\n\nCe soir aussi : Bad Reputation.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-13-261-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270513T181500
-DTEND:20270513T194800
+UID:film-2027-05-15-261-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270515T181500
+DTEND:20270515T194800
 SUMMARY:🎞️ Bad Reputation (Kerslake\, 2018)
 DESCRIPTION:Kerslake\, 2018 · environ 93 min\n\nLe documentaire sur Joan J
  ett\, du groupe The Runaways à sa carrière solo : elle y raconte comment
@@ -3604,11 +3624,11 @@ DESCRIPTION:Kerslake\, 2018 · environ 93 min\n\nLe documentaire sur Joan J
  ward.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-14-124-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270514T160000
-DTEND:20270514T173100
+UID:film-2027-05-16-124-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270516T160000
+DTEND:20270516T173100
 SUMMARY:🎞️ Gimme Shelter (Maysles\, 1970)
 DESCRIPTION:Maysles\, 1970 · environ 91 min\n\nLes Rolling Stones au festi
  val d'Altamont en 1969\, où un homme est tué. Un document qui montre la 
@@ -3617,26 +3637,26 @@ DESCRIPTION:Maysles\, 1970 · environ 91 min\n\nLes Rolling Stones au festi
   jumelé avec une fiction le même soir.\n\nCe soir aussi : Casablanca.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-14-40-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270514T174600
-DTEND:20270514T192800
+UID:film-2027-05-16-40-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270516T174600
+DTEND:20270516T192800
 SUMMARY:🎬 Casablanca (Curtiz\, 1942)
 DESCRIPTION:Curtiz\, 1942 · environ 102 min\n\nUne histoire d'amour sur fo
  nd de Résistance\, avec Ingrid Bergman en Ilsa\, un personnage plein de n
  uances. Un film romantique qui a de la profondeur et de l'élégance. Il t
  e servira de repère pour le Hollywood classique.\n\nTon classement : n° 
  113 (« Neutre »).\n\nMême cinéaste : tu auras vu « Le Roman de Mildre
- d Pierce » il y a 120 jours. Même cinéaste : tu auras vu « Female » i
+ d Pierce » il y a 119 jours. Même cinéaste : tu auras vu « Female » i
  l y a 124 jours.\n\nCe soir aussi : Gimme Shelter.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-15-47-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270515T160000
-DTEND:20270515T175000
+UID:film-2027-05-17-47-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270517T160000
+DTEND:20270517T175000
 SUMMARY:🎬 Gilda (Vidor\, 1946)
 DESCRIPTION:Vidor\, 1946 · environ 110 min\n\nRita Hayworth en femme fatal
  e ambiguë\, dans un triangle amoureux sous tension. La scène du gant est
@@ -3646,11 +3666,11 @@ DESCRIPTION:Vidor\, 1946 · environ 110 min\n\nRita Hayworth en femme fatal
  aste : « Comrade X » dans 8 jours.\n\nCe soir aussi : Eraserhead.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-15-148-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270515T180500
-DTEND:20270515T193400
+UID:film-2027-05-17-148-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270517T180500
+DTEND:20270517T193400
 SUMMARY:🎬 Eraserhead (Lynch\, 1977)
 DESCRIPTION:Lynch\, 1977 · environ 89 min\n\nLynch : un homme élève un b
  ébé difforme dans un monde industriel angoissant. Cinq ans de tournage\,
@@ -3659,11 +3679,11 @@ DESCRIPTION:Lynch\, 1977 · environ 89 min\n\nLynch : un homme élève un b
  lephant Man »\, dans 1 jours.\n\nCe soir aussi : Gilda.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-16-159-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270516T160000
-DTEND:20270516T180400
+UID:film-2027-05-18-159-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270518T160000
+DTEND:20270518T180400
 SUMMARY:🎬 Elephant Man (Lynch\, 1980)
 DESCRIPTION:Lynch\, 1980 · environ 124 min\n\nLynch : l'histoire vraie de 
  Joseph Merrick\, un homme défiguré\, exposé comme un monstre. En noir e
@@ -3672,11 +3692,11 @@ DESCRIPTION:Lynch\, 1980 · environ 124 min\n\nLynch : l'histoire vraie de
   8. Le suivant\, « Twin Peaks: Fire Walk with Me »\, dans 11 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-17-247-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270517T160000
-DTEND:20270517T175800
+UID:film-2027-05-19-247-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270519T160000
+DTEND:20270519T175800
 SUMMARY:🎬 Carol (Haynes\, 2015)
 DESCRIPTION:Haynes\, 2015 · environ 118 min\n\nDeux femmes tombent amoureu
  ses dans l'Amérique des années 50\, d'après Patricia Highsmith. Cate Bl
@@ -3686,11 +3706,11 @@ DESCRIPTION:Haynes\, 2015 · environ 118 min\n\nDeux femmes tombent amoureu
  de la cerise.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-17-201-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270517T181300
-DTEND:20270517T194800
+UID:film-2027-05-19-201-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270519T181300
+DTEND:20270519T194800
 SUMMARY:🎬 Le Goût de la cerise (Kiarostami\, 1997)
 DESCRIPTION:Kiarostami\, 1997 · environ 95 min\n\nUn homme cherche quelqu'
  un pour l'enterrer. Palme d'Or 1997. Un film lent\, sur la vie et le choix
@@ -3698,11 +3718,11 @@ DESCRIPTION:Kiarostami\, 1997 · environ 95 min\n\nUn homme cherche quelqu'
   soir aussi : Carol.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-18-190-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270518T160000
-DTEND:20270518T173400
+UID:film-2027-05-20-190-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270520T160000
+DTEND:20270520T173400
 SUMMARY:🎬 Orlando (Potter\, 1992)
 DESCRIPTION:Potter\, 1992 · environ 94 min\n\nTilda Swinton traverse quatr
  e siècles en changeant de sexe\, d'après Virginia Woolf. Tu es en train 
@@ -3710,11 +3730,11 @@ DESCRIPTION:Potter\, 1992 · environ 94 min\n\nTilda Swinton traverse quatr
  on classement : n° 116 (« Neutre »).\n\nCe soir aussi : Get Out.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-18-257-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270518T174900
-DTEND:20270518T193300
+UID:film-2027-05-20-257-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270520T174900
+DTEND:20270520T193300
 SUMMARY:🎬 Get Out (Peele\, 2017)
 DESCRIPTION:Peele\, 2017 · environ 104 min\n\nUn jeune homme noir visite l
  a famille de sa copine blanche. Un film d'horreur qui parle de racisme ave
@@ -3722,11 +3742,11 @@ DESCRIPTION:Peele\, 2017 · environ 104 min\n\nUn jeune homme noir visite l
  ° 117 (« Neutre »).\n\nCe soir aussi : Orlando.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-19-122-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270519T160000
-DTEND:20270519T183000
+UID:film-2027-05-21-122-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270521T160000
+DTEND:20270521T183000
 SUMMARY:🎬 Sweet Charity (Fosse\, 1969)
 DESCRIPTION:Fosse\, 1969 · environ 150 min\n\nShirley MacLaine en hôtesse
   de danse new-yorkaise qui croit toujours à l'amour\, dans la première r
@@ -3735,11 +3755,11 @@ DESCRIPTION:Fosse\, 1969 · environ 150 min\n\nShirley MacLaine en hôtesse
  \nMême cinéaste : tu auras vu « Cabaret » il y a 78 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-20-39-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270520T160000
-DTEND:20270520T175900
+UID:film-2027-05-22-39-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270522T160000
+DTEND:20270522T175900
 SUMMARY:🎬 Citizen Kane (Welles\, 1941)
 DESCRIPTION:Welles\, 1941 · environ 119 min\n\nLe film qu'on cite comme le
   plus grand de l'histoire\, tourné par un Welles de 25 ans. Structure en 
@@ -3750,26 +3770,26 @@ DESCRIPTION:Welles\, 1941 · environ 119 min\n\nLe film qu'on cite comme le
  il y a 120 jours.\n\nCe soir aussi : Les Parapluies de Cherbourg.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-20-96-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270520T181400
-DTEND:20270520T194500
+UID:film-2027-05-22-96-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270522T181400
+DTEND:20270522T194500
 SUMMARY:🎬 Les Parapluies de Cherbourg (Demy\, 1964)
 DESCRIPTION:Demy\, 1964 · environ 91 min\n\nUn film entièrement chanté\,
   avec Catherine Deneuve et des couleurs pastel. C'est une histoire d'amour
   qui finit amèrement\, sans niaiserie. Un des films les plus aimés de la
   période.\n\nTon classement : n° 118 (« Neutre »).\n\nMême cinéaste 
  : tu auras vu « Peau d'âne » il y a 127 jours. Même cinéaste : tu aur
- as vu « Les Demoiselles de Rochefort » il y a 140 jours.\n\nCe soir auss
+ as vu « Les Demoiselles de Rochefort » il y a 142 jours.\n\nCe soir auss
  i : Citizen Kane.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-21-227-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270521T160000
-DTEND:20270521T180300
+UID:film-2027-05-23-227-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270523T160000
+DTEND:20270523T180300
 SUMMARY:🎬 Marie Antoinette (Coppola\, 2006)
 DESCRIPTION:Coppola\, 2006 · environ 123 min\n\nSofia Coppola filme la rei
  ne de France avec une bande-son punk et new wave. Kirsten Dunst en adolesc
@@ -3779,11 +3799,11 @@ DESCRIPTION:Coppola\, 2006 · environ 123 min\n\nSofia Coppola filme la rei
  : Mirages (Show People).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-21-8-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270521T181800
-DTEND:20270521T194100
+UID:film-2027-05-23-8-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270523T181800
+DTEND:20270523T194100
 SUMMARY:🎬 Mirages (Show People) (Vidor\, 1928)
 DESCRIPTION:Vidor\, 1928 · environ 83 min\n\nMarion Davies en débutante q
  ui devient vedette et se confronte aux artifices du star-system\, avec des
@@ -3794,11 +3814,11 @@ DESCRIPTION:Vidor\, 1928 · environ 83 min\n\nMarion Davies en débutante q
  lda » il y a 6 jours.\n\nCe soir aussi : Marie Antoinette.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-22-6-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270522T160000
-DTEND:20270522T182400
+UID:film-2027-05-24-6-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270524T160000
+DTEND:20270524T182400
 SUMMARY:🎬 Wings (Wellman\, 1927)
 DESCRIPTION:Wellman\, 1927 · environ 144 min\n\nUne superproduction muette
   sur deux pilotes de la Première Guerre mondiale\, premier film récompen
@@ -3808,11 +3828,11 @@ DESCRIPTION:Wellman\, 1927 · environ 144 min\n\nUne superproduction muette
  e cinéaste : « A Star Is Born » dans 30 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-23-30-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270523T160000
-DTEND:20270523T172900
+UID:film-2027-05-25-30-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270525T160000
+DTEND:20270525T172900
 SUMMARY:🎬 L'Atalante (Vigo\, 1934)
 DESCRIPTION:Vigo\, 1934 · environ 89 min\n\nUne jeune mariée (Dita Parlo)
   vit sur la péniche de son mari. L'unique long métrage de Vigo\, adoré 
@@ -3821,11 +3841,11 @@ DESCRIPTION:Vigo\, 1934 · environ 89 min\n\nUne jeune mariée (Dita Parlo)
  u « Zéro de conduite » il y a 49 jours.\n\nCe soir aussi : Comrade X.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-23-37-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270523T174400
-DTEND:20270523T191400
+UID:film-2027-05-25-37-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270525T174400
+DTEND:20270525T191400
 SUMMARY:🎬 Comrade X (Vidor\, 1940)
 DESCRIPTION:Vidor\, 1940 · environ 90 min\n\nClark Gable en journaliste am
  éricain à Moscou\, Hedy Lamarr en conductrice de tramway communiste : un
@@ -3836,11 +3856,11 @@ DESCRIPTION:Vidor\, 1940 · environ 90 min\n\nClark Gable en journaliste am
  e.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-24-49-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270524T160000
-DTEND:20270524T175400
+UID:film-2027-05-26-49-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270526T160000
+DTEND:20270526T175400
 SUMMARY:🎬 Le Grand Sommeil (Hawks\, 1946)
 DESCRIPTION:Hawks\, 1946 · environ 114 min\n\nBacall retrouve Bogart dans 
  une enquête tirée de Raymond Chandler\, si embrouillée que même l'équ
@@ -3851,11 +3871,11 @@ DESCRIPTION:Hawks\, 1946 · environ 114 min\n\nBacall retrouve Bogart dans
  » il y a 95 jours.\n\nCe soir aussi : The Strange Woman.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-24-50-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270524T180900
-DTEND:20270524T194900
+UID:film-2027-05-26-50-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270526T180900
+DTEND:20270526T194900
 SUMMARY:🎬 The Strange Woman (Ulmer\, 1946)
 DESCRIPTION:Ulmer\, 1946 · environ 100 min\n\nHedy Lamarr en femme manipul
  atrice qui avance de mari en mari dans le Maine du XIXe siècle. Un mélod
@@ -3864,11 +3884,11 @@ DESCRIPTION:Ulmer\, 1946 · environ 100 min\n\nHedy Lamarr en femme manipul
  and Sommeil.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-25-54-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270525T160000
-DTEND:20270525T174400
+UID:film-2027-05-27-54-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270527T160000
+DTEND:20270527T174400
 SUMMARY:🎬 Le Troisième Homme (Reed\, 1949)
 DESCRIPTION:Reed\, 1949 · environ 104 min\n\nVienne en ruines après la gu
  erre\, cadrages penchés\, musique à la cithare\, Welles en Harry Lime. U
@@ -3877,11 +3897,11 @@ DESCRIPTION:Reed\, 1949 · environ 104 min\n\nVienne en ruines après la gu
  r aussi : Sonate d'automne.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-25-151-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270525T175900
-DTEND:20270525T193200
+UID:film-2027-05-27-151-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270527T175900
+DTEND:20270527T193200
 SUMMARY:🎬 Sonate d'automne (Bergman\, 1978)
 DESCRIPTION:Bergman\, 1978 · environ 93 min\n\nIngrid Bergman\, pianiste c
  élèbre\, retrouve sa fille (Liv Ullmann) après des années. Un long fac
@@ -3891,11 +3911,11 @@ DESCRIPTION:Bergman\, 1978 · environ 93 min\n\nIngrid Bergman\, pianiste c
   il y a 56 jours.\n\nCe soir aussi : Le Troisième Homme.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-26-145-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270526T160000
-DTEND:20270526T173800
+UID:film-2027-05-28-145-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270528T160000
+DTEND:20270528T173800
 SUMMARY:🎬 Carrie (De Palma\, 1976)
 DESCRIPTION:De Palma\, 1976 · environ 98 min\n\nUne adolescente mal dans s
  a peau\, qui a des pouvoirs\, devant sa mère fanatique. Sissy Spacek y es
@@ -3904,11 +3924,11 @@ DESCRIPTION:De Palma\, 1976 · environ 98 min\n\nUne adolescente mal dans s
  de 1933.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-26-387-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270526T175300
-DTEND:20270526T193000
+UID:film-2027-05-28-387-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270528T175300
+DTEND:20270528T193000
 SUMMARY:🎬 Chercheuses d'or de 1933 (LeRoy\, 1933)
 DESCRIPTION:LeRoy\, 1933 · environ 97 min\n\nTrois danseuses de revue sans
   argent (Joan Blondell\, Ruby Keeler\, Aline MacMahon) montent un spectacl
@@ -3920,11 +3940,11 @@ DESCRIPTION:LeRoy\, 1933 · environ 97 min\n\nTrois danseuses de revue sans
  si : Carrie.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-27-119-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270527T160000
-DTEND:20270527T171800
+UID:film-2027-05-29-119-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270529T160000
+DTEND:20270529T171800
 SUMMARY:🎞️ Monterey Pop (Pennebaker\, 1968)
 DESCRIPTION:Pennebaker\, 1968 · environ 78 min\n\nLe festival de 1967 : Ja
  nis Joplin\, Otis Redding\, Jimi Hendrix qui brûle sa guitare. Un documen
@@ -3935,11 +3955,11 @@ DESCRIPTION:Pennebaker\, 1968 · environ 78 min\n\nLe festival de 1967 : Ja
  ssi : Twin Peaks: Fire Walk with Me.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-27-191-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270527T173300
-DTEND:20270527T194800
+UID:film-2027-05-29-191-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270529T173300
+DTEND:20270529T194800
 SUMMARY:🎬 Twin Peaks: Fire Walk with Me (Lynch\, 1992)
 DESCRIPTION:Lynch\, 1992 · environ 135 min\n\nLynch : la préquelle de Twi
  n Peaks\, centrée sur les derniers jours de Laura Palmer. Huée à Cannes
@@ -3948,11 +3968,11 @@ DESCRIPTION:Lynch\, 1992 · environ 135 min\n\nLynch : la préquelle de Twi
  r aussi : Monterey Pop.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-28-203-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270528T160000
-DTEND:20270528T175800
+UID:film-2027-05-30-203-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270530T160000
+DTEND:20270530T175800
 SUMMARY:🎬 Wilde (Gilbert\, 1997)
 DESCRIPTION:Gilbert\, 1997 · environ 118 min\n\nStephen Fry en Oscar Wilde
  \, de ses succès à sa condamnation pour homosexualité. Jude Law en Bosi
@@ -3960,11 +3980,11 @@ DESCRIPTION:Gilbert\, 1997 · environ 118 min\n\nStephen Fry en Oscar Wilde
  ° 125 (« Plus tard »).\n\nCe soir aussi : Lady Bird.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-28-258-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270528T181300
-DTEND:20270528T194700
+UID:film-2027-05-30-258-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270530T181300
+DTEND:20270530T194700
 SUMMARY:🎬 Lady Bird (Gerwig\, 2017)
 DESCRIPTION:Gerwig\, 2017 · environ 94 min\n\nUne adolescente de Sacrament
  o veut quitter sa ville et se dispute avec sa mère. Greta Gerwig y filme 
@@ -3972,11 +3992,11 @@ DESCRIPTION:Gerwig\, 2017 · environ 94 min\n\nUne adolescente de Sacrament
  Ton classement : n° 125 (« Plus tard »).\n\nCe soir aussi : Wilde.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-29-301-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270529T160000
-DTEND:20270529T174000
+UID:film-2027-05-31-301-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270531T160000
+DTEND:20270531T174000
 SUMMARY:🎬 The Face of Horror (Biller\, 2026)
 DESCRIPTION:Biller\, 2026 · environ 100 min (approximatif)\n\nLe nouveau f
  ilm d'Anna Biller\, présenté à Toronto en septembre 2026. Pas de date d
@@ -3985,11 +4005,11 @@ DESCRIPTION:Biller\, 2026 · environ 100 min (approximatif)\n\nLe nouveau f
  oir aussi : Persepolis.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-29-230-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270529T175500
-DTEND:20270529T193100
+UID:film-2027-05-31-230-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270531T175500
+DTEND:20270531T193100
 SUMMARY:🎬 Persepolis (Satrapi et Paronnaud\, 2007)
 DESCRIPTION:Satrapi et Paronnaud\, 2007 · environ 96 min\n\nMarjane grandi
  t à Téhéran pendant la révolution\, écoute du punk et du hard rock\, 
@@ -3998,11 +4018,11 @@ DESCRIPTION:Satrapi et Paronnaud\, 2007 · environ 96 min\n\nMarjane grandi
  t : n° 126 (« Plus tard »).\n\nCe soir aussi : The Face of Horror.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-30-76-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270530T160000
-DTEND:20270530T185400
+UID:film-2027-06-01-76-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270601T160000
+DTEND:20270601T185400
 SUMMARY:🎬 La Dolce Vita (Fellini\, 1960)
 DESCRIPTION:Fellini\, 1960 · environ 174 min\n\nUne semaine d'errance mond
  aine à Rome\, entre fêtes\, paparazzi et vide. Anita Ekberg dans la font
@@ -4011,11 +4031,11 @@ DESCRIPTION:Fellini\, 1960 · environ 174 min\n\nUne semaine d'errance mond
   127 (« Plus tard »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-05-31-222-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270531T160000
-DTEND:20270531T181100
+UID:film-2027-06-02-222-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270602T160000
+DTEND:20270602T181100
 SUMMARY:🎬 Memories of Murder (Bong\, 2003)
 DESCRIPTION:Bong\, 2003 · environ 131 min\n\nDes policiers de campagne cor
  éens traquent un tueur en série\, sans le trouver. Un film qui mêle hum
@@ -4023,11 +4043,11 @@ DESCRIPTION:Bong\, 2003 · environ 131 min\n\nDes policiers de campagne cor
   : n° 127 (« Plus tard »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-01-224-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270601T160000
-DTEND:20270601T181400
+UID:film-2027-06-03-224-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270603T160000
+DTEND:20270603T181400
 SUMMARY:🎬 Brokeback Mountain (Lee\, 2005)
 DESCRIPTION:Lee\, 2005 · environ 134 min\n\nDeux cow-boys s'aiment pendant
   vingt ans\, sans pouvoir le vivre. Un grand film d'amour impossible\, ave
@@ -4035,11 +4055,11 @@ DESCRIPTION:Lee\, 2005 · environ 134 min\n\nDeux cow-boys s'aiment pendant
  sement : n° 128 (« Plus tard »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-02-241-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270602T160000
-DTEND:20270602T180600
+UID:film-2027-06-04-241-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270604T160000
+DTEND:20270604T180600
 SUMMARY:🎬 Her (Jonze\, 2013)
 DESCRIPTION:Jonze\, 2013 · environ 126 min\n\nUn homme tombe amoureux de l
  'assistante vocale de son ordinateur. Un film tendre sur la solitude\, et 
@@ -4047,11 +4067,11 @@ DESCRIPTION:Jonze\, 2013 · environ 126 min\n\nUn homme tombe amoureux de l
  ement : n° 128 (« Plus tard »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-03-80-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270603T160000
-DTEND:20270603T174900
+UID:film-2027-06-05-80-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270605T160000
+DTEND:20270605T174900
 SUMMARY:🎬 Psychose (Hitchcock\, 1960)
 DESCRIPTION:Hitchcock\, 1960 · environ 109 min\n\nHitchcock tue son héro
  ïne au bout d'une demi-heure\, et rien n'est plus pareil. La scène de la
@@ -4062,11 +4082,11 @@ DESCRIPTION:Hitchcock\, 1960 · environ 109 min\n\nHitchcock tue son héro
  : Nosferatu.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-03-0-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270603T180400
-DTEND:20270603T193800
+UID:film-2027-06-05-0-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270605T180400
+DTEND:20270605T193800
 SUMMARY:🎬 Nosferatu (Murnau\, 1922)
 DESCRIPTION:Murnau\, 1922 · environ 94 min\n\nAdaptation non autorisée de
   Dracula : la veuve de Stoker a obtenu la destruction des copies\, par cha
@@ -4078,11 +4098,11 @@ DESCRIPTION:Murnau\, 1922 · environ 94 min\n\nAdaptation non autorisée de
  a 58 jours.\n\nCe soir aussi : Psychose.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-04-161-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270604T160000
-DTEND:20270604T182600
+UID:film-2027-06-06-161-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270606T160000
+DTEND:20270606T182600
 SUMMARY:🎬 Shining (Kubrick\, 1980)
 DESCRIPTION:Kubrick\, 1980 · environ 146 min\n\nUn gardien d'hôtel sombre
   dans la folie. Shelley Duvall y est remarquable. Un film d'horreur analys
@@ -4091,11 +4111,11 @@ DESCRIPTION:Kubrick\, 1980 · environ 146 min\n\nUn gardien d'hôtel sombre
  ste : tu auras vu « 2001\, l'Odyssée de l'espace » il y a 44 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-05-313-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270605T160000
-DTEND:20270605T181800
+UID:film-2027-06-07-313-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270607T160000
+DTEND:20270607T181800
 SUMMARY:🎬 Roméo et Juliette (Zeffirelli\, 1968)
 DESCRIPTION:Zeffirelli\, 1968 · environ 138 min\n\nL'adaptation de Shakesp
  eare de Franco Zeffirelli avec de vrais adolescents : Olivia Hussey (Julie
@@ -4105,11 +4125,11 @@ DESCRIPTION:Zeffirelli\, 1968 · environ 138 min\n\nL'adaptation de Shakesp
  costumes.\n\nTon classement : n° 130 (« Plus tard »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-06-149-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270606T160000
-DTEND:20270606T173800
+UID:film-2027-06-08-149-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270608T160000
+DTEND:20270608T173800
 SUMMARY:🎬 Suspiria (Argento\, 1977)
 DESCRIPTION:Argento\, 1977 · environ 98 min\n\nUne jeune danseuse découvr
  e que son école cache une secte de sorcières. Des couleurs saturées\, u
@@ -4118,11 +4138,11 @@ DESCRIPTION:Argento\, 1977 · environ 98 min\n\nUne jeune danseuse découvr
  and Lebowski.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-06-206-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270606T175300
-DTEND:20270606T195000
+UID:film-2027-06-08-206-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270608T175300
+DTEND:20270608T195000
 SUMMARY:🎬 Le Grand Lebowski (Coen\, 1998)
 DESCRIPTION:Coen\, 1998 · environ 117 min\n\nUn chômeur nommé « le Dude
   » est mêlé à une affaire absurde. Un film culte\, devenu religion. Un
@@ -4130,11 +4150,11 @@ DESCRIPTION:Coen\, 1998 · environ 117 min\n\nUn chômeur nommé « le Dude
  n jour »).\n\nCe soir aussi : Suspiria.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-07-293-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270607T160000
-DTEND:20270607T180600
+UID:film-2027-06-09-293-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270609T160000
+DTEND:20270609T180600
 SUMMARY:🎬 Hamnet (Zhao\, 2025)
 DESCRIPTION:Zhao\, 2025 · environ 126 min\n\nAgnès\, la femme de Shakespe
  are\, face au deuil de son fils. Jessie Buckley y est au centre. Un film s
@@ -4142,11 +4162,11 @@ DESCRIPTION:Zhao\, 2025 · environ 126 min\n\nAgnès\, la femme de Shakespe
  « Un jour »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-08-250-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270608T160000
-DTEND:20270608T182500
+UID:film-2027-06-10-250-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270610T160000
+DTEND:20270610T182500
 SUMMARY:🎬 Mademoiselle (Park Chan-wook\, 2016)
 DESCRIPTION:Park Chan-wook\, 2016 · environ 145 min\n\nUne servante et une
   héritière s'allient contre un escroc\, dans la Corée des années 30. U
@@ -4154,11 +4174,11 @@ DESCRIPTION:Park Chan-wook\, 2016 · environ 145 min\n\nUne servante et une
  d'émancipation à deux.\n\nTon classement : n° 132 (« Un jour »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-09-236-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270609T160000
-DTEND:20270609T181500
+UID:film-2027-06-11-236-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270611T160000
+DTEND:20270611T181500
 SUMMARY:🎬 Melancholia (von Trier\, 2011)
 DESCRIPTION:von Trier\, 2011 · environ 135 min\n\nUne planète fonce vers 
  la Terre\, et la dépression de Justine (Kirsten Dunst) devient lucidité.
@@ -4166,11 +4186,11 @@ DESCRIPTION:von Trier\, 2011 · environ 135 min\n\nUne planète fonce vers
  ont une merveille.\n\nTon classement : n° 133 (« Un jour »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-10-223-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270610T160000
-DTEND:20270610T174800
+UID:film-2027-06-12-223-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270612T160000
+DTEND:20270612T174800
 SUMMARY:🎬 Eternal Sunshine of the Spotless Mind (Gondry\, 2004)
 DESCRIPTION:Gondry\, 2004 · environ 108 min\n\nUn homme efface le souvenir
   de sa compagne\, et regrette en plein processus. Kate Winslet y est géni
@@ -4178,11 +4198,11 @@ DESCRIPTION:Gondry\, 2004 · environ 108 min\n\nUn homme efface le souvenir
   n° 133 (« Un jour »).\n\nCe soir aussi : La Haine.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-10-199-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270610T180300
-DTEND:20270610T194100
+UID:film-2027-06-12-199-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270612T180300
+DTEND:20270612T194100
 SUMMARY:🎬 La Haine (Kassovitz\, 1995)
 DESCRIPTION:Kassovitz\, 1995 · environ 98 min\n\n24 heures dans une banlie
  ue\, après une bavure policière. Un noir et blanc nerveux\, des dialogue
@@ -4190,11 +4210,11 @@ DESCRIPTION:Kassovitz\, 1995 · environ 98 min\n\n24 heures dans une banlie
   Un jour »).\n\nCe soir aussi : Eternal Sunshine of the Spotless Mind.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-11-210-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270611T160000
-DTEND:20270611T183900
+UID:film-2027-06-13-210-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270613T160000
+DTEND:20270613T183900
 SUMMARY:🎬 Eyes Wide Shut (Kubrick\, 1999)
 DESCRIPTION:Kubrick\, 1999 · environ 159 min\n\nUn médecin plonge dans un
  e nuit de fantasmes à New York. Le dernier film de Kubrick\, avec Cruise 
@@ -4204,11 +4224,11 @@ DESCRIPTION:Kubrick\, 1999 · environ 159 min\n\nUn médecin plonge dans un
  'espace » il y a 51 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-12-172-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270612T160000
-DTEND:20270612T182500
+UID:film-2027-06-14-172-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270614T160000
+DTEND:20270614T182500
 SUMMARY:🎬 Paris\, Texas (Wenders\, 1984)
 DESCRIPTION:Wenders\, 1984 · environ 145 min\n\nUn homme qui a tout perdu 
  revient chez lui après des années d'errance. Nastassja Kinski\, la guita
@@ -4216,11 +4236,11 @@ DESCRIPTION:Wenders\, 1984 · environ 145 min\n\nUn homme qui a tout perdu
  élancolique.\n\nTon classement : n° 134 (« Un jour »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-13-294-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270613T160000
-DTEND:20270613T174500
+UID:film-2027-06-15-294-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270615T160000
+DTEND:20270615T174500
 SUMMARY:🎬 Nouvelle Vague (Linklater\, 2025)
 DESCRIPTION:Linklater\, 2025 · environ 105 min\n\nUn film récent qui raco
  nte le tournage d'À bout de souffle\, avec une reconstitution amusante de
@@ -4230,11 +4250,11 @@ DESCRIPTION:Linklater\, 2025 · environ 105 min\n\nUn film récent qui raco
  u « Before Sunrise » il y a 106 jours.\n\nCe soir aussi : Freaks.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-13-20-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270613T180000
-DTEND:20270613T190400
+UID:film-2027-06-15-20-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270615T180000
+DTEND:20270615T190400
 SUMMARY:🎬 Freaks (Browning\, 1932)
 DESCRIPTION:Browning\, 1932 · environ 64 min\n\nTourné avec de vrais arti
  stes de cirque\, il a été si mal reçu qu'il a brisé la carrière de Br
@@ -4243,11 +4263,11 @@ DESCRIPTION:Browning\, 1932 · environ 64 min\n\nTourné avec de vrais arti
  envie »).\n\nCe soir aussi : Nouvelle Vague.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-14-288-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270614T160000
-DTEND:20270614T181900
+UID:film-2027-06-16-288-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270616T160000
+DTEND:20270616T181900
 SUMMARY:🎬 Anora (Baker\, 2024)
 DESCRIPTION:Baker\, 2024 · environ 139 min\n\nUne strip-teaseuse de Brookl
  yn épouse le fils d'un oligarque russe. Palme d'Or 2024. Un film drôle\,
@@ -4255,11 +4275,11 @@ DESCRIPTION:Baker\, 2024 · environ 139 min\n\nUne strip-teaseuse de Brookl
  er.\n\nTon classement : n° 136 (« Peu envie »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-15-194-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270615T160000
-DTEND:20270615T180100
+UID:film-2027-06-17-194-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270617T160000
+DTEND:20270617T180100
 SUMMARY:🎬 La Leçon de piano (Campion\, 1993)
 DESCRIPTION:Campion\, 1993 · environ 121 min\n\nUne femme muette se bat po
  ur son piano et pour sa vie. Jane Campion devient la première femme à re
@@ -4267,11 +4287,11 @@ DESCRIPTION:Campion\, 1993 · environ 121 min\n\nUne femme muette se bat po
  n\nTon classement : n° 137 (« Peu envie »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-16-214-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270616T160000
-DTEND:20270616T173800
+UID:film-2027-06-18-214-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270618T160000
+DTEND:20270618T173800
 SUMMARY:🎬 In the Mood for Love (Wong Kar-wai\, 2000)
 DESCRIPTION:Wong Kar-wai\, 2000 · environ 98 min\n\nDeux voisins découvre
  nt que leurs conjoints ont une liaison. Maggie Cheung en robe qipao\, des 
@@ -4280,11 +4300,11 @@ DESCRIPTION:Wong Kar-wai\, 2000 · environ 98 min\n\nDeux voisins découvre
  \n\nCe soir aussi : Moonlight.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-16-251-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270616T175300
-DTEND:20270616T194400
+UID:film-2027-06-18-251-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270618T175300
+DTEND:20270618T194400
 SUMMARY:🎬 Moonlight (Jenkins\, 2016)
 DESCRIPTION:Jenkins\, 2016 · environ 111 min\n\nTrois âges de la vie d'un
   garçon noir qui découvre son identité. Oscar du meilleur film. Un film
@@ -4292,11 +4312,11 @@ DESCRIPTION:Jenkins\, 2016 · environ 111 min\n\nTrois âges de la vie d'un
  e soir aussi : In the Mood for Love.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-17-246-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270617T160000
-DTEND:20270617T181900
+UID:film-2027-06-19-246-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270619T160000
+DTEND:20270619T181900
 SUMMARY:🎬 Mommy (Dolan\, 2014)
 DESCRIPTION:Dolan\, 2014 · environ 139 min\n\nUne mère et son fils hypera
  ctif\, dans un film tourné au format carré. Xavier Dolan y mêle énergi
@@ -4304,11 +4324,11 @@ DESCRIPTION:Dolan\, 2014 · environ 139 min\n\nUne mère et son fils hypera
  nTon classement : n° 138 (« Peu envie »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-18-277-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270618T160000
-DTEND:20270618T174800
+UID:film-2027-06-20-277-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270620T160000
+DTEND:20270620T174800
 SUMMARY:🎬 Titane (Ducournau\, 2021)
 DESCRIPTION:Ducournau\, 2021 · environ 108 min\n\nUne jeune femme et un po
  mpier qui cherche son fils. Palme d'Or 2021\, la deuxième remise à une f
@@ -4316,11 +4336,11 @@ DESCRIPTION:Ducournau\, 2021 · environ 108 min\n\nUne jeune femme et un po
  39 (« Peu envie »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-19-341-1@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270619T160000
-DTEND:20270619T184500
+UID:film-2027-06-21-341-1@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270621T160000
+DTEND:20270621T184500
 SUMMARY:🎬 Napoléon — partie 1/2 (Gance\, 1927)
 DESCRIPTION:Gance\, 1927 · partie 1/2 · environ 165 min\n\nLe jeune Bonap
  arte\, d'abord à l'école\, puis en Corse\, puis à la Révolution. Gance
@@ -4331,11 +4351,11 @@ DESCRIPTION:Gance\, 1927 · partie 1/2 · environ 165 min\n\nLe jeune Bonap
  demain.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-20-341-2@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270620T160000
-DTEND:20270620T184500
+UID:film-2027-06-22-341-2@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270622T160000
+DTEND:20270622T184500
 SUMMARY:🎬 Napoléon — partie 2/2 (Gance\, 1927)
 DESCRIPTION:Gance\, 1927 · partie 2/2 · environ 165 min\n\nLe jeune Bonap
  arte\, d'abord à l'école\, puis en Corse\, puis à la Révolution. Gance
@@ -4345,11 +4365,11 @@ DESCRIPTION:Gance\, 1927 · partie 2/2 · environ 165 min\n\nLe jeune Bonap
  n\nFilm muet.\n\nDeuxième partie\, la suite d'hier.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-21-32-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270621T160000
-DTEND:20270621T175100
+UID:film-2027-06-23-32-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270623T160000
+DTEND:20270623T175100
 SUMMARY:🎬 A Star Is Born (Wellman\, 1937)
 DESCRIPTION:Wellman\, 1937 · environ 111 min\n\nUne jeune actrice monte ta
  ndis que la star qui l'a découverte s'effondre. Le revers du mythe hollyw
@@ -4358,11 +4378,11 @@ DESCRIPTION:Wellman\, 1937 · environ 111 min\n\nUne jeune actrice monte ta
  Wings » il y a 30 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-22-213-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270622T160000
-DTEND:20270622T180200
+UID:film-2027-06-24-213-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270624T160000
+DTEND:20270624T180200
 SUMMARY:🎬 Almost Famous (Crowe\, 2000)
 DESCRIPTION:Crowe\, 2000 · environ 122 min\n\nUn adolescent de 15 ans suit
   un groupe de rock en tournée pour Rolling Stone\, en 1973. Penny Lane\, 
@@ -4370,11 +4390,11 @@ DESCRIPTION:Crowe\, 2000 · environ 122 min\n\nUn adolescent de 15 ans suit
  s groupies.\n\nTon classement : n° 140 (« Tout au fond »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-23-281-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270623T160000
-DTEND:20270623T181900
+UID:film-2027-06-25-281-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270625T160000
+DTEND:20270625T181900
 SUMMARY:🎬 Everything Everywhere All at Once (Daniels\, 2022)
 DESCRIPTION:Daniels\, 2022 · environ 139 min\n\nUne propriétaire de laver
  ie traverse les univers parallèles. Michelle Yeoh y est géniale. Un film
@@ -4382,11 +4402,11 @@ DESCRIPTION:Daniels\, 2022 · environ 139 min\n\nUne propriétaire de laver
  t : n° 141 (« Tout au fond »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-24-292-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270624T160000
-DTEND:20270624T182900
+UID:film-2027-06-26-292-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270626T160000
+DTEND:20270626T182900
 SUMMARY:🎬 Frankenstein (del Toro\, 2025)
 DESCRIPTION:del Toro\, 2025 · environ 149 min\n\nDel Toro revisite le roma
  n de Mary Shelley\, avec Jacob Elordi en créature. Un film gothique et te
@@ -4395,11 +4415,11 @@ DESCRIPTION:del Toro\, 2025 · environ 149 min\n\nDel Toro revisite le roma
  il y a 71 jours.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-25-286-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270625T160000
-DTEND:20270625T182100
+UID:film-2027-06-27-286-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270627T160000
+DTEND:20270627T182100
 SUMMARY:🎬 Pauvres créatures (Lanthimos\, 2023)
 DESCRIPTION:Lanthimos\, 2023 · environ 141 min\n\nBella Baxter\, ressuscit
  ée par un savant\, découvre le monde et refuse toute règle. Emma Stone 
@@ -4407,11 +4427,11 @@ DESCRIPTION:Lanthimos\, 2023 · environ 141 min\n\nBella Baxter\, ressuscit
  ment : n° 142 (« Tout au fond »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-26-270-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270626T160000
-DTEND:20270626T182800
+UID:film-2027-06-28-270-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270628T160000
+DTEND:20270628T182800
 SUMMARY:🎬 Midsommar (Aster\, 2019)
 DESCRIPTION:Aster\, 2019 · environ 148 min\n\nUne jeune femme en deuil sui
  t son petit ami dans une fête en Suède. Florence Pugh y porte tout le fi
@@ -4419,11 +4439,11 @@ DESCRIPTION:Aster\, 2019 · environ 148 min\n\nUne jeune femme en deuil sui
  lassement : n° 142 (« Tout au fond »).
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-27-237-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270627T160000
-DTEND:20270627T174000
+UID:film-2027-06-29-237-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270629T160000
+DTEND:20270629T174000
 SUMMARY:🎬 The Artist (Hazanavicius\, 2011)
 DESCRIPTION:Hazanavicius\, 2011 · environ 100 min\n\nUne fiction contempor
  aine en noir et blanc\, presque muette\, sur le passage au parlant. À voi
@@ -4432,11 +4452,11 @@ DESCRIPTION:Hazanavicius\, 2011 · environ 100 min\n\nUne fiction contempor
  ut au fond »).\n\nCe soir aussi : Sid and Nancy.
 END:VEVENT
 BEGIN:VEVENT
-UID:film-2027-06-27-178-0@films
-DTSTAMP:20261230T190209Z
-SEQUENCE:29977622
-DTSTART:20270627T175500
-DTEND:20270627T194700
+UID:film-2027-06-29-178-0@films
+DTSTAMP:20261230T211831Z
+SEQUENCE:29977758
+DTSTART:20270629T175500
+DTEND:20270629T194700
 SUMMARY:🎬 Sid and Nancy (Cox\, 1986)
 DESCRIPTION:Cox\, 1986 · environ 112 min\n\nL'histoire de Sid Vicious et N
  ancy Spungen\, entre amour et autodestruction. Gary Oldman y est impressio
