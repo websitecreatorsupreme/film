@@ -713,9 +713,15 @@ function icsSig(){
   return sigCache.s;
 }
 const icsDone=()=>{try{return localStorage.getItem('ics-exported')||''}catch(e){return ''}};
-function wrapCal(evs,calName){
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Programme cinema//site//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+(calName||'Programme cinéma')].concat(evs.map(e=>e.text),['END:VCALENDAR']).join('\r\n')+'\r\n';
+function wrapCal(evs,calName,feed){
+  const head=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Programme cinema//site//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+(calName||'Programme cinéma')];
+  if(feed)head.push('REFRESH-INTERVAL;VALUE=DURATION:PT1H','X-PUBLISHED-TTL:PT1H');
+  return head.concat(evs.map(e=>e.text),['END:VCALENDAR']).join('\r\n')+'\r\n';
 }
+/* calendrier auquel l'iPhone / le Mac s'abonne : fichier « programme.ics » du site, remis à jour à chaque « Publier » */
+const FEED_NAME='films';
+const feedIcs=()=>wrapCal(buildEvents(),FEED_NAME,true);
+window.__progFeed=feedIcs;
 async function saveFile(name,text,msgEl){
   let dl=null;
   try{dl=await claude.use('downloads')}catch(e){}
@@ -1652,11 +1658,17 @@ function renderExport(){
   const seen=allEntries().filter(x=>x.it.seen).length;
   const out=h('div',{id:'p-exout'});
   root.append(h('h3',{style:'margin-top:0'},'Exporter le calendrier'),
+    MPA?h('div',{class:'p-panel',style:'margin-bottom:10px'},
+      h('div',null,'S’abonner (iPhone, Mac) : plus rien à importer'),
+      h('div',{class:'p-mute',style:'margin-top:6px'},'Le calendrier « '+FEED_NAME+' » apparaît tout seul et se met à jour à chaque « Publier ». Il est en lecture seule. Supprime d’abord l’ancien calendrier « films » pour éviter les doublons.'),
+      h('div',{class:'p-row',style:'margin-top:10px'},
+        h('button',{type:'button',class:'primary',onclick:()=>{location.href=FEED_WEBCAL}},'S’abonner au calendrier'),
+        h('button',{type:'button',onclick:async()=>{try{await navigator.clipboard.writeText(FEED_WEBCAL);out.textContent='Lien copié.'}catch(e){out.textContent=FEED_WEBCAL}}},'Copier le lien'))):null,
     h('div',{class:'p-panel'},
       h('div',null,evs.length+' séances, dont '+seen+' déjà vues : elles restent toutes dans le fichier.'),
       h('div',{class:'p-mute',style:'margin-top:6px'},'Pour importer sans doublons : dans Calendrier, supprime d’abord l’ancien calendrier « films », puis ouvre ce fichier. N’importe jamais deux versions ensemble.'),
       h('div',{class:'p-row',style:'margin-top:10px'},
-        h('button',{type:'button',class:'primary',onclick:async()=>{const ok=await saveFile('programme-cinema.ics',wrapCal(buildEvents()),out);markExported(ok)}},'Télécharger tout le programme (.ics)'),
+        h('button',{type:'button',class:MPA?'':'primary',onclick:async()=>{const ok=await saveFile('programme-cinema.ics',wrapCal(buildEvents()),out);markExported(ok)}},'Télécharger tout le programme (.ics)'),
         canShareFile()?h('button',{type:'button',onclick:async()=>{
           const f=new File([wrapCal(buildEvents())],'programme-cinema.ics',{type:'text/calendar'});
           try{await navigator.share({files:[f],title:'Programme cinéma'});out.textContent='';markExported(true)}
@@ -1728,7 +1740,10 @@ const ghTok=()=>{try{return localStorage.getItem('gh-token')||''}catch(e){return
 const ghNum=k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}};
 const ghSet=(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,String(v))}catch(e){}};
 const ghDirty=()=>{try{return localStorage.getItem('sync-dirty')==='1'}catch(e){return false}};
-const ghUrl='https://api.github.com/repos/'+GH.repo+'/contents/'+GH.file;
+const ghUrlOf=f=>'https://api.github.com/repos/'+GH.repo+'/contents/'+f;
+const ghUrl=ghUrlOf(GH.file);
+const GH_FEED='programme.ics',FEED_URL='https://websitecreatorsupreme.github.io/film/'+GH_FEED;
+const FEED_WEBCAL=FEED_URL.replace(/^https:/,'webcal:');
 const ghHead=(extra)=>{const t=ghTok();return Object.assign({Accept:'application/vnd.github+json'},t?{Authorization:'Bearer '+t}:{},extra||{})};
 async function ghGet(){
   const r=await fetch(ghUrl+'?ref='+GH.branch+'&t='+Date.now(),{cache:'no-store',headers:ghHead()});
@@ -1757,6 +1772,17 @@ async function ghPublish(){
   if(r.status===409||r.status===422)throw new Error('409');
   if(!r.ok)throw new Error('http '+r.status);
   ghSet('sync-pulled',snap.at);ghSet('sync-dirty',0);ghRemoteAt=snap.at;
+  // calendrier d'abonnement : si cette étape échoue, le planning est quand même publié
+  snap.feedOk=false;
+  try{
+    let sha;
+    const g=await fetch(ghUrlOf(GH_FEED)+'?ref='+GH.branch+'&t='+Date.now(),{cache:'no-store',headers:ghHead()});
+    if(g.ok){const j=await g.json();sha=j.sha}
+    const body=btoa(unescape(encodeURIComponent(feedIcs())));
+    const r2=await fetch(ghUrlOf(GH_FEED),{method:'PUT',headers:ghHead({'Content-Type':'application/json'}),
+      body:JSON.stringify({message:'Calendrier d’abonnement mis à jour depuis l’appli',content:body,sha:sha||undefined,branch:GH.branch})});
+    if(r2.ok){snap.feedOk=true;try{localStorage.setItem('ics-exported',icsSig())}catch(e){}}
+  }catch(e){}
   return snap;
 }
 async function ghApply(d,msg){
@@ -1830,7 +1856,7 @@ function openPublish(){
     const busy=b=>{wrap.querySelectorAll('button').forEach(x=>x.disabled=b)};
     wrap.append(h('div',{class:'p-panel'},
       stat,
-      h('div',{class:'p-mute',style:'margin-top:8px'},'Publier envoie ton planning et ton classement au site. Tes autres appareils les récupèrent à leur prochaine ouverture, tant qu’ils n’ont pas de modifications non publiées.'),
+      h('div',{class:'p-mute',style:'margin-top:8px'},'Publier envoie ton planning et ton classement au site, et met à jour le calendrier auquel ton iPhone est abonné. Tes autres appareils récupèrent les données à leur prochaine ouverture, tant qu’ils n’ont pas de modifications non publiées.'),
       h('div',{class:'p-row',style:'margin-top:12px'},
         h('button',{type:'button',class:'primary',onclick:async()=>{
           busy(true);msg.textContent='Publication…';
@@ -1840,11 +1866,11 @@ function openPublish(){
             if(pull&&cur.data&&cur.data.at>pull){
               msg.textContent='';
               msg.append(h('div',null,'Un autre appareil a publié une version plus récente ('+new Date(cur.data.at).toLocaleString('fr-FR')+'). La publier d’ici l’écrase.'),
-                h('div',{class:'p-row',style:'margin-top:8px'},h('button',{type:'button',class:'primary',onclick:async()=>{busy(true);msg.textContent='Publication…';try{await ghPublish();msg.textContent='C’est publié.';draw()}catch(e){msg.textContent=ghErr(e);busy(false)}}},'Publier quand même'),
+                h('div',{class:'p-row',style:'margin-top:8px'},h('button',{type:'button',class:'primary',onclick:async()=>{busy(true);msg.textContent='Publication…';try{const sn=await ghPublish();msg.textContent='C’est publié.'+(sn.feedOk?'':' Le calendrier d’abonnement n’a pas pu être mis à jour.');draw()}catch(e){msg.textContent=ghErr(e);busy(false)}}},'Publier quand même'),
                   h('button',{type:'button',onclick:()=>draw()},'Annuler')));
               busy(false);return;
             }
-            await ghPublish();msg.textContent='C’est publié. Tes autres appareils le récupèrent à leur prochaine ouverture.';
+            const sn=await ghPublish();msg.textContent='C’est publié. Tes autres appareils le récupèrent à leur prochaine ouverture.'+(sn.feedOk?' Le calendrier d’abonnement est à jour.':' Le calendrier d’abonnement n’a pas pu être mis à jour.');if(sn.feedOk&&currentPage()==='programmation'&&tab==='cal')render();
             refresh();busy(false);
           }catch(e){msg.textContent=ghErr(e);busy(false)}
         }},'Publier mes données'),

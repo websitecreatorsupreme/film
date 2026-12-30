@@ -23,3 +23,8 @@ Le site garde les données de chaque appareil dans son navigateur. Pour les part
 - Il faut un jeton GitHub (fine-grained, uniquement le dépôt `film`, permission *Contents : Read and write*), collé une fois par appareil. Il reste dans le navigateur (`localStorage`, clé `gh-token`) : **jamais dans le dépôt ni dans les sauvegardes**.
 - À l'ouverture, un appareil déjà synchronisé et sans modification non publiée récupère automatiquement la version publiée si elle est plus récente. Un appareil avec des modifications non publiées n'est jamais écrasé sans confirmation.
 - « Récupérer la version publiée » marche sans jeton.
+
+## Abonnement au calendrier (iPhone / Mac)
+
+`programme.ics` est le calendrier « films » auquel l'iPhone s'abonne (`webcal://websitecreatorsupreme.github.io/film/programme.ics`).
+Le bouton « Publier » de l'appli le met à jour en même temps que `seed.json` ; `python3 tools/make_feed.py` le régénère depuis `seed.json`.
