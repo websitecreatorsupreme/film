@@ -8,7 +8,7 @@ s=s.replace('<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable','<scr
 s=s.replace('<meta name="viewport"','<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Ciné">\n<meta name="theme-color" content="#000000">\n<link rel="apple-touch-icon" href="icon.png">\n<link rel="icon" href="icon.png">\n<meta name="viewport"',1)
 v=datetime.datetime.now().strftime('%Y%m%d%H%M')
 s=re.sub(r'(src|href)="(catalog|programme|shim|theme)\.(js|css)"',r'\1="\2.\3?v='+v+'"',s)
-for slug in ['programmation','catalogue','tierlist']:
+for slug in ['programmation','catalogue','tierlist','top']:
     t=s.replace('<body>','<body data-page="%s">'%slug,1)
     t=re.sub(r'(src|href)="((?:catalog|programme|shim|theme)\.(?:js|css)\?v=\d+|icon\.png)"',r'\1="../\2"',t)
     os.makedirs(F+slug,exist_ok=True)

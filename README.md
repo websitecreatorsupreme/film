@@ -28,3 +28,7 @@ Le site garde les données de chaque appareil dans son navigateur. Pour les part
 
 `programme.ics` est le calendrier « films » auquel l'iPhone s'abonne (`webcal://websitecreatorsupreme.github.io/film/programme.ics`).
 Le bouton « Publier » de l'appli le met à jour en même temps que `seed.json` ; `python3 tools/make_feed.py` le régénère depuis `seed.json`.
+
+## Page TOP
+
+`top/` : mes 10 films préférés (document `top/state`, `{ids:[10 identifiants ou null]}`). Il est inclus dans les sauvegardes et dans `seed.json` (clé `top`), donc publié par « Publier ».

@@ -383,3 +383,28 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 .p-popcol button:hover{background:rgba(255,255,255,.08);color:#fff}
 .p-popcol button.on{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
 .p-poprow{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+
+/* ---------- TOP : 10 emplacements, réorganisables ---------- */
+.p-top{padding-top:14px}
+.p-tophead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+#p-body .p-tophead h2{margin:0}
+.p-toplist{position:relative;display:flex;flex-direction:column;gap:8px}
+.p-slot{position:relative;display:flex;align-items:center;gap:14px;height:88px;box-sizing:border-box;padding:0 8px 0 14px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;transition:transform .16s ease,background .15s,border-color .15s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.p-slot:hover,.p-slot:focus-visible{background:rgba(255,255,255,.05);outline:none}
+.p-slot:not(.full){border-style:dashed}
+.p-slot:not(.full):hover,.p-slot:not(.full):focus-visible{border-color:rgba(255,255,255,.35)}
+.p-rk{flex:none;width:34px;text-align:center;font-family:var(--display);font-size:26px;line-height:1;color:var(--mute)}
+.p-slot.full .p-rk{color:#fff}
+.p-tempty{color:var(--mute);font-size:15px}
+.p-tpost{flex:none;width:45px}
+.p-tpost .p-poster{border-radius:3px;cursor:inherit}
+.p-tpost .p-ph{font-size:7px;padding:2px;gap:0}
+.p-tpost .p-ph span{display:none}
+.p-tinfo{flex:1;min-width:0}
+.p-tt{font-size:16.5px;font-weight:500;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p-tm{margin-top:3px;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-grab{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:56px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--mute);cursor:grab;touch-action:none;-webkit-touch-callout:none}
+.p-grab:hover,.p-grab:focus-visible{background:transparent;color:#fff;outline:none}
+.p-slot.drag{z-index:5;transition:none;background:#111;border-color:rgba(255,255,255,.4);box-shadow:0 12px 32px rgba(0,0,0,.65);cursor:grabbing}
+.p-slot.drag .p-grab{cursor:grabbing;color:#fff}
+body.p-dragging,body.p-dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}

@@ -66,6 +66,7 @@ const mf={era:'',cour:'',dir:'',act:''};
 const filt={cour:'',dir:'',act:'',moods:new Set(),tier:'',era:'',dur:'',kind:'',st:'all',q:'',sort:'rank'};
 window.__filt=filt;
 const afilt={cour:'',dir:'',act:'',moods:new Set(),tier:'',era:'',dur:'',kind:'',st:'free',q:'',sort:'rank'};
+const tfilt={cour:'',dir:'',act:'',moods:new Set(),tier:'',era:'',dur:'',kind:'',st:'seen',q:'',sort:'rank'};   // modale de l'onglet TOP
 const dirty=new Set(); let saveTimer=null, saving=false, statusTxt='';
 const body=()=>$('#p-body');
 
@@ -1471,7 +1472,7 @@ function sel(name,opts,val,on){
 }
 function activeCount(F){
   let n=F.moods.size;['tier','era','dur','cour','dir','act','kind'].forEach(k=>{if(F[k]!=='')n++});
-  if(F!==afilt&&F!==lfilt&&F.st!=='all')n++;
+  if(F!==afilt&&F!==lfilt&&F!==tfilt&&F.st!=='all')n++;
   return n;
 }
 /* liste déroulante avec recherche : noms présents dans les films sélectionnés */
@@ -1689,7 +1690,7 @@ function backupData(){
   const tl=window.__tlState?window.__tlState():null;
   const months=[...new Set(Object.keys(plan).map(d=>d.slice(0,7)))].sort();
   const planning={};months.forEach(mk=>{planning[mk]=monthDoc(mk)});
-  return {kind:'cine-backup',v:1,at:Date.now(),tierlist:tl?{tiers:tl.tiers.map(a=>a.join(',')),n:tl.n}:null,planning,posters};
+  return {kind:'cine-backup',v:1,at:Date.now(),tierlist:tl?{tiers:tl.tiers.map(a=>a.join(',')),n:tl.n}:null,top:{ids:topIds.slice()},planning,posters};
 }
 function backupPanel(out){
   const msg=h('div',{class:'p-mute',style:'margin-top:8px'});
@@ -1724,6 +1725,7 @@ async function restoreBackup(d,msg){
     for(const mk of Object.keys(d.planning))await db.doc('planning/'+mk).set(d.planning[mk]);
     for(const mk of old)if(!d.planning[mk])await db.doc('planning/'+mk).set({nights:{},v:1});
     if(d.tierlist)await db.doc('tierlist/state').set({tiers:d.tierlist.tiers,n:d.tierlist.n,at:Date.now()});
+    if(d.top&&Array.isArray(d.top.ids))await db.doc('top/state').set({ids:topClean(d.top.ids),at:Date.now()});
     try{if(d.posters&&Object.keys(d.posters).length)localStorage.setItem('posters-v1',JSON.stringify(Object.assign({},posters,d.posters)))}catch(e){}
     try{localStorage.removeItem('tierlist-v1');localStorage.removeItem('planning-v1')}catch(e){}
     msg.textContent='C’est restauré. Rechargement…';
@@ -1892,6 +1894,7 @@ function render(){
   if(failed){root.append(h('div',{class:'p-panel p-warn'},'Le planning n’a pas pu être chargé. Recharge la page pour réessayer.'));return}
   if(!loaded){root.append(h('div',{class:'p-mute'},'Chargement du planning…'));return}
   if(tab==='catalog'){root.append(renderCatalog());renderList()}
+  else if(tab==='top')root.append(renderTop());
   else root.append(renderCal());
   if(tab==='cal'&&lastTab!=='cal')calScroll();
   else if(tab!=='catalog')root.scrollTop=sc;
@@ -1951,10 +1954,13 @@ async function start(){
     db=await claude.use('db');
   }catch(e){db=null}
   setTimeout(ghAutoPull,1500);
+  if(db)topLoad().then(()=>{if(currentPage()==='top'&&loaded)render()});
   try{posters=Object.assign(JSON.parse(localStorage.getItem('posters-v1')||'{}'),posters)}catch(e){}
   if(!db){
     clearTimeout(t);
     try{const l=JSON.parse(localStorage.getItem('planning-v1')||'null');if(l){plan=l;planVer++}}catch(e){}
+    try{topIds=topClean(JSON.parse(localStorage.getItem('top-v1')||'null'))}catch(e){}
+    topLoaded=true;
     loaded=Object.keys(plan).length>0;failed=!loaded;status('Base indisponible');render();return;
   }
   let first=true;
@@ -1969,8 +1975,159 @@ async function start(){
   },err=>{clearTimeout(t);if(!loaded){failed=true;render()}});
 }
 
-/* ---------- pages : programmation, catalogue, tierlist ---------- */
-const PAGES=[['programmation','Séances','cal'],['catalogue','Catalogue','catalog'],['tierlist','Tierlist',null]];
+/* ---------- onglet « TOP » : mes 10 films préférés ---------- */
+const TOP_N=10;
+let topIds=Array(TOP_N).fill(null), topLoaded=false;
+function topClean(a){
+  const r=Array(TOP_N).fill(null);
+  (Array.isArray(a)?a:[]).slice(0,TOP_N).forEach((v,i)=>{if(v!=null&&byId.has(+v)&&!r.includes(+v))r[i]=+v});
+  return r;
+}
+async function topLoad(){
+  try{const s=await db.doc('top/state').get();if(s&&s.exists){const d=s.data();topIds=topClean(d&&d.ids)}}catch(e){}
+  topLoaded=true;
+}
+function topSave(){
+  try{localStorage.setItem('top-v1',JSON.stringify(topIds))}catch(e){}
+  if(!db)return;
+  Promise.resolve().then(()=>db.doc('top/state').set({ids:topIds.slice(),at:Date.now()})).catch(()=>toast('Le TOP n’a pas pu être enregistré.'));
+}
+function topMove(i,t){
+  if(t<0||t>=TOP_N||t===i)return;
+  const [v]=topIds.splice(i,1);topIds.splice(t,0,v);
+  topSave();render();
+}
+function topText(){
+  const L=['Mon TOP 10'];
+  topIds.forEach((id,i)=>{const f=id!=null?byId.get(id):null;L.push((i+1)+'. '+(f?f[1]+' ('+f[2]+', '+f[3]+')':'—'))});
+  return L.join('\n');
+}
+async function topCopy(){
+  const t=topText();let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+  if(!ok){
+    try{const ta=h('textarea',{style:'position:fixed;top:0;left:0;opacity:0'});ta.value=t;document.body.append(ta);ta.focus();ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
+  }
+  toast(ok?'Le classement a bien été copié dans le presse-papier':'La copie n’a pas fonctionné sur cet appareil.');
+}
+const GRAB_SVG='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="7" cy="4.5" r="1.6"/><circle cx="13" cy="4.5" r="1.6"/><circle cx="7" cy="10" r="1.6"/><circle cx="13" cy="10" r="1.6"/><circle cx="7" cy="15.5" r="1.6"/><circle cx="13" cy="15.5" r="1.6"/></svg>';
+function topSlot(i,id,list){
+  const f=id!=null?byId.get(id):null;
+  const el=h('div',{class:'p-slot'+(f?' full':''),'data-i':i,tabindex:0,role:'button','aria-label':'Choisir le film n° '+(i+1),
+    onclick:e=>{if(e.target.closest('.p-grab'))return;openTopDlg(i)},
+    onkeydown:e=>{if(e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTopDlg(i)}}});
+  el.append(h('span',{class:'p-rk'},String(i+1)));
+  if(!f){el.append(h('span',{class:'p-tempty'},'Choisir un film'));return el}
+  const g=h('button',{type:'button',class:'p-grab','aria-label':'Déplacer « '+f[1]+' » (flèches haut et bas)',title:'Glisser pour réordonner',
+    onpointerdown:e=>topDrag(e,i,list,g),
+    onkeydown:e=>{
+      if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+        e.preventDefault();e.stopPropagation();
+        const t=i+(e.key==='ArrowUp'?-1:1);
+        if(t<0||t>=TOP_N)return;
+        topMove(i,t);
+        setTimeout(()=>{const n=document.querySelector('.p-slot[data-i="'+t+'"] .p-grab');if(n)n.focus()},0);
+      }else if(e.key==='Enter'||e.key===' ')e.stopPropagation();
+    }});
+  g.innerHTML=GRAB_SVG;
+  el.append(h('div',{class:'p-tpost'},posterEl(f,false)),
+    h('div',{class:'p-tinfo'},h('div',{class:'p-tt'},f[1]),h('div',{class:'p-tm'},f[2]+' · '+f[3])),g);
+  return el;
+}
+/* glisser-déposer : la ligne suit le doigt, les autres s'écartent ; au relâchement l'ordre est enregistré */
+function topDrag(e,i,list,handle){
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  e.preventDefault();e.stopPropagation();
+  const slots=[...list.children],el=slots[i],sc=body();
+  const H=slots.length>1?slots[1].offsetTop-slots[0].offsetTop:96;
+  const startY=e.clientY,startScroll=sc.scrollTop;
+  let lastY=startY,t=i,raf=0;
+  el.classList.add('drag');document.body.classList.add('p-dragging');
+  try{handle.setPointerCapture(e.pointerId)}catch(err){}
+  const apply=()=>{
+    const dy=lastY-startY+(sc.scrollTop-startScroll);
+    const d=Math.max(-i*H,Math.min((slots.length-1-i)*H,dy));
+    el.style.transform='translateY('+d+'px)';
+    t=Math.max(0,Math.min(slots.length-1,Math.round(i+d/H)));
+    slots.forEach((s,k)=>{
+      if(k===i)return;
+      let sh=0;if(i<t&&k>i&&k<=t)sh=-H;else if(i>t&&k<i&&k>=t)sh=H;
+      s.style.transform=sh?'translateY('+sh+'px)':'';
+    });
+    slots.forEach((s,k)=>{const r=s.querySelector('.p-rk');if(r)r.textContent=String((k===i?t:(i<t&&k>i&&k<=t)?k-1:(i>t&&k<i&&k>=t)?k+1:k)+1)});   // numéros mis à jour en direct
+  };
+  const loop=()=>{
+    const r=sc.getBoundingClientRect();
+    if(lastY<r.top+56)sc.scrollTop-=10;else if(lastY>r.bottom-56)sc.scrollTop+=10;
+    apply();raf=requestAnimationFrame(loop);
+  };
+  const move=ev=>{lastY=ev.clientY};
+  const end=ev=>{
+    cancelAnimationFrame(raf);
+    window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);
+    document.body.classList.remove('p-dragging');
+    const go=ev.type!=='pointercancel'&&t!==i;
+    slots.forEach((s,k)=>{s.style.transform='';s.classList.remove('drag');const r=s.querySelector('.p-rk');if(r)r.textContent=String(k+1)});
+    if(go)topMove(i,t);
+  };
+  window.addEventListener('pointermove',move);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+  raf=requestAnimationFrame(loop);
+}
+function renderTop(){
+  const root=h('div',{class:'p-top'});
+  const list=h('div',{class:'p-toplist'});
+  topIds.forEach((id,i)=>list.append(topSlot(i,id,list)));
+  root.append(h('div',{class:'p-tophead'},h('h2',null,'Mon TOP 10'),h('button',{type:'button',class:'p-copy',onclick:topCopy},'Copier')),list);
+  return root;
+}
+/* modale de choix : la même que « Ajouter un film », mais un seul film, et seuls les films vus au départ */
+function openTopDlg(slot){
+  if(!loaded||!topLoaded){toast('Les données sont encore en chargement…');return}
+  const {dlg,box}=dlgBox(true);
+  box.classList.add('add');
+  Object.assign(tfilt,{cour:'',dir:'',act:'',tier:'',era:'',dur:'',kind:'',st:'seen',q:'',sort:'rank'});tfilt.moods.clear();
+  const list=h('div',{class:'p-addgrid'});
+  const cnt=h('span',{class:'p-mute'});
+  const fb=h('button',{type:'button'},'Filtrer');
+  const q=h('input',{type:'search',placeholder:'Rechercher','aria-label':'Rechercher',oninput:e=>{tfilt.q=e.target.value;clearTimeout(q._t);q._t=setTimeout(draw,150)}});
+  const lbl=()=>{const n=activeCount(tfilt);fb.textContent=n?'Filtrer ('+n+')':'Filtrer'};
+  function draw(){
+    list.textContent='';
+    const L=visibleFilms(tfilt).filter(f=>!topIds.includes(f[0]));
+    const fr=document.createDocumentFragment();
+    L.forEach(f=>{
+      fr.append(h('div',{class:'p-mini',tabindex:0,role:'button',onclick:()=>pick(f[0]),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(f[0])}}},
+        h('div',{class:'p-pw'},posterEl(f,false)),
+        h('div',{class:'tt'},f[1]),h('div',{class:'mm'},f[3]+' · '+(f[8]?fmtDur(f[8]):'?'))));
+    });
+    list.append(fr);
+    cnt.textContent=L.length+' film'+(L.length>1?'s':'');
+    if(!L.length)list.append(h('div',{class:'p-mute',style:'grid-column:1/-1'},
+      tfilt.st==='seen'&&!activeCount(tfilt)&&!tfilt.q.trim()?'Aucun film vu à choisir pour l’instant. Active « Afficher les films non vus » pour piocher dans tout le catalogue.':'Aucun film avec ces filtres.'));
+    lbl();
+  }
+  function pick(id){
+    topIds[slot]=id;
+    topSave();dlg.classList.remove('on');render();
+  }
+  const fbox=h('div',{class:'p-fbox hide'},filterControls(tfilt,draw,true));
+  const sw=h('input',{type:'checkbox',id:'p-sw-top',onchange:e=>{tfilt.st=e.target.checked?'all':'seen';draw()}});
+  const swl=h('label',{class:'p-switch',for:'p-sw-top'},sw,h('span',{class:'p-track'}),h('span',{class:'p-swt'},'Afficher les films non vus'));
+  fb.onclick=()=>fbox.classList.toggle('hide');
+  box.append(
+    h('h3',{style:'margin:0'},'Choisir le film n° '+(slot+1)),
+    h('div',{class:'p-row p-bar'},q,fb),
+    h('div',{class:'p-row'},cnt,h('span',{class:'p-sp'}),swl),
+    fbox,
+    list,
+    topIds[slot]!=null?h('div',{class:'p-row p-foot'},
+      h('button',{type:'button',onclick:()=>{topIds[slot]=null;topSave();dlg.classList.remove('on');render()}},'Retirer de mon TOP'),h('span',{class:'p-sp'})):null);
+  dlg.classList.add('on');
+  draw();
+}
+
+/* ---------- pages : programmation, catalogue, tierlist, top ---------- */
+const PAGES=[['programmation','Séances','cal'],['catalogue','Catalogue','catalog'],['tierlist','Tierlist',null],['top','TOP','top']];
 const MPA=!!(document.body&&document.body.dataset.page);   // site : une adresse par page ; artefact : #ancre
 function currentPage(){
   const s=MPA?document.body.dataset.page:(location.hash||'').replace('#','');

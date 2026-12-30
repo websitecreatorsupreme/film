@@ -14,6 +14,7 @@
       const d=await r.json();if(!d||d.kind!=='cine-backup')return;
       Object.keys(d.planning||{}).forEach(k=>{store['planning/'+k]=d.planning[k]});
       if(d.tierlist)store['tierlist/state']={tiers:d.tierlist.tiers,n:d.tierlist.n,at:Date.now()};
+      if(d.top&&Array.isArray(d.top.ids))store['top/state']={ids:d.top.ids,at:Date.now()};
       if(d.posters&&!localStorage.getItem('posters-v1'))localStorage.setItem('posters-v1',JSON.stringify(d.posters));
       persist();
       try{localStorage.setItem('sync-pulled',String(d.at||Date.now()));localStorage.setItem('sync-dirty','0')}catch(e){}
@@ -29,7 +30,7 @@
         const sig=x=>{if(x&&typeof x==='object'){const y=Object.assign({},x);delete y.at;return JSON.stringify(y)}return JSON.stringify(x)};
         const changed=sig(store[path])!==sig(d);
         store[path]=copy(d);persist();
-        if(changed&&(/^planning\//.test(path)||(/^tierlist\//.test(path)&&Date.now()-t0>5000))){try{localStorage.setItem('sync-dirty','1')}catch(e){}}
+        if(changed&&(/^planning\//.test(path)||/^top\//.test(path)||(/^tierlist\//.test(path)&&Date.now()-t0>5000))){try{localStorage.setItem('sync-dirty','1')}catch(e){}}
         subs.slice().forEach(f=>f())},
       onSnapshot(next){const f=()=>next(mk(path));subs.push(f);f();return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}}}},
     collection(c){
