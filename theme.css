@@ -372,8 +372,10 @@ a.p-tmdb{margin-left:auto;white-space:nowrap}
 }
 /* bouton Publier : pastille si modifications non publiées ; barre d'actions plus compacte */
 .p-calact{flex-wrap:wrap;justify-content:flex-end}
-.p-calact button{padding:6px 10px}
+.p-calact{gap:6px}
+.p-calact button{padding:6px 8px;font-size:13px}
 .p-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-left:6px;vertical-align:middle}
+button.primary .p-dot{background:#000}
 
 
 /* liste déroulante de l'horaire */
