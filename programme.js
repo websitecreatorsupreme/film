@@ -75,19 +75,37 @@ function readTierState(){
   let s=null;
   try{if(window.__tlState)s=window.__tlState()}catch(e){}
   if(!s||!s.tiers||!s.tiers.some(a=>(Array.isArray(a)?a.length:String(a).length)>0)){
-    try{const l=JSON.parse(localStorage.getItem('tierlist-v1')||'null');if(l&&l.tiers)s=l}catch(e){}
+    try{const l=JSON.parse(localStorage.getItem('tierlist-dir-v1')||'null');if(l&&l.tiers)s=l}catch(e){}
   }
   return s;
+}
+let oldTier=null;   // ancienne tierlist (par films), gardée telle quelle dans les sauvegardes
+window.__filmSeen=id=>{try{return !!filmState(id).seen}catch(e){return false}};
+async function tlLoad(){
+  try{
+    const o=await db.doc('tierlist/state').get();if(o.exists){const d=o.data();if(d&&d.tiers)oldTier={tiers:d.tiers,n:d.n}}
+    const n=await db.doc('tierlist/dir').get();
+    if(n.exists){
+      const d=n.data();let l=null;try{l=JSON.parse(localStorage.getItem('tierlist-dir-v1')||'null')}catch(e){}
+      if(d&&d.tiers&&(!l||(d.at||0)>(l.at||0)))localStorage.setItem('tierlist-dir-v1',JSON.stringify({tiers:d.tiers.map(a=>String(a).split(',').filter(Boolean)),at:d.at||0,n:d.n}));
+    }
+  }catch(e){}
 }
 let planVer=0;   // incrémenté à chaque changement du planning ou du classement (sert au cache de icsSig)
 function computeRanks(){
   planVer++;
   const s=readTierState();const m=new Map();
   if(!s||!s.tiers){ranks=m;return}
-  let pos=0;
+  /* classement par réalisateurs : les films se suivent dans l'ordre des rangs, puis des réalisateurs, puis de leur liste */
+  const dk=new Map(DIRS.map(d=>[d.k,d]));
+  let pos=0,rk=0;const seenD=new Set();
   s.tiers.forEach((a,ti)=>{
-    const arr=Array.isArray(a)?a:String(a).split(',').filter(Boolean).map(Number);
-    arr.forEach(id=>{if(byId.has(id)&&!m.has(id)){pos++;m.set(id,{pos,rank:Math.ceil(pos/2),tier:ti})}});
+    const arr=Array.isArray(a)?a:String(a).split(',').filter(Boolean);
+    arr.forEach(k=>{
+      const d=dk.get(k);if(!d||seenD.has(k))return;
+      seenD.add(k);rk++;
+      d.f.forEach(id=>{if(byId.has(id)&&!m.has(id)){pos++;m.set(id,{pos,rank:rk,tier:ti,dir:d.n,dk:k})}});
+    });
   });
   ranks=m;
 }
@@ -582,7 +600,7 @@ async function openSync(){
     if(!loaded){toast('Le planning n’est pas disponible pour le moment.');return}
   }
   computeRanks();
-  if(ranks.size<30){toast('Ton classement n’est pas encore chargé. Réessaie dans un instant.');return}
+  if(ranks.size<1){toast('Classe d’abord quelques réalisateurs dans la Tierlist (ou réessaie dans un instant si elle est en cours de chargement).');return}
   const s=computeSync('rank');
   const {dlg,box}=dlgBox();
   box.append=(...k)=>Element.prototype.append.apply(box,k.filter(x=>x!=null&&x!==false));
@@ -590,11 +608,11 @@ async function openSync(){
   const names=ids=>ids.slice(0,6).map(id=>'« '+byId.get(id)[1]+' »').join(', ')+(ids.length>6?' …':'');
   const lockedN=Object.keys(plan).filter(d=>d>=s.start&&plan[d].items.some(isLocked)).length;
   box.append(h('h3',null,'Synchroniser avec le calendrier'),
-    h('div',{class:'p-mute'},'Le programme à venir est reconstruit à partir de ton classement : plus un film est haut, plus il passe tôt.'),
+    h('div',{class:'p-mute'},'Le programme à venir est reconstruit à partir de ton classement des réalisateurs : plus un réalisateur est haut, plus tôt passent ses films (dans l’ordre de sa liste). Les films des réalisateurs non classés sont retirés du calendrier, pas du catalogue.'),
     h('div',null,
       h('div',null,s.films.length+' films, répartis sur '+s.nights.length+' soirées, du '+dayLabel(s.dates[0]||s.start,true)+(last?' au '+dayLabel(last,true):'')+'.'),
-      s.added.length?h('div',{class:'p-mute',style:'margin-top:6px'},s.added.length+' film'+(s.added.length>1?'s':'')+' classé'+(s.added.length>1?'s':'')+' pas encore au calendrier : '+names(s.added)+'.'):h('div',{class:'p-mute',style:'margin-top:6px'},'Aucun nouveau film classé à ajouter.'),
-      s.dropped.length?h('div',{class:'p-warn p-panel',style:'margin-top:8px'},s.dropped.length+' film'+(s.dropped.length>1?'s':'')+' du calendrier ne sont plus classés et seront retiré'+(s.dropped.length>1?'s':'')+' : '+names(s.dropped)+'.'):null),
+      s.added.length?h('div',{class:'p-mute',style:'margin-top:6px'},s.added.length+' film'+(s.added.length>1?'s':'')+' classé'+(s.added.length>1?'s':'')+' pas encore au calendrier : '+names(s.added)+'.'):h('div',{class:'p-mute',style:'margin-top:6px'},'Aucun nouveau film à ajouter.'),
+      s.dropped.length?h('div',{class:'p-warn p-panel',style:'margin-top:8px'},s.dropped.length+' film'+(s.dropped.length>1?'s':'')+' du calendrier ne sont pas dans un réalisateur classé et seront retiré'+(s.dropped.length>1?'s':'')+' : '+names(s.dropped)+'.'):null),
     h('div',{class:'p-mute'},'Ne bougent pas : les films vus, les soirées passées, ce soir, les séances programmées à la main ou verrouillées'+(lockedN?' ('+lockedN+' soirée'+(lockedN>1?'s':'')+' à venir)':'')+'. Les règles habituelles s’appliquent : un documentaire avec une fiction, les films longs en deux soirs, les films les plus exigeants espacés.'),
     h('div',{class:'p-mute'},'Tu pourras annuler juste après.'),
     h('div',{class:'p-row'},h('span',{class:'p-sp'}),
@@ -635,7 +653,7 @@ function describe(x,entries){
   L.push(part?`${cr} · partie ${part}/2 · environ ${d} min`:`${cr} · environ ${d} min${f[8]?'':' (approximatif)'}`);
   if(f[7])L.push(f[7]);
   const r=ranks.get(f[0]);
-  if(r)L.push(`Ton classement : n° ${r.rank} (« ${TIER_NAMES[r.tier]} »).`);
+  if(r)L.push(`Réalisateur n° ${r.rank} de ton classement : ${r.dir} (« ${TIER_NAMES[r.tier]} »).`);
   const sil=isSilent(f);
   if(sil){
     const mixed=x.night.length===2&&x.night.some(y=>!y.it.raw&&!isSilent(byId.get(y.it.f)))&&x.night.some(y=>!y.it.raw&&isSilent(byId.get(y.it.f)));
@@ -780,7 +798,7 @@ function filmTags(f){
   if(st.seen)t.push(h('span',{class:'p-tag seen'},'Vu'));
   else if(st.partlySeen)t.push(h('span',{class:'p-tag seen'},'Commencé'));
   if(st.scheduled)t.push(h('span',{class:'p-tag sch'},'Prévu '+dayLabel(st.scheduled)));
-  t.push(h('span',{class:'p-tag'},r?('n° '+r.rank+' · '+TIER_NAMES[r.tier]):'non classé'));
+  t.push(h('span',{class:'p-tag'},r?(r.dir+' · '+TIER_NAMES[r.tier]):'non classé'));
   if(isSilent(f))t.push(h('span',{class:'p-tag'},'muet'));
   return t;
 }
@@ -1690,7 +1708,7 @@ function backupData(){
   const tl=window.__tlState?window.__tlState():null;
   const months=[...new Set(Object.keys(plan).map(d=>d.slice(0,7)))].sort();
   const planning={};months.forEach(mk=>{planning[mk]=monthDoc(mk)});
-  return {kind:'cine-backup',v:1,at:Date.now(),tierlist:tl?{tiers:tl.tiers.map(a=>a.join(',')),n:tl.n}:null,top:{ids:topIds.slice()},planning,posters};
+  return {kind:'cine-backup',v:2,at:Date.now(),tierlistDir:tl?{tiers:tl.tiers.map(a=>a.join(',')),n:tl.n}:null,tierlist:oldTier,top:{ids:topIds.slice()},planning,posters};
 }
 function backupPanel(out){
   const msg=h('div',{class:'p-mute',style:'margin-top:8px'});
@@ -1700,7 +1718,7 @@ function backupPanel(out){
     if(!d||d.kind!=='cine-backup'||!d.planning){msg.textContent='Ce fichier n’est pas une sauvegarde reconnue.';return}
     const nm=Object.keys(d.planning).length;
     msg.textContent='';
-    msg.append(h('div',null,'Sauvegarde du '+new Date(d.at).toLocaleString('fr-FR')+' : '+(d.tierlist?'classement + ':'')+nm+' mois de planning. Elle remplacera ce qui est enregistré ici.'),
+    msg.append(h('div',null,'Sauvegarde du '+new Date(d.at).toLocaleString('fr-FR')+' : '+((d.tierlistDir||d.tierlist)?'classement + ':'')+nm+' mois de planning. Elle remplacera ce qui est enregistré ici.'),
       h('button',{type:'button',class:'primary',style:'margin-top:6px',onclick:()=>restoreBackup(d,msg)},'Remplacer mes données par cette sauvegarde'));
   }});
   return h('div',null,h('h3',{style:'margin:0 0 12px'},'Sauvegarde de mes données'),
@@ -1725,9 +1743,10 @@ async function restoreBackup(d,msg){
     for(const mk of Object.keys(d.planning))await db.doc('planning/'+mk).set(d.planning[mk]);
     for(const mk of old)if(!d.planning[mk])await db.doc('planning/'+mk).set({nights:{},v:1});
     if(d.tierlist)await db.doc('tierlist/state').set({tiers:d.tierlist.tiers,n:d.tierlist.n,at:Date.now()});
+    if(d.tierlistDir)await db.doc('tierlist/dir').set({tiers:d.tierlistDir.tiers,n:d.tierlistDir.n,at:Date.now()});
     if(d.top&&Array.isArray(d.top.ids))await db.doc('top/state').set({ids:topClean(d.top.ids),at:Date.now()});
     try{if(d.posters&&Object.keys(d.posters).length)localStorage.setItem('posters-v1',JSON.stringify(Object.assign({},posters,d.posters)))}catch(e){}
-    try{localStorage.removeItem('tierlist-v1');localStorage.removeItem('planning-v1')}catch(e){}
+    try{localStorage.removeItem('tierlist-v1');localStorage.removeItem('tierlist-dir-v1');localStorage.removeItem('planning-v1')}catch(e){}
     msg.textContent='C’est restauré. Rechargement…';
     setTimeout(()=>location.reload(),600);
   }catch(e){msg.textContent='La restauration a échoué : '+(e&&e.message||e)}
@@ -1906,7 +1925,9 @@ function render(){
 function markChipsSeen(){
   const s={};
   Object.values(plan).forEach(n=>n.items.forEach(it=>{if(it.f==null)return;const e=s[it.f]||(s[it.f]={any:0,all:1});e.any=1;if(!it.seen)e.all=0}));
-  document.querySelectorAll('.chip[data-id]').forEach(c=>{const e=s[c.dataset.id];c.classList.toggle('seen',!!(e&&e.any&&e.all))});
+  document.querySelectorAll('.chip[data-id]').forEach(c=>{
+    if(c.classList.contains('dir')){const d=DIRS.find(x=>x.k===c.dataset.id);c.classList.toggle('seen',!!(d&&d.f.length&&d.f.every(id=>filmState(id).seen)));return}
+    const e=s[c.dataset.id];c.classList.toggle('seen',!!(e&&e.any&&e.all))});
 }
 function buildShell(){
   const p=$('#prog');
@@ -1955,6 +1976,7 @@ async function start(){
   }catch(e){db=null}
   setTimeout(ghAutoPull,1500);
   if(db)topLoad().then(()=>{if(currentPage()==='top'&&loaded)render()});
+  if(db)tlLoad().then(()=>{computeRanks();if(currentPage()!=='tierlist'&&loaded)render()});
   try{posters=Object.assign(JSON.parse(localStorage.getItem('posters-v1')||'{}'),posters)}catch(e){}
   if(!db){
     clearTimeout(t);

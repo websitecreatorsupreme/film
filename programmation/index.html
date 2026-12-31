@@ -9,7 +9,7 @@
 <link rel="icon" href="../icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tierlist et programme cinéma</title>
-<link rel="stylesheet" href="../programme.css?v=202612302344">
+<link rel="stylesheet" href="../programme.css?v=202612311517">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -52,9 +52,8 @@ button.primary{background:var(--accent);color:#241a05;border-color:var(--accent)
 <nav id="nav" aria-label="Pages"></nav>
 <header>
   <div class="top">
-    <div class="meta"><span>Classés <b id="done">0</b> / <b id="total">0</b></span><span id="save" hidden></span>
-      <button id="hidesn" type="button">Masquer les films vus</button>
-      <button id="sync" type="button" title="Reconstruit le programme à venir à partir de ton classement">Synchroniser avec le calendrier</button>
+    <div class="meta"><span>Réalisateurs classés <b id="done">0</b> / <b id="total">0</b></span><span id="save" hidden></span>
+      <button id="sync" type="button" title="Reconstruit le programme à venir à partir de ton classement des réalisateurs">Synchroniser avec le calendrier</button>
       <button id="exp" class="primary" type="button">Voir mon classement</button></div>
   </div>
   <div id="bar"></div>
@@ -86,7 +85,7 @@ input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:v
 <section id="poolwrap">
   <div class="ph"><h2>À classer<span id="pc"></span></h2>
     <input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher"></div>
-  <div class="legend">DOC = documentaire (toujours jumelé avec une fiction) · ✦ = ajouté à la liste d’attente · 2 séances = film coupé en deux</div>
+  <div class="legend">Plus un réalisateur est haut, plus tôt ses films passent au calendrier. Survole un nom pour voir ses films, dans l’ordre prévu.</div>
   <div id="pool"></div>
 </section>
 </div>
@@ -99,6 +98,7 @@ input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:v
 .chip.wait{border-left-color:var(--accent)}
 .chip.doc.wait{border-left-color:var(--doc)}
 .chip.sel{outline:3px solid var(--accent);outline-offset:1px}
+.chip.dir{max-width:none;padding:7px 11px;font-size:14.5px;font-weight:700}
 .chip .tag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.4px;background:var(--paper-ink);color:var(--paper);border-radius:1.5px;padding:1px 4px;margin-left:5px;vertical-align:1px}
 .ghost{opacity:.35}
 .dragging{opacity:.95;box-shadow:0 8px 22px rgba(0,0,0,.55)}
@@ -108,6 +108,11 @@ input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:v
 #tip .tt{font-family:var(--display);font-weight:700;font-size:17.5px;line-height:1.2}
 #tip .tm{font-size:12.5px;color:var(--accent);margin:3px 0 6px}
 #tip .tn{font-size:14.5px;line-height:1.45}
+#tip{max-width:min(470px,calc(100vw - 24px))}
+#tip .tl{margin:0;padding-left:20px;font-size:13.5px;line-height:1.45}
+#tip .tl.two{columns:2;column-gap:22px}
+#tip .tl li{break-inside:avoid}
+#tip .tl li.sn{opacity:.55}
 #dlg{position:fixed;inset:0;background:rgba(10,7,12,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 #dlg.on{display:flex}
 #dlg .box{background:var(--panel);border:1px solid var(--line);border-radius:5px;width:min(640px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;padding:14px}
@@ -119,36 +124,38 @@ input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:v
 <div id="prog"></div>
 <div id="tip" role="tooltip"></div>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="box">
-  <h3 id="dt">Mon classement</h3>
+  <h3 id="dt">Mon classement des réalisateurs</h3>
   <textarea id="out" readonly></textarea>
   <div class="row"><span class="msg" id="cmsg"></span><button id="cp" class="primary" type="button">Copier</button></div>
 </div></div>
 
-<script src="../shim.js?v=202612302344"></script>
+<script src="../shim.js?v=202612311517"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-<link rel="stylesheet" href="../theme.css?v=202612302344">
-<script src="../catalog.js?v=202612302344"></script>
+<link rel="stylesheet" href="../theme.css?v=202612311517">
+<script src="../catalog.js?v=202612311517"></script>
 <script>
-if(typeof FILMS==='undefined'){document.body.textContent='Catalogue introuvable (catalog.js). Recharge la page.';throw new Error('catalog')}
+if(typeof FILMS==='undefined'||typeof DIRS==='undefined'){document.body.textContent='Catalogue introuvable (catalog.js). Recharge la page.';throw new Error('catalog')}
 const TIERS=[["Tout de suite","#c8553d"],["Très envie","#d9803f"],["Envie","#dba94a"],["Plutôt envie","#b3b04d"],["Curieuse","#7fae6a"],["Neutre","#58a39a"],["Plus tard","#4f8fb5"],["Un jour","#6a7bb8"],["Peu envie","#8a71a8"],["Tout au fond","#6e6a78"]];
 const $=s=>document.querySelector(s);
-const byId=new Map(), chips=new Map();
+const fById=new Map(FILMS.map(f=>[f[0],f]));
+const byKey=new Map(), chips=new Map(), order=new Map();
 let sel=null, lastDrag=0, auto=true, ready=false, dbh=null, stamp=0, timer=null;
+const LS='tierlist-dir-v1', DOC='tierlist/dir';
 
 function lum(h){const v=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]}
 function fmtDur(d){if(!d)return '';const h=Math.floor(d/60),m=d%60;return h?(h+' h'+(m?' '+String(m).padStart(2,'0'):'')):(m+' min')}
-function meta(f){return [f[2],f[3],f[8]?('environ '+fmtDur(f[8])):'durée à vérifier'].join(' · ')+(f[5]?' · 2 séances':'')+(f[4]?' · documentaire':'')}
-function mk(f){
-  const [id,ti,cr,y,doc,split,wait,note,dur,pre]=f;
-  const d=document.createElement('div');d.className='chip'+(doc?' doc':'')+(wait?' wait':'');d.dataset.id=id;
-  const t=document.createElement('span');t.className='t';t.textContent=ti;
-  if(doc){const g=document.createElement('span');g.className='tag';g.textContent='DOC';t.appendChild(g)}
-  if(wait){const g=document.createElement('span');g.textContent=' ✦';t.appendChild(g)}
-  const c=document.createElement('span');c.className='c';c.textContent=cr+' · '+y+(split?' · 2 séances':'');
-  d.append(t,c);d.dataset.q=(ti+' '+cr+' '+y).toLowerCase();return d;
+function seenOf(id){try{return !!(window.__filmSeen&&window.__filmSeen(id))}catch(e){return false}}
+function filmsOf(d){return d.f.map(id=>fById.get(id)).filter(Boolean)}
+function summary(d){
+  const fs=filmsOf(d),n=fs.length,s=fs.filter(f=>seenOf(f[0])).length;
+  return n+' film'+(n>1?'s':'')+(s?' · '+s+' vu'+(s>1?'s':''):'');
+}
+function mk(d){
+  const c=document.createElement('div');c.className='chip dir';c.dataset.id=d.k;c.textContent=d.n;
+  c.dataset.q=d.n.toLowerCase();return c;
 }
 const pool=$('#pool'), tiersEl=$('#tiers'), lists=[];
-FILMS.forEach(f=>{byId.set(f[0],f);const c=mk(f);chips.set(f[0],c);pool.appendChild(c)});
+DIRS.forEach((d,i)=>{byKey.set(d.k,d);order.set(d.k,i);const c=mk(d);chips.set(d.k,c);pool.appendChild(c)});
 TIERS.forEach(([cap,col],i)=>{
   const row=document.createElement('div');row.className='tier';
   const lab=document.createElement('div');lab.className='lab';lab.style.background=col;lab.style.color=lum(col)>.3?'#1d171f':'#fff';
@@ -157,7 +164,7 @@ TIERS.forEach(([cap,col],i)=>{
   const l=document.createElement('div');l.className='list';l.dataset.tier=i;
   row.append(lab,l);tiersEl.appendChild(row);lists.push(l);
 });
-$('#total').textContent=FILMS.length;
+$('#total').textContent=DIRS.length;
 
 function counts(){
   const placed=lists.reduce((a,l)=>a+l.children.length,0);
@@ -165,48 +172,48 @@ function counts(){
   const n=pool.querySelectorAll('.chip').length;
   $('#pc').textContent=n?(n+' restants'):'tout est classé';
 }
-function ids(l){return [...l.children].map(c=>+c.dataset.id)}
-function snapshotState(){return {tiers:lists.map(ids),at:stamp,n:FILMS.length}}
+function keys(l){return [...l.children].map(c=>c.dataset.id)}
+function snapshotState(){return {tiers:lists.map(keys),at:stamp,n:DIRS.length}}
 window.__tlState=snapshotState;
 function tlChanged(){try{window.dispatchEvent(new Event('tl-state'))}catch(e){}}
 function changed(){
   stamp=Date.now();counts();tlChanged();
   const s=snapshotState();
-  try{localStorage.setItem('tierlist-v1',JSON.stringify(s))}catch(e){}
+  try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}
   clearTimeout(timer);timer=setTimeout(saveDb,700);
 }
 async function saveDb(){
   if(!dbh||!ready){ $('#save').textContent=dbh?'Sauvegarde en attente':'Enregistré sur cet appareil'; return}
-  try{await dbh.doc('tierlist/state').set({tiers:snapshotState().tiers.map(a=>a.join(',')),at:stamp,n:FILMS.length});$('#save').textContent='Enregistré'}
+  try{await dbh.doc(DOC).set({tiers:snapshotState().tiers.map(a=>a.join(',')),at:stamp,n:DIRS.length});$('#save').textContent='Enregistré'}
   catch(e){$('#save').textContent='Enregistré sur cet appareil'}
 }
 function insertPool(c){
-  const id=+c.dataset.id;
-  const next=[...pool.children].find(x=>x!==c&&+x.dataset.id>id);
+  const o=order.get(c.dataset.id);
+  const next=[...pool.children].find(x=>x!==c&&order.get(x.dataset.id)>o);
   pool.insertBefore(c,next||null);
 }
 function applyState(s){
   if(!s||!s.tiers)return;
   const seen=new Set();
   s.tiers.forEach((a,i)=>{
-    const arr=Array.isArray(a)?a:String(a).split(',').filter(Boolean).map(Number);
-    arr.forEach(id=>{const c=chips.get(id);if(c&&i<lists.length&&!seen.has(id)){seen.add(id);lists[i].appendChild(c)}});
+    const arr=Array.isArray(a)?a:String(a).split(',').filter(Boolean);
+    arr.forEach(k=>{const c=chips.get(k);if(c&&i<lists.length&&!seen.has(k)){seen.add(k);lists[i].appendChild(c)}});
   });
-  const known=s.n||302;
-  for(let k=FILMS.length-1;k>=0;k--){const f=FILMS[k];if(f[0]>=known&&f[9]>=0&&!seen.has(f[0])){const c=chips.get(f[0]);seen.add(f[0]);lists[f[9]].insertBefore(c,lists[f[9]].firstChild)}}
-  chips.forEach((c,id)=>{if(!seen.has(id)&&c.parentNode!==pool)insertPool(c)});
+  chips.forEach((c,k)=>{if(!seen.has(k)&&c.parentNode!==pool)insertPool(c)});
   counts();tlChanged();
 }
+function filmLine(f){return f[1]+' ('+f[3]+')'}
 function bar(){
   const b=$('#bar');b.innerHTML='';
-  if(!sel){b.className='';b.textContent='Survole un film (ou touche-le) pour lire sa fiche. Touche ensuite un rang, ou fais-le glisser dans un rang (appui long sur téléphone).';return}
-  const f=byId.get(+sel.dataset.id);b.className='on';
+  if(!sel){b.className='';b.textContent='Survole un réalisateur (ou touche-le) pour voir ses films. Touche ensuite un rang, ou fais-le glisser dans un rang (appui long sur téléphone).';return}
+  const d=byKey.get(sel.dataset.id);b.className='on';
   const w=document.createElement('div');
-  const t=document.createElement('div');t.className='t';t.textContent=f[1];
-  const c=document.createElement('div');c.className='c';c.textContent=meta(f);
+  const t=document.createElement('div');t.className='t';t.textContent=d.n;
+  const c=document.createElement('div');c.className='c';c.textContent=summary(d);
   w.append(t,c);
   const hint=document.createElement('div');hint.className='c hint';hint.textContent='Touche un rang pour le placer';w.appendChild(hint);
-  if(f[7]){const nn=document.createElement('div');nn.className='nt';nn.textContent=f[7];w.appendChild(nn)}
+  const nn=document.createElement('div');nn.className='nt';
+  nn.textContent=filmsOf(d).map(f=>(seenOf(f[0])?'✓ ':'')+filmLine(f)).join(' · ');w.appendChild(nn);
   const x=document.createElement('button');x.className='x';x.type='button';x.textContent='Annuler';x.addEventListener('click',e=>{e.stopPropagation();select(null)});
   w.style.flex='1';w.style.minWidth='0';
   b.append(w,x);
@@ -247,12 +254,13 @@ const opts={group:'films',animation:140,delay:220,delayOnTouchOnly:true,touchSta
 const tip=$('#tip');
 function hideTip(){tip.classList.remove('on')}
 function showTip(chip){
-  const f=byId.get(+chip.dataset.id);if(!f)return;
+  const d=byKey.get(chip.dataset.id);if(!d)return;
   tip.innerHTML='';
-  const a=document.createElement('div');a.className='tt';a.textContent=f[1];
-  const b=document.createElement('div');b.className='tm';b.textContent=meta(f);
-  const c=document.createElement('div');c.className='tn';c.textContent=f[7]||'Pas de fiche pour ce film.';
-  tip.append(a,b,c);tip.classList.add('on');
+  const a=document.createElement('div');a.className='tt';a.textContent=d.n;
+  const b=document.createElement('div');b.className='tm';b.textContent=summary(d);
+  const ul=document.createElement('ol');ul.className='tl';if(d.f.length>12)ul.classList.add('two');
+  filmsOf(d).forEach(f=>{const li=document.createElement('li');if(seenOf(f[0]))li.className='sn';li.textContent=(seenOf(f[0])?'✓ ':'')+filmLine(f);ul.appendChild(li)});
+  tip.append(a,b,ul);tip.classList.add('on');
   const r=chip.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;
   let x=Math.min(Math.max(8,r.left),innerWidth-w-8);
   let y=r.bottom+8;if(y+hh>innerHeight-8)y=Math.max(8,r.top-hh-8);
@@ -270,21 +278,20 @@ $('#q').addEventListener('input',e=>{
 
 function exportText(){
   let n=0;const out=[];
-  out.push('TIERLIST — '+$('#done').textContent+' films classés sur '+FILMS.length);
-  out.push('Dans un rang, l’ordre va de gauche (plus motivant) à droite. Le rang final compte deux films par numéro.');out.push('');
+  out.push('TIERLIST DES RÉALISATEURS — '+$('#done').textContent+' classés sur '+DIRS.length);
+  out.push('Plus un réalisateur est haut, plus tôt ses films passent au calendrier. Dans un rang, l’ordre va de gauche à droite.');out.push('');
   lists.forEach((l,i)=>{
-    const a=ids(l);out.push('== '+(i+1)+' · '+TIERS[i][0]+' ('+a.length+') ==');
-    a.forEach(id=>{n++;const f=byId.get(id);out.push(Math.ceil(n/2)+'. '+f[1]+' ('+f[2]+', '+f[3]+')'+(f[4]?' [doc]':'')+(f[5]?' [2 séances]':''))});
+    const a=keys(l);out.push('== '+(i+1)+' · '+TIERS[i][0]+' ('+a.length+') ==');
+    a.forEach(k=>{n++;const d=byKey.get(k);out.push(n+'. '+d.n+' ('+d.f.length+' film'+(d.f.length>1?'s':'')+')')});
     out.push('');
   });
-  const rest=[...pool.querySelectorAll('.chip')].map(c=>byId.get(+c.dataset.id));
-  if(rest.length){out.push('== Pas encore classés ('+rest.length+') ==');rest.forEach(f=>out.push(f[1]+' ('+f[2]+', '+f[3]+')'))}
+  const rest=[...pool.querySelectorAll('.chip')].map(c=>byKey.get(c.dataset.id));
+  if(rest.length){out.push('== Pas encore classés ('+rest.length+') ==');rest.forEach(d=>out.push(d.n))}
   return out.join('\n');
 }
 window.addEventListener('pagehide',()=>{if(timer){clearTimeout(timer);timer=null;saveDb()}});
 $('#sync').addEventListener('click',()=>{if(window.__progSync)window.__progSync()});
 $('#exp').addEventListener('click',()=>{$('#out').value=exportText();$('#cmsg').textContent='';$('#dlg').classList.add('on')});
-$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').classList.remove('on')});
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').classList.remove('on')});
 $('#cp').addEventListener('click',async()=>{
   const ta=$('#out');
@@ -293,7 +300,7 @@ $('#cp').addEventListener('click',async()=>{
 });
 
 /* chargement : appareil d'abord, puis base partagée si plus récente */
-try{const s=JSON.parse(localStorage.getItem('tierlist-v1')||'null');if(s){stamp=s.at||0;applyState(s)}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s){stamp=s.at||0;applyState(s)}}catch(e){}
 counts();bar();
 (async()=>{
   try{
@@ -301,10 +308,10 @@ counts();bar();
     const db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),12000))]);
     if(!db){$('#save').textContent='Enregistré sur cet appareil';return}
     dbh=db;
-    const snap=await Promise.race([db.doc('tierlist/state').get(),new Promise((_,j)=>setTimeout(()=>j(new Error('t')),10000))]);
+    const snap=await Promise.race([db.doc(DOC).get(),new Promise((_,j)=>setTimeout(()=>j(new Error('t')),10000))]);
     if(snap.exists){
       const d=snap.data();
-      if((d.at||0)>stamp){stamp=d.at||0;applyState({tiers:d.tiers,n:d.n})}
+      if((d.at||0)>stamp){stamp=d.at||0;applyState({tiers:d.tiers})}
       ready=true;
     }else if(!(snap.metadata&&snap.metadata.fromCache)){ready=true}
     $('#save').textContent=ready?'Enregistré':'Enregistré sur cet appareil';
@@ -312,6 +319,6 @@ counts();bar();
   }catch(e){$('#save').textContent='Enregistré sur cet appareil'}
 })();
 </script>
-<script src="../programme.js?v=202612302344"></script>
+<script src="../programme.js?v=202612311517"></script>
 </body>
 </html>
