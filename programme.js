@@ -390,8 +390,9 @@ function moveToDay(day,it,newDay){
   },[day,newDay]);
 }
 function shiftFrom(day,n){
-  mutate('Programme décalé de '+n+' jour'+(n>1?'s':'')+' à partir du '+dayLabel(day),t=>{
-    const ds=Object.keys(plan).filter(d=>d>=day).sort().reverse();
+  const back=n<0,k=Math.abs(n);
+  mutate(back?'Programme avancé de '+k+' jour'+(k>1?'s':'')+' à partir du '+dayLabel(day):'Programme décalé de '+k+' jour'+(k>1?'s':'')+' à partir du '+dayLabel(day),t=>{
+    const ds=Object.keys(plan).filter(d=>d>=day).sort();if(!back)ds.reverse();
     ds.forEach(d=>{
       const nd=addDays(d,n);
       // les séances « raw » gardent leur date d'origine : on les décale aussi
@@ -400,6 +401,11 @@ function shiftFrom(day,n){
       t.add(d);t.add(nd);
     });
   },[day]);
+}
+/* « − 1 jour » : possible à partir de demain, si la veille est libre (la veille doit être aujourd'hui ou plus tard) */
+function canShiftBack(day){
+  const prev=addDays(day,-1);
+  return day>=addDays(today(),1)&&!(plan[prev]&&plan[prev].items.length);
 }
 function toggleLock(day){
   const n=plan[day];if(!n)return;
@@ -1694,7 +1700,7 @@ function renderCal(){
     h('b',{id:'p-year',class:'p-year'},first.slice(0,4)),
     h('button',{type:'button',class:'p-soft p-todaybtn',onclick:()=>{calScroll();updateYear()}},'Aujourd’hui'),h('span',{class:'p-sp'}),
     h('button',{type:'button',class:'p-soft',onclick:()=>{const q=()=>{const e=body()&&body().querySelector('.p-cal.today');return e?e.getBoundingClientRect().top:null};const t0=q();if(calAll){calAll=false;calOpen=null;calHide.clear()}else{calAll=true;calHide.clear()}render();const t1=q();if(t0!=null&&t1!=null)body().scrollTop+=t1-t0}},calAll?'Tout replier':'Tout déplier'),
-    h('div',{class:'p-calact'},h('button',{type:'button',title:'Repousse tout le programme d’un jour, à partir de demain',onclick:()=>{const d=addDays(today(),1);if(Object.keys(plan).some(x=>x>=d))shiftFrom(d,1);else toast('Rien à décaler à partir de demain.')}},'Décaler d’un jour'),h('button',{type:'button',onclick:openSync},'Synchroniser'),h('button',{type:'button',onclick:openBackup},'Sauvegarde'),MPA?h('button',{type:'button',onclick:openPublish},'Publier',ghDirty()?h('span',{class:'p-dot'}):null):null,h('button',{type:'button',class:icsDone()===icsSig()?'':'primary',onclick:openExport},'Exporter'))));
+    h('div',{class:'p-calact'},h('button',{type:'button',onclick:openSync},'Synchroniser'),h('button',{type:'button',onclick:openBackup},'Sauvegarde'),MPA?h('button',{type:'button',onclick:openPublish},'Publier',ghDirty()?h('span',{class:'p-dot'}):null):null,h('button',{type:'button',class:icsDone()===icsSig()?'':'primary',onclick:openExport},'Exporter'))));
   const list=h('div');
   for(let day=s;day<=e;day=addDays(day,1)){
     const n=plan[day];
@@ -1720,7 +1726,8 @@ function renderCal(){
     const withCtl=open&&has;
     const row=h('div',{class:'p-cal'+(isT?' today':'')+(has?'':' empty')+(open?' open':'')+(withCtl?' hasctl':''),'data-day':day,'aria-expanded':canOpen&&!isT?(open?'true':'false'):null,onclick:toggle},h('div',{class:'d'},lab),f,
       withCtl?h('div',{class:'p-rowctl',onclick:e=>e.stopPropagation()},lockButton(day,n),
-        h('button',{type:'button',class:'p-soft',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'Décaler (+1 jour)')):null);
+        h('button',{type:'button',class:'p-soft',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'+ 1 jour'),
+        h('button',{type:'button',class:'p-soft',disabled:canShiftBack(day)?null:'disabled',title:day<addDays(today(),1)?'Possible à partir de demain':(canShiftBack(day)?'Avance ce jour et les suivants d’un jour':'La veille n’est pas libre'),onclick:()=>{if(canShiftBack(day))shiftFrom(day,-1)}},'− 1 jour')):null);
     if(open)list.append(h('div',{class:'p-daybox'+(isT?' p-todaybox':'')},row,renderNight(day,true)));
     else list.append(row);
   }
