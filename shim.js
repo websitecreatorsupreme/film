@@ -14,6 +14,7 @@
       const d=await r.json();if(!d||d.kind!=='cine-backup')return;
       Object.keys(d.planning||{}).forEach(k=>{store['planning/'+k]=d.planning[k]});
       if(d.tierlist)store['tierlist/state']={tiers:d.tierlist.tiers,n:d.tierlist.n,at:Date.now()};
+      if(d.tierlistDir)store['tierlist/dir']={tiers:d.tierlistDir.tiers,n:d.tierlistDir.n,at:Date.now()};
       if(d.top&&Array.isArray(d.top.ids))store['top/state']={ids:d.top.ids,at:Date.now()};
       if(d.posters&&!localStorage.getItem('posters-v1'))localStorage.setItem('posters-v1',JSON.stringify(d.posters));
       persist();

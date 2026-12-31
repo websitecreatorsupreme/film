@@ -32,3 +32,9 @@ Le bouton « Publier » de l'appli le met à jour en même temps que `seed.json`
 ## Page TOP
 
 `top/` : mes 10 films préférés (document `top/state`, `{ids:[10 identifiants ou null]}`). Il est inclus dans les sauvegardes et dans `seed.json` (clé `top`), donc publié par « Publier ».
+
+## Tierlist par réalisateurs
+
+La tierlist classe des **réalisateurs** (64 noms, dont une carte « Autres films (culture générale) »), pas des films. Plus un réalisateur est haut, plus tôt ses films passent au calendrier (dans l'ordre de sa liste, défini dans `catalog.js` → `DIRS`). « Synchroniser » reconstruit le programme à venir sur cette base et retire du calendrier les films des réalisateurs non classés (ils restent au catalogue).
+
+L'ancienne tierlist par films est conservée : `archives/tierlist-films-2026-12-31.json` et le tag git `tierlist-films-v1` (code d'alors). Son document `tierlist/state` n'est pas supprimé ; le nouveau classement est dans `tierlist/dir` (clé `tierlistDir` dans `seed.json`).
