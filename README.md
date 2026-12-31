@@ -38,3 +38,7 @@ Le bouton « Publier » de l'appli le met à jour en même temps que `seed.json`
 La tierlist classe des **réalisateurs** (64 noms, dont une carte « Autres films (culture générale) »), pas des films. Plus un réalisateur est haut, plus tôt ses films passent au calendrier (dans l'ordre de sa liste, défini dans `catalog.js` → `DIRS`). « Synchroniser » reconstruit le programme à venir sur cette base et retire du calendrier les films des réalisateurs non classés (ils restent au catalogue).
 
 L'ancienne tierlist par films est conservée : `archives/tierlist-films-2026-12-31.json` et le tag git `tierlist-films-v1` (code d'alors). Son document `tierlist/state` n'est pas supprimé ; le nouveau classement est dans `tierlist/dir` (clé `tierlistDir` dans `seed.json`).
+
+### Ordre des films (par rang)
+
+Dans la Tierlist, le bouton « Ordre des films » montre les films de chaque rang. Par défaut : réalisateurs dans l'ordre du classement, films de chacun « incontournables d'abord » (ordre `ESS` dans `prog/dirs/ess.py`, copié dans `catalog.js` → `DIRS`). On peut y glisser un film vers un autre rang (ou hors programme) et le réordonner. Les retouches sont dans le document `tierlist/films` (`tierlistFilms` dans `seed.json` : `seq` = films par rang, `moves` = film → rang, -1 = hors programme). « Revenir à l'ordre automatique » les efface. Si on change le rang d'un réalisateur, ses films suivent, sauf ceux déplacés à la main.
