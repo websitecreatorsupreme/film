@@ -224,7 +224,7 @@ function status(t){statusTxt=t;if(/Échec|indisponible|Hors ligne/.test(t||''))t
 /* ---------- planning : persistance ---------- */
 function monthDoc(mk){
   const nights={};
-  Object.keys(plan).sort().forEach(d=>{if(d.startsWith(mk)&&(plan[d].items.length||plan[d].cap!=null))nights[d]=plan[d]});
+  Object.keys(plan).sort().forEach(d=>{if(d.startsWith(mk)&&plan[d].items.length)nights[d]=plan[d]});
   return {nights,v:1};
 }
 function touch(day){
@@ -253,7 +253,7 @@ function mutate(label,fn,days){
   const before=snapshotPlan();
   const touched=new Set(days||[]);
   fn(touched);
-  Object.keys(plan).forEach(d=>{if(!plan[d].items.length&&plan[d].cap==null)delete plan[d]});
+  Object.keys(plan).forEach(d=>{if(!plan[d].items.length)delete plan[d]});
   undo={label,before,days:[...touched]};
   touched.forEach(d=>touch(d));
   toast(label,true);
@@ -354,7 +354,7 @@ function swapInNight(day,it,dir){
     n.items.splice(i,1);n.items.splice(j,0,it);n.items.forEach(x=>{delete x.g});t.add(day);
   },[day]);
 }
-/* ↑ ↓ : échange le film avec le précédent / le suivant du programme (même s'il est un autre soir) et recale la suite. */
+/* ↑ ↓ : échange le film avec le précédent / le suivant du programme (même s'il est un autre soir), sans rien recaler ni limiter. */
 function moveItem(day,it,dir){
   const n=plan[day];if(!n)return;
   const i=n.items.indexOf(it),j=i+dir;
@@ -362,24 +362,16 @@ function moveItem(day,it,dir){
   const sibLocked=n.items.some(x=>x!==it&&isLocked(x));
   if(!free||(j>=0&&j<n.items.length&&(isLocked(it)||sibLocked))){swapInNight(day,it,dir);return}
   const seq=[];
-  Object.keys(plan).sort().forEach(d=>{if(d<today())return;plan[d].items.forEach(x=>{if(x===it||(!isLocked(x)&&x.f!=null))seq.push({d,f:x.f})})});
-  const ids=[...new Set(seq.map(s=>s.f))];
-  const nb=ids[ids.indexOf(it.f)+dir];
-  if(nb===undefined){toast(dir>0?'C’est déjà le dernier film du programme.':'C’est déjà le premier film du programme.');return}
-  const nbDay=seq.find(s=>s.f===nb).d;
-  const start=nbDay<day?nbDay:day;
+  Object.keys(plan).sort().forEach(d=>{if(d<today())return;plan[d].items.forEach(x=>{if(x===it||(!isLocked(x)&&x.f!=null&&x.f!==it.f))seq.push({d,x})})});
+  const k=seq.findIndex(e=>e.x===it);const nb=seq[k+dir];
+  if(!nb){toast(dir>0?'C’est déjà le dernier film du programme.':'C’est déjà le premier film du programme.');return}
   mutate('Ordre modifié',t=>{
-    delete it.pin;
-    const s=computeSync('keep',start,q=>{
-      const groups=[];const idx=new Map();
-      q.forEach(u=>{const k=u.f[0];if(!idx.has(k)){idx.set(k,groups.length);groups.push([])}groups[idx.get(k)].push(u)});
-      const a=idx.get(it.f),b=idx.get(nb);
-      if(a==null||b==null)return null;
-      [groups[a],groups[b]]=[groups[b],groups[a]];
-      return groups.flat();
-    });
-    placeSync(s,t);t.add(day);
-  },[day]);
+    const a=plan[day].items,b=plan[nb.d].items;
+    const ia=a.indexOf(it),ib=b.indexOf(nb.x);
+    a[ia]=nb.x;b[ib]=it;
+    plan[day].items.forEach(x=>{delete x.g});plan[nb.d].items.forEach(x=>{delete x.g});
+    t.add(day);t.add(nb.d);
+  },[day,nb.d]);
 }
 function moveToDay(day,it,newDay){
   if(newDay===day)return;
@@ -396,17 +388,16 @@ function shiftFrom(day,n){
     ds.forEach(d=>{
       const nd=addDays(d,n);
       // les séances « raw » gardent leur date d'origine : on les décale aussi
-      plan[nd]=plan[d];delete plan[d];
-      plan[nd].items.forEach(it=>{if(it.raw){it.s=addDays(it.s.slice(0,10),n)+it.s.slice(10);it.e=addDays(it.e.slice(0,10),n)+it.e.slice(10)}});
+      const moved=plan[d];delete plan[d];
+      moved.items.forEach(it=>{if(it.raw){it.s=addDays(it.s.slice(0,10),n)+it.s.slice(10);it.e=addDays(it.e.slice(0,10),n)+it.e.slice(10)}});
+      if(back&&plan[nd]&&plan[nd].items.length){moved.items.forEach(it=>delete it.g);plan[nd].items.push(...moved.items)}   // veille occupée : les deux soirées sont réunies
+      else plan[nd]=moved;
       t.add(d);t.add(nd);
     });
   },[day]);
 }
-/* « − 1 jour » : possible à partir de demain, si la veille est libre (la veille doit être aujourd'hui ou plus tard) */
-function canShiftBack(day){
-  const prev=addDays(day,-1);
-  return day>=addDays(today(),1)&&!(plan[prev]&&plan[prev].items.length);
-}
+/* « − 1 jour » : possible à partir de demain ; si la veille a déjà des films, les deux soirées sont réunies */
+function canShiftBack(day){return day>=addDays(today(),1)}
 function toggleLock(day){
   const n=plan[day];if(!n)return;
   const lock=!n.items.every(isLocked);
@@ -532,12 +523,11 @@ function spaceUnits(q,gap){
   return out;
 }
 /* Fabrique les soirées à partir d'une file d'unités (films ou moitiés de films), en respectant
-   le nombre de films choisi pour chaque jour (cap : 0, 1, 2, 3 ; sinon remplissage automatique). */
-function schedule(queue,start,sortByRank,strict){
+   le nombre de films par soir choisi à la synchronisation (per : 1, 2, 3 ; sinon remplissage automatique). */
+function schedule(queue,start,sortByRank,strict,per){
   const q=queue.slice(),res=[];let d=start,carry=null,guard=0;
   const info=day=>{
-    const n=plan[day];const locked=n?n.items.filter(isLocked):[];const cap=n&&n.cap!=null?n.cap:null;
-    if(cap===0)return {ok:false};
+    const n=plan[day];const locked=n?n.items.filter(isLocked):[];const cap=per||null;
     if(locked.length&&cap==null)return {ok:false};
     const slots=cap==null?null:cap-locked.length;
     if(slots!=null&&slots<=0)return {ok:false};
@@ -610,7 +600,7 @@ function unitFromItem(it,tt){
   return {f,part:it.p||0,parts:f[5]?2:1,dur:filmDur(f,it.p||0),doc:!!f[4],pos:r?r.pos:99999};
 }
 /* mode « rank » : reconstruit tout à partir du classement ; mode « keep » : garde l'ordre actuel et recale seulement les soirées. */
-function computeSync(mode,startDay,reorder){
+function computeSync(mode,startDay,reorder,per){
   const start=startDay||addDays(today(),1);
   const free=[];
   Object.keys(plan).sort().forEach(d=>{
@@ -634,7 +624,7 @@ function computeSync(mode,startDay,reorder){
     if(reorder)queue=reorder(queue)||queue;
     films=[...new Set(free.map(x=>x.it.f))].map(id=>byId.get(id));
   }
-  const nights=schedule(queue,start,mode==='rank',!!reorder);
+  const nights=schedule(queue,start,mode==='rank',!!reorder,per);
   return {start,free,nights,dates:nights.map(n=>n.day),added,dropped,films};
 }
 function placeSync(s,t){
@@ -651,21 +641,6 @@ function placeSync(s,t){
 function applySync(s,label){
   mutate(label||'Calendrier synchronisé avec ton classement',t=>placeSync(s,t),[]);
 }
-/* Nombre de films choisi pour un jour : 0, 1, 2, 3, ou « auto » (null). Le planning s'adapte à partir de ce jour. */
-function setCap(day,n){
-  if(day<today()){toast('On ne peut pas changer un jour passé.');return}
-  const label=n==null?'Nombre de films : automatique':(n===0?'Pas de film le '+dayLabel(day):n+' film'+(n>1?'s':'')+' le '+dayLabel(day)+' : planning recalé');
-  mutate(label,t=>{
-    const night=nightOf(day,true);
-    if(n==null)delete night.cap;else night.cap=n;
-    if(n!=null){
-      let room=Math.max(0,n-night.items.filter(it=>it.seen||it.raw).length);
-      night.items.forEach(it=>{if(it.seen||it.raw||it.f==null)return;if(room>0)room--;else delete it.pin});
-    }
-    t.add(day);
-    placeSync(computeSync('keep',day),t);
-  },[day]);
-}
 async function openSync(){
   if(!loaded){
     start();toast('Chargement du planning…');
@@ -674,23 +649,36 @@ async function openSync(){
   }
   computeRanks();
   if(ranks.size<1){toast('Classe d’abord quelques réalisateurs dans la Tierlist (ou réessaie dans un instant si elle est en cours de chargement).');return}
-  const s=computeSync('rank');
   const {dlg,box}=dlgBox();
   box.append=(...k)=>Element.prototype.append.apply(box,k.filter(x=>x!=null&&x!==false));
-  const last=s.dates.length?s.dates[s.dates.length-1]:null;
+  const tomorrow=addDays(today(),1);
+  const opts={start:tomorrow,per:(()=>{try{const v=localStorage.getItem('sync-per');return v?+v:null}catch(e){return null}})()};
   const names=ids=>ids.slice(0,6).map(id=>'« '+byId.get(id)[1]+' »').join(', ')+(ids.length>6?' …':'');
-  const lockedN=Object.keys(plan).filter(d=>d>=s.start&&plan[d].items.some(isLocked)).length;
-  box.append(h('h3',null,'Synchroniser avec le calendrier'),
-    h('div',{class:'p-mute'},'Le programme à venir est reconstruit à partir de ton classement des réalisateurs : plus un réalisateur est haut, plus tôt passent ses films (dans l’ordre de sa liste). Les films des réalisateurs non classés sont retirés du calendrier, pas du catalogue.'),
-    h('div',null,
-      h('div',null,s.films.length+' films, répartis sur '+s.nights.length+' soirées, du '+dayLabel(s.dates[0]||s.start,true)+(last?' au '+dayLabel(last,true):'')+'.'),
-      s.added.length?h('div',{class:'p-mute',style:'margin-top:6px'},s.added.length+' film'+(s.added.length>1?'s':'')+' classé'+(s.added.length>1?'s':'')+' pas encore au calendrier : '+names(s.added)+'.'):h('div',{class:'p-mute',style:'margin-top:6px'},'Aucun nouveau film à ajouter.'),
-      s.dropped.length?h('div',{class:'p-warn p-panel',style:'margin-top:8px'},s.dropped.length+' film'+(s.dropped.length>1?'s':'')+' du calendrier ne sont pas dans un réalisateur classé et seront retiré'+(s.dropped.length>1?'s':'')+' : '+names(s.dropped)+'.'):null),
-    h('div',{class:'p-mute'},'Ne bougent pas : les films vus, les soirées passées, ce soir, les séances programmées à la main ou verrouillées'+(lockedN?' ('+lockedN+' soirée'+(lockedN>1?'s':'')+' à venir)':'')+'. Les règles habituelles s’appliquent : un documentaire avec une fiction, les films longs en deux soirs, les films les plus exigeants espacés.'),
-    h('div',{class:'p-mute'},'Tu pourras annuler juste après.'),
-    h('div',{class:'p-row'},h('span',{class:'p-sp'}),
-      h('button',{type:'button',onclick:()=>dlg.classList.remove('on')},'Annuler'),
-      h('button',{type:'button',class:'primary',onclick:()=>{dlg.classList.remove('on');if(!s.nights.length&&!s.free.length){toast('Rien à changer.');return}applySync(s);curDay=today();calMonth=s.start.slice(0,7);if(currentPage()==='programmation')render();else goTab('cal')}},'Synchroniser')));
+  const draw=()=>{
+    const s=computeSync('rank',opts.start,undefined,opts.per);
+    const last=s.dates.length?s.dates[s.dates.length-1]:null;
+    const lockedN=Object.keys(plan).filter(d=>d>=s.start&&plan[d].items.some(isLocked)).length;
+    const seg=h('div',{class:'p-capbar'});
+    [[null,'Auto'],[1,'1'],[2,'2'],[3,'3']].forEach(([v,l])=>seg.append(h('button',{type:'button',class:'p-mood'+(opts.per===v?' on':''),'aria-pressed':opts.per===v?'true':'false',onclick:()=>{opts.per=v;try{localStorage.setItem('sync-per',v==null?'':String(v))}catch(e){}draw()}},l)));
+    const date=h('input',{type:'date',value:opts.start,min:tomorrow,onchange:e=>{const v=e.target.value;if(/^\d{4}-\d\d-\d\d$/.test(v)){opts.start=v<tomorrow?tomorrow:v;draw()}}});
+    box.textContent='';
+    box.append(h('h3',null,'Synchroniser avec le calendrier'),
+      h('div',{class:'p-mute'},'Le programme est reconstruit à partir de ton classement : plus un film est haut dans l’ordre de la Tierlist, plus il passe tôt. Les films des réalisateurs non classés sont retirés du calendrier, pas du catalogue.'),
+      h('div',{class:'p-panel',style:'display:grid;gap:10px'},
+        h('label',{style:'display:flex;align-items:center;gap:10px;flex-wrap:wrap'},h('span',null,'À partir du'),date),
+        h('div',{style:'display:flex;align-items:center;gap:10px;flex-wrap:wrap'},h('span',null,'Films par soir'),seg),
+        opts.per==null?h('div',{class:'p-mute'},'Auto : un ou deux films selon leur durée, un documentaire avec une fiction.'):null),
+      h('div',null,
+        h('div',null,s.films.length+' films, répartis sur '+s.nights.length+' soirées'+(s.dates.length?', du '+dayLabel(s.dates[0],true)+' au '+dayLabel(last,true):'')+'.'),
+        s.added.length?h('div',{class:'p-mute',style:'margin-top:6px'},s.added.length+' film'+(s.added.length>1?'s':'')+' classé'+(s.added.length>1?'s':'')+' pas encore au calendrier : '+names(s.added)+'.'):h('div',{class:'p-mute',style:'margin-top:6px'},'Aucun nouveau film à ajouter.'),
+        s.dropped.length?h('div',{class:'p-warn p-panel',style:'margin-top:8px'},s.dropped.length+' film'+(s.dropped.length>1?'s':'')+' du calendrier ne sont pas dans un réalisateur classé et seront retiré'+(s.dropped.length>1?'s':'')+' : '+names(s.dropped)+'.'):null),
+      h('div',{class:'p-mute'},'Ne bougent pas : les films vus, les soirées avant cette date, les séances programmées à la main ou verrouillées'+(lockedN?' ('+lockedN+' soirée'+(lockedN>1?'s':'')+' à partir de cette date)':'')+'. Dans le calendrier, tu pourras ensuite déplacer ce que tu veux, sans limite par soir.'),
+      h('div',{class:'p-mute'},'Tu pourras annuler juste après.'),
+      h('div',{class:'p-row'},h('span',{class:'p-sp'}),
+        h('button',{type:'button',onclick:()=>dlg.classList.remove('on')},'Annuler'),
+        h('button',{type:'button',class:'primary',onclick:()=>{dlg.classList.remove('on');if(!s.nights.length&&!s.free.length){toast('Rien à changer.');return}applySync(s);curDay=today();calMonth=s.start.slice(0,7);if(currentPage()==='programmation')render();else goTab('cal')}},'Synchroniser')));
+  };
+  draw();
   dlg.classList.add('on');
 }
 window.__progSync=openSync;
@@ -1412,7 +1400,6 @@ function renderNight(day,active){
   if(empty){
     if(isPast)wrap.append(h('div',{class:'p-mute',style:'padding:6px 0'},'Jour sans film.'));
     else wrap.append(h('div',{class:'p-empty',role:'button',tabindex:'0',onclick:()=>openAddDlg(day),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAddDlg(day)}}},
-      n&&n.cap===0?h('div',null,'Jour sans film'):null,
       h('div',null,'Cliquez pour ajouter un film')));
   }else{
     layout(day).forEach(x=>{
@@ -1445,12 +1432,6 @@ function renderNight(day,active){
   }
   if(active&&!isPast){
     const foot=h('div',{class:'p-nfoot'});
-    {
-      const cur=n&&n.cap!=null?n.cap:null;
-      const seg=h('div',{class:'p-capbar'});
-      [[null,'Auto'],[0,'0'],[1,'1'],[2,'2'],[3,'3']].forEach(([v,l])=>seg.append(h('button',{type:'button',class:'p-mood'+(cur===v?' on':''),'aria-pressed':cur===v?'true':'false',onclick:()=>{if(cur!==v)setCap(day,v)}},l)));
-      foot.append(h('div',{class:'p-capgrp'},h('span',{class:'p-mute'},'Nombre de films :'),seg));
-    }
     if(!empty)foot.prepend(h('button',{type:'button',class:'p-addbtn',onclick:()=>openAddDlg(day)},'Ajouter un film'));
     if(foot.childNodes.length)wrap.append(foot);
   }
@@ -1708,8 +1689,7 @@ function renderCal(){
     if(n&&n.items.length)layout(day).forEach((x,i)=>{
       if(i)fin.append(' · ');
       fin.append(h('span',{class:'ft'+(x.it.seen?' s':'')},itemTitle(x.it)));
-    });else fin.append((n&&n.cap===0)||day<today()?'':(n&&n.cap!=null?'Libre pour '+n.cap+' film'+(n.cap>1?'s':''):'—'));
-    if(n&&n.cap!=null&&n.items.length)fin.append(h('span',{class:'p-tag',style:'margin-left:6px'},n.cap+' film'+(n.cap>1?'s':'')));
+    });else fin.append(day<today()?'':'—');
     const has=!!(n&&n.items.length),isT=day===today(),canOpen=has||day>=today();
     const open=canOpen&&(isT||(calAll&&has?!calHide.has(day):calOpen===day));
     const toggle=()=>{
@@ -1727,7 +1707,7 @@ function renderCal(){
     const row=h('div',{class:'p-cal'+(isT?' today':'')+(has?'':' empty')+(open?' open':'')+(withCtl?' hasctl':''),'data-day':day,'aria-expanded':canOpen&&!isT?(open?'true':'false'):null,onclick:toggle},h('div',{class:'d'},lab),f,
       withCtl?h('div',{class:'p-rowctl',onclick:e=>e.stopPropagation()},lockButton(day,n),
         h('button',{type:'button',class:'p-soft',onclick:()=>{if(Object.keys(plan).some(d=>d>=day))shiftFrom(day,1)}},'+ 1 jour'),
-        h('button',{type:'button',class:'p-soft',disabled:canShiftBack(day)?null:'disabled',title:day<addDays(today(),1)?'Possible à partir de demain':(canShiftBack(day)?'Avance ce jour et les suivants d’un jour':'La veille n’est pas libre'),onclick:()=>{if(canShiftBack(day))shiftFrom(day,-1)}},'− 1 jour')):null);
+        h('button',{type:'button',class:'p-soft',disabled:canShiftBack(day)?null:'disabled',title:canShiftBack(day)?'Avance ce jour et les suivants d’un jour (réunit avec la veille si elle a des films)':'Possible à partir de demain',onclick:()=>{if(canShiftBack(day))shiftFrom(day,-1)}},'− 1 jour')):null);
     if(open)list.append(h('div',{class:'p-daybox'+(isT?' p-todaybox':'')},row,renderNight(day,true)));
     else list.append(row);
   }
@@ -2033,6 +2013,7 @@ function buildShell(){
 function pruneOrphans(p){
   const ch=[];
   Object.keys(p).forEach(d=>{const n=p[d];if(!n||!Array.isArray(n.items))return;
+    if('cap' in n)delete n.cap;
     const k=n.items.filter(it=>it.f==null||byId.has(it.f));
     if(k.length!==n.items.length){n.items=k;ch.push(d)}});
   return ch;
