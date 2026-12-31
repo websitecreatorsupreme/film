@@ -2,7 +2,7 @@
 #nav{flex:none;display:flex;gap:4px;padding:6px max(14px,calc((100% - 880px)/2)) 0;background:rgba(0,0,0,.55);border-bottom:1px solid var(--line)}
 #nav button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 14px;font-weight:700;font-size:15.5px;color:var(--mute);background:transparent}
 #nav button.on{color:var(--ink);border-bottom-color:var(--accent)}
-body.v-programme header,body.v-programme #tiers,body.v-programme #poolwrap{display:none}
+body.v-programme header,body.v-programme #tiers,body.v-programme #poolwrap,body.v-programme #ftiers,body.v-programme #fpoolwrap{display:none}
 #prog{display:none;flex:1;min-height:0;flex-direction:column}
 body.v-programme #prog{display:flex}
 .p-tabs{flex:none;display:flex;gap:6px;padding:8px max(20px,calc((100% - 880px)/2));overflow-x:auto;border-bottom:1px solid var(--line)}

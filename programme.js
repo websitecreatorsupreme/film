@@ -83,6 +83,8 @@ let oldTier=null;   // ancienne tierlist (par films), gardée telle quelle dans 
 window.__filmSeen=id=>{try{return !!filmState(id).seen}catch(e){return false}};
 async function tlLoad(){
   try{
+    const f=await db.doc('tierlist/films').get();
+    if(f.exists){const d=f.data();if(d&&(d.at||0)>(tlf.at||0)){tlf={seq:(d.seq||[]).map(a=>String(a).split(',').filter(Boolean).map(Number)),moves:d.moves||{},at:d.at||0};if(!tlf.seq.some(a=>a.length)&&!Object.keys(tlf.moves).length)tlf.seq=null;try{localStorage.setItem(TLF_LS,JSON.stringify(tlf))}catch(e){}}}
     const o=await db.doc('tierlist/state').get();if(o.exists){const d=o.data();if(d&&d.tiers)oldTier={tiers:d.tiers,n:d.n}}
     const n=await db.doc('tierlist/dir').get();
     if(n.exists){
@@ -94,21 +96,86 @@ async function tlLoad(){
 let planVer=0;   // incrémenté à chaque changement du planning ou du classement (sert au cache de icsSig)
 function computeRanks(){
   planVer++;
-  const s=readTierState();const m=new Map();
-  if(!s||!s.tiers){ranks=m;return}
-  /* classement par réalisateurs : les films se suivent dans l'ordre des rangs, puis des réalisateurs, puis de leur liste */
-  const dk=new Map(DIRS.map(d=>[d.k,d]));
-  let pos=0,rk=0;const seenD=new Set();
-  s.tiers.forEach((a,ti)=>{
-    const arr=Array.isArray(a)?a:String(a).split(',').filter(Boolean);
-    arr.forEach(k=>{
-      const d=dk.get(k);if(!d||seenD.has(k))return;
-      seenD.add(k);rk++;
-      d.f.forEach(id=>{if(byId.has(id)&&!m.has(id)){pos++;m.set(id,{pos,rank:rk,tier:ti,dir:d.n,dk:k})}});
-    });
-  });
+  const m=new Map();
+  const v=tlfView();
+  let pos=0;
+  v.seq.forEach((a,ti)=>a.forEach(id=>{if(byId.has(id)&&!m.has(id)){pos++;const d=dirOfFilm.get(id);m.set(id,{pos,rank:pos,tier:ti,dir:d?d.n:'',dk:d?d.k:''})}}));
   ranks=m;
 }
+
+/* ---------- ordre des films : calculé à partir des réalisateurs, puis retouché à la main ---------- */
+const dirOfFilm=new Map();DIRS.forEach(d=>d.f.forEach(id=>{if(!dirOfFilm.has(id))dirOfFilm.set(id,d)}));
+const TLF_LS='tierlist-films-v1';
+let tlf={seq:null,moves:{},at:0};   // seq : id des films par rang, enregistré seulement après une retouche ; moves : film → rang (-1 = hors programme)
+function tlfLoad(){try{const l=JSON.parse(localStorage.getItem(TLF_LS)||'null');if(l)tlf={seq:Array.isArray(l.seq)?l.seq.map(a=>Array.isArray(a)?a.map(Number):String(a).split(',').filter(Boolean).map(Number)):null,moves:l.moves||{},at:l.at||0}}catch(e){}}
+tlfLoad();
+function dirTiers(){
+  const s=readTierState();
+  const out=Array.from({length:10},()=>[]);
+  if(s&&s.tiers)s.tiers.forEach((a,i)=>{if(i<10)out[i]=Array.isArray(a)?a.slice():String(a).split(',').filter(Boolean)});
+  return out;
+}
+function dirTierMap(dt){
+  const dk=new Map(DIRS.map(d=>[d.k,d]));const m=new Map();
+  dt.forEach((a,t)=>a.forEach(k=>{const d=dk.get(k);if(d)d.f.forEach(id=>{if(!m.has(id))m.set(id,t)})}));
+  return m;
+}
+function tlfAuto(dt,moves){
+  const dk=new Map(DIRS.map(d=>[d.k,d]));const own=dirTierMap(dt);
+  const A=Array.from({length:10},()=>[]),up=Array.from({length:10},()=>[]),down=Array.from({length:10},()=>[]);
+  dt.forEach((a,t)=>a.forEach(k=>{const d=dk.get(k);if(d)d.f.forEach(id=>{if(!(id in moves)&&!A[t].includes(id))A[t].push(id)})}));
+  Object.keys(moves).map(Number).sort((a,b)=>a-b).forEach(id=>{
+    const t=moves[id];if(!(t>=0&&t<10)||!dirOfFilm.has(id))return;
+    (own.has(id)&&t>own.get(id)?down:up)[t].push(id);
+  });
+  return A.map((a,t)=>[...up[t],...a,...down[t]]);
+}
+function tlfMerge(auto,seq){
+  return auto.map((a,t)=>{
+    const want=new Set(a);const res=[];const have=new Set();
+    ((seq&&seq[t])||[]).forEach(id=>{if(want.has(id)&&!have.has(id)){res.push(id);have.add(id)}});
+    a.forEach((id,i)=>{
+      if(have.has(id))return;
+      let at=0;
+      for(let k=i-1;k>=0;k--){if(have.has(a[k])){at=res.indexOf(a[k])+1;break}}
+      res.splice(at,0,id);have.add(id);
+    });
+    return res;
+  });
+}
+let tlfCache=null,tlfKey='';
+function tlfView(){
+  const dt=dirTiers();
+  const key=JSON.stringify([dt,tlf.seq,tlf.moves]);
+  if(tlfCache&&key===tlfKey)return tlfCache;
+  const moves={};Object.keys(tlf.moves||{}).forEach(k=>{moves[+k]=+tlf.moves[k]});
+  const seq=tlfMerge(tlfAuto(dt,moves),tlf.seq);
+  const placed=new Set(seq.flat());
+  const pool=[];DIRS.forEach(d=>d.f.forEach(id=>{if(!placed.has(id)&&byId.has(id)&&!pool.includes(id))pool.push(id)}));
+  tlfKey=key;tlfCache={seq,pool,own:dirTierMap(dt)};
+  return tlfCache;
+}
+let tlfTimer=null;
+function tlfSave(){
+  clearTimeout(tlfTimer);
+  tlfTimer=setTimeout(async()=>{
+    if(!db)return;
+    try{await db.doc('tierlist/films').set({seq:(tlf.seq||[]).map(a=>a.join(',')),moves:tlf.moves,at:tlf.at})}catch(e){}
+  },300);
+}
+window.addEventListener('pagehide',()=>{if(tlfTimer){clearTimeout(tlfTimer);tlfTimer=null;try{db&&db.doc('tierlist/films').set({seq:(tlf.seq||[]).map(a=>a.join(',')),moves:tlf.moves,at:tlf.at})}catch(e){}}});
+function tlfCommit(seq,moves){
+  tlf={seq:seq.map(a=>a.slice()),moves,at:Date.now()};
+  try{localStorage.setItem(TLF_LS,JSON.stringify(tlf))}catch(e){}
+  computeRanks();tlfSave();
+  try{window.dispatchEvent(new Event('tl-films'))}catch(e){}
+}
+function tlfReset(){
+  tlf={seq:null,moves:{},at:Date.now()};
+  try{localStorage.setItem(TLF_LS,JSON.stringify(tlf))}catch(e){}
+  computeRanks();tlfSave();
+}
+window.TLCORE={view:tlfView,commit:tlfCommit,reset:tlfReset,dirOf:id=>dirOfFilm.get(id)||null,edited:()=>!!(tlf.seq||Object.keys(tlf.moves||{}).length)};
 
 /* ---------- planning : accès ---------- */
 function nightOf(day,create){
@@ -653,7 +720,7 @@ function describe(x,entries){
   L.push(part?`${cr} · partie ${part}/2 · environ ${d} min`:`${cr} · environ ${d} min${f[8]?'':' (approximatif)'}`);
   if(f[7])L.push(f[7]);
   const r=ranks.get(f[0]);
-  if(r)L.push(`Réalisateur n° ${r.rank} de ton classement : ${r.dir} (« ${TIER_NAMES[r.tier]} »).`);
+  if(r)L.push(`Ton classement : ${r.dir}, rang « ${TIER_NAMES[r.tier]} ».`);
   const sil=isSilent(f);
   if(sil){
     const mixed=x.night.length===2&&x.night.some(y=>!y.it.raw&&!isSilent(byId.get(y.it.f)))&&x.night.some(y=>!y.it.raw&&isSilent(byId.get(y.it.f)));
@@ -1708,7 +1775,7 @@ function backupData(){
   const tl=window.__tlState?window.__tlState():null;
   const months=[...new Set(Object.keys(plan).map(d=>d.slice(0,7)))].sort();
   const planning={};months.forEach(mk=>{planning[mk]=monthDoc(mk)});
-  return {kind:'cine-backup',v:2,at:Date.now(),tierlistDir:tl?{tiers:tl.tiers.map(a=>a.join(',')),n:tl.n}:null,tierlist:oldTier,top:{ids:topIds.slice()},planning,posters};
+  return {kind:'cine-backup',v:3,at:Date.now(),tierlistDir:tl?{tiers:tl.tiers.map(a=>a.join(',')),n:tl.n}:null,tierlistFilms:(tlf.seq||Object.keys(tlf.moves||{}).length)?{seq:(tlf.seq||[]).map(a=>a.join(',')),moves:tlf.moves,at:tlf.at}:null,tierlist:oldTier,top:{ids:topIds.slice()},planning,posters};
 }
 function backupPanel(out){
   const msg=h('div',{class:'p-mute',style:'margin-top:8px'});
@@ -1743,10 +1810,11 @@ async function restoreBackup(d,msg){
     for(const mk of Object.keys(d.planning))await db.doc('planning/'+mk).set(d.planning[mk]);
     for(const mk of old)if(!d.planning[mk])await db.doc('planning/'+mk).set({nights:{},v:1});
     if(d.tierlist)await db.doc('tierlist/state').set({tiers:d.tierlist.tiers,n:d.tierlist.n,at:Date.now()});
+    await db.doc('tierlist/films').set(d.tierlistFilms?{seq:d.tierlistFilms.seq,moves:d.tierlistFilms.moves||{},at:Date.now()}:{seq:[],moves:{},at:Date.now()});
     if(d.tierlistDir)await db.doc('tierlist/dir').set({tiers:d.tierlistDir.tiers,n:d.tierlistDir.n,at:Date.now()});
     if(d.top&&Array.isArray(d.top.ids))await db.doc('top/state').set({ids:topClean(d.top.ids),at:Date.now()});
     try{if(d.posters&&Object.keys(d.posters).length)localStorage.setItem('posters-v1',JSON.stringify(Object.assign({},posters,d.posters)))}catch(e){}
-    try{localStorage.removeItem('tierlist-v1');localStorage.removeItem('tierlist-dir-v1');localStorage.removeItem('planning-v1')}catch(e){}
+    try{localStorage.removeItem('tierlist-v1');localStorage.removeItem('tierlist-dir-v1');localStorage.removeItem('tierlist-films-v1');localStorage.removeItem('planning-v1')}catch(e){}
     msg.textContent='C’est restauré. Rechargement…';
     setTimeout(()=>location.reload(),600);
   }catch(e){msg.textContent='La restauration a échoué : '+(e&&e.message||e)}
@@ -1929,6 +1997,7 @@ function markChipsSeen(){
     if(c.classList.contains('dir')){const d=DIRS.find(x=>x.k===c.dataset.id);c.classList.toggle('seen',!!(d&&d.f.length&&d.f.every(id=>filmState(id).seen)));return}
     const e=s[c.dataset.id];c.classList.toggle('seen',!!(e&&e.any&&e.all))});
 }
+window.__progMark=()=>markChipsSeen();
 function buildShell(){
   const p=$('#prog');
   p.textContent='';
@@ -1953,13 +2022,23 @@ function buildShell(){
 }
 
 /* ---------- chargement ---------- */
+/* retire du planning les films qui ne sont plus au catalogue (ex. un film supprimé) ; renvoie les jours modifiés */
+function pruneOrphans(p){
+  const ch=[];
+  Object.keys(p).forEach(d=>{const n=p[d];if(!n||!Array.isArray(n.items))return;
+    const k=n.items.filter(it=>it.f==null||byId.has(it.f));
+    if(k.length!==n.items.length){n.items=k;ch.push(d)}});
+  return ch;
+}
 function applySnapshot(snap){
   const np={};
   snap.docs.forEach(d=>{
     const data=d.data();if(!data||!data.nights)return;
     Object.keys(data.nights).forEach(day=>{const n=data.nights[day];if(n&&Array.isArray(n.items))np[day]=JSON.parse(JSON.stringify(n))});
   });
+  const gone=pruneOrphans(np);
   plan=np;planVer++;
+  gone.forEach(d=>touch(d));
 }
 let started=false;
 async function start(){
@@ -1967,7 +2046,7 @@ async function start(){
   computeRanks();render();
   const t=setTimeout(()=>{if(!loaded){
     // base indisponible : on retombe sur la copie de cet appareil
-    try{const l=JSON.parse(localStorage.getItem('planning-v1')||'null');if(l){plan=l;planVer++}}catch(e){}
+    try{const l=JSON.parse(localStorage.getItem('planning-v1')||'null');if(l){pruneOrphans(l);plan=l;planVer++}}catch(e){}
     if(Object.keys(plan).length){loaded=true;status('Hors ligne : copie de cet appareil');}else failed=true;
     render();
   }},14000);
@@ -1980,7 +2059,7 @@ async function start(){
   try{posters=Object.assign(JSON.parse(localStorage.getItem('posters-v1')||'{}'),posters)}catch(e){}
   if(!db){
     clearTimeout(t);
-    try{const l=JSON.parse(localStorage.getItem('planning-v1')||'null');if(l){plan=l;planVer++}}catch(e){}
+    try{const l=JSON.parse(localStorage.getItem('planning-v1')||'null');if(l){pruneOrphans(l);plan=l;planVer++}}catch(e){}
     try{topIds=topClean(JSON.parse(localStorage.getItem('top-v1')||'null'))}catch(e){}
     topLoaded=true;
     loaded=Object.keys(plan).length>0;failed=!loaded;status('Base indisponible');render();return;
@@ -2185,6 +2264,7 @@ function init(){
   buildNav();
   buildShell();
   window.addEventListener('hashchange',()=>{if(!MPA){restoreNav();route()}});
+  window.addEventListener('tl-films',()=>{if(currentPage()!=='tierlist'&&loaded)render()});
   window.addEventListener('tl-state',()=>{computeRanks();if(currentPage()!=='tierlist'&&loaded)render()});
   window.addEventListener('pagehide',()=>{if(dirty.size)flush();saveNav()});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty.size)flush()});

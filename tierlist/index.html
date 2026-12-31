@@ -9,7 +9,7 @@
 <link rel="icon" href="../icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tierlist et programme cinéma</title>
-<link rel="stylesheet" href="../programme.css?v=202612311539">
+<link rel="stylesheet" href="../programme.css?v=202612311550">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -48,11 +48,21 @@ button.primary{background:var(--accent);color:#241a05;border-color:var(--accent)
 #bar .hint{font-size:12.5px;color:var(--accent);margin-top:3px}
 #bar .x{margin-left:auto;flex:none}
 #save{font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent}
+.seg button.on{background:var(--ink);color:var(--bg)}
+body.tl-films #tlwrap{display:none}
+#fwrap{display:none}
+body.tl-films #fwrap{display:flex}
+body.v-programme #fwrap{display:none!important}
 </style>
 <nav id="nav" aria-label="Pages"></nav>
 <header>
   <div class="top">
-    <div class="meta"><span>Réalisateurs classés <b id="done">0</b> / <b id="total">0</b></span><span id="save" hidden></span>
+    <div class="meta"><span class="seg"><button id="mdDir" type="button" class="on">Réalisateurs</button><button id="mdFilm" type="button">Ordre des films</button></span>
+      <span id="cnt"><span id="cntlab">Réalisateurs classés</span> <b id="done">0</b> / <b id="total">0</b></span><span id="save" hidden></span>
+      <button id="hidesn" type="button">Masquer les films vus</button>
+      <button id="reset" type="button" hidden>Revenir à l’ordre automatique</button>
       <button id="sync" type="button" title="Reconstruit le programme à venir à partir de ton classement des réalisateurs">Synchroniser avec le calendrier</button>
       <button id="exp" class="primary" type="button">Voir mon classement</button></div>
   </div>
@@ -60,7 +70,7 @@ button.primary{background:var(--accent);color:#241a05;border-color:var(--accent)
 </header>
 
 <style>
-#tiers{flex:1;min-height:0;overflow-y:auto;padding:12px 18px 16px;-webkit-overflow-scrolling:touch}
+#tiers,#ftiers{flex:1;min-height:0;overflow-y:auto;padding:12px 18px 16px;-webkit-overflow-scrolling:touch}
 .tier{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--panel);margin-bottom:8px;min-height:68px}
 .lab{flex:none;width:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}
 .lab .n{font-family:var(--display);font-size:33px;font-weight:700;line-height:1}
@@ -73,16 +83,16 @@ button.primary{background:var(--accent);color:#241a05;border-color:var(--accent)
 <main id="tiers"></main>
 
 <style>
-#poolwrap{flex:none;height:38%;min-height:170px;border-top:2px solid var(--line);background:#120f15;display:flex;flex-direction:column}
+#poolwrap,#fpoolwrap{flex:none;height:38%;min-height:170px;border-top:2px solid var(--line);background:#120f15;display:flex;flex-direction:column}
 #poolwrap.big{height:72%}
 .ph{flex:none;display:flex;align-items:center;gap:8px;padding:8px 18px;flex-wrap:wrap}
 .ph h2{margin:0;font-family:var(--display);font-size:17.5px;font-weight:600;margin-right:auto}
 .ph h2 span{font-family:var(--body);font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
 input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:6px 9px;width:150px;min-width:0}
-#pool{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 16px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;-webkit-overflow-scrolling:touch}
+#pool,#fpool{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 16px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;-webkit-overflow-scrolling:touch}
 .legend{font-size:12px;color:var(--mute);padding:0 18px 4px;flex:none}
 </style>
-<section id="poolwrap">
+<section id="poolwrap" class="pw">
   <div class="ph"><h2>À classer<span id="pc"></span></h2>
     <input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher"></div>
   <div class="legend">Plus un réalisateur est haut, plus tôt ses films passent au calendrier. Survole un nom pour voir ses films, dans l’ordre prévu.</div>
@@ -99,6 +109,7 @@ input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:v
 .chip.doc.wait{border-left-color:var(--doc)}
 .chip.sel{outline:3px solid var(--accent);outline-offset:1px}
 .chip.dir{max-width:none;padding:7px 11px;font-size:14.5px;font-weight:700}
+.chip.film{max-width:230px}
 .chip .tag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.4px;background:var(--paper-ink);color:var(--paper);border-radius:1.5px;padding:1px 4px;margin-left:5px;vertical-align:1px}
 .ghost{opacity:.35}
 .dragging{opacity:.95;box-shadow:0 8px 22px rgba(0,0,0,.55)}
@@ -129,10 +140,10 @@ input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:v
   <div class="row"><span class="msg" id="cmsg"></span><button id="cp" class="primary" type="button">Copier</button></div>
 </div></div>
 
-<script src="../shim.js?v=202612311539"></script>
+<script src="../shim.js?v=202612311550"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-<link rel="stylesheet" href="../theme.css?v=202612311539">
-<script src="../catalog.js?v=202612311539"></script>
+<link rel="stylesheet" href="../theme.css?v=202612311550">
+<script src="../catalog.js?v=202612311550"></script>
 <script>
 if(typeof FILMS==='undefined'||typeof DIRS==='undefined'){document.body.textContent='Catalogue introuvable (catalog.js). Recharge la page.';throw new Error('catalog')}
 const TIERS=[["Tout de suite","#c8553d"],["Très envie","#d9803f"],["Envie","#dba94a"],["Plutôt envie","#b3b04d"],["Curieuse","#7fae6a"],["Neutre","#58a39a"],["Plus tard","#4f8fb5"],["Un jour","#6a7bb8"],["Peu envie","#8a71a8"],["Tout au fond","#6e6a78"]];
@@ -154,33 +165,87 @@ function mk(d){
   const c=document.createElement('div');c.className='chip dir';c.dataset.id=d.k;c.textContent=d.n;
   c.dataset.q=d.n.toLowerCase();return c;
 }
-const pool=$('#pool'), tiersEl=$('#tiers'), lists=[];
+/* deux tableaux : les réalisateurs, puis l'ordre des films (même mise en page) */
+const fw=$('#tlwrap').cloneNode(true);fw.id='fwrap';
+fw.querySelectorAll('[id]').forEach(e=>{e.id='f'+e.id});
+fw.querySelector('.legend').textContent='Les films suivent l’ordre de ton classement. Glisse un film dans un autre rang, ou ici pour le sortir du programme. Les films des réalisateurs non classés sont ici.';
+fw.querySelector('h2').firstChild.textContent='Hors programme';
+$('#tlwrap').after(fw);
+const mkTiers=el=>{const out=[];
+  TIERS.forEach(([cap,col],i)=>{
+    const row=document.createElement('div');row.className='tier';
+    const lab=document.createElement('div');lab.className='lab';lab.style.background=col;lab.style.color=lum(col)>.3?'#1d171f':'#fff';
+    const n=document.createElement('div');n.className='n';n.textContent=i+1;
+    const k=document.createElement('div');k.className='k';k.textContent=cap;lab.append(n,k);
+    const l=document.createElement('div');l.className='list';l.dataset.tier=i;
+    row.append(lab,l);el.appendChild(row);out.push(l);
+  });return out};
+fw.querySelector('#fpoolwrap').classList.add('pw');
+const pool=$('#pool'), tiersEl=$('#tiers'), lists=mkTiers(tiersEl);
+const fpool=$('#fpool'), flists=mkTiers($('#ftiers'));
 DIRS.forEach((d,i)=>{byKey.set(d.k,d);order.set(d.k,i);const c=mk(d);chips.set(d.k,c);pool.appendChild(c)});
-TIERS.forEach(([cap,col],i)=>{
-  const row=document.createElement('div');row.className='tier';
-  const lab=document.createElement('div');lab.className='lab';lab.style.background=col;lab.style.color=lum(col)>.3?'#1d171f':'#fff';
-  const n=document.createElement('div');n.className='n';n.textContent=i+1;
-  const k=document.createElement('div');k.className='k';k.textContent=cap;lab.append(n,k);
-  const l=document.createElement('div');l.className='list';l.dataset.tier=i;
-  row.append(lab,l);tiersEl.appendChild(row);lists.push(l);
-});
 $('#total').textContent=DIRS.length;
 
+/* film chips (créés à la demande) */
+const fchips=new Map(), forder=new Map();
+{let i=0;DIRS.forEach(d=>d.f.forEach(id=>{if(!forder.has(id)){forder.set(id,i++)}}))}
+function fmeta(f){return [f[2],f[3],f[8]?('environ '+fmtDur(f[8])):'durée à vérifier'].join(' · ')+(f[5]?' · 2 séances':'')+(f[4]?' · documentaire':'')}
+function mkFilm(id){
+  const f=fById.get(id);const d=window.TLCORE&&TLCORE.dirOf(id);
+  const c=document.createElement('div');c.className='chip film'+(f[4]?' doc':'');c.dataset.id=id;
+  const t=document.createElement('span');t.className='t';t.textContent=f[1];
+  if(f[4]){const g=document.createElement('span');g.className='tag';g.textContent='DOC';t.appendChild(g)}
+  const u=document.createElement('span');u.className='c';u.textContent=(d?d.n:f[2])+' · '+f[3];
+  c.append(t,u);c.dataset.q=(f[1]+' '+f[2]+' '+(d?d.n:'')+' '+f[3]).toLowerCase();return c;
+}
+
+let mode='dir';
+const board=()=>mode==='film'?{pool:fpool,lists:flists}:{pool,lists};
 function counts(){
-  const placed=lists.reduce((a,l)=>a+l.children.length,0);
+  const bd=board();
+  const placed=bd.lists.reduce((a,l)=>a+l.children.length,0);
   $('#done').textContent=placed;
-  const n=pool.querySelectorAll('.chip').length;
-  $('#pc').textContent=n?(n+' restants'):'tout est classé';
+  const n=bd.pool.querySelectorAll('.chip').length;
+  $(mode==='film'?'#fpc':'#pc').textContent=n?(n+' restants'):(mode==='film'?'aucun':'tout est classé');
+  if(mode==='film'){$('#cntlab').textContent='Films au programme';$('#total').textContent=placed+n}
+  else{$('#cntlab').textContent='Réalisateurs classés';$('#total').textContent=DIRS.length}
 }
 function keys(l){return [...l.children].map(c=>c.dataset.id)}
 function snapshotState(){return {tiers:lists.map(keys),at:stamp,n:DIRS.length}}
 window.__tlState=snapshotState;
 function tlChanged(){try{window.dispatchEvent(new Event('tl-state'))}catch(e){}}
 function changed(){
-  stamp=Date.now();counts();tlChanged();
-  const s=snapshotState();
-  try{localStorage.setItem(LS,JSON.stringify(s))}catch(e){}
+  stamp=Date.now();counts();
+  const sn=snapshotState();
+  try{localStorage.setItem(LS,JSON.stringify(sn))}catch(e){}
+  tlChanged();
   clearTimeout(timer);timer=setTimeout(saveDb,700);
+}
+/* ordre des films : on relit les rangs, et on note les films déplacés hors du rang de leur réalisateur */
+function filmsChanged(){
+  const v=TLCORE.view(),own=v.own;
+  const seq=flists.map(l=>[...l.children].map(c=>+c.dataset.id));
+  const moves={};
+  seq.forEach((a,t)=>a.forEach(id=>{if(own.get(id)!==t)moves[id]=t}));
+  [...fpool.children].forEach(c=>{const id=+c.dataset.id;if(own.has(id))moves[id]=-1});
+  TLCORE.commit(seq,moves);counts();$('#reset').hidden=false;
+}
+function renderFilms(){
+  const v=TLCORE.view();
+  v.seq.forEach((a,t)=>{flists[t].textContent='';a.forEach(id=>{if(!fchips.has(id))fchips.set(id,mkFilm(id));flists[t].appendChild(fchips.get(id))})});
+  fpool.textContent='';
+  v.pool.forEach(id=>{if(!fchips.has(id))fchips.set(id,mkFilm(id));fpool.appendChild(fchips.get(id))});
+  $('#reset').hidden=!TLCORE.edited();
+  try{window.__progMark&&window.__progMark()}catch(e){}
+  counts();
+}
+function setMode(m){
+  mode=m;select(null);hideTip();
+  document.body.classList.toggle('tl-films',m==='film');
+  $('#mdDir').classList.toggle('on',m==='dir');$('#mdFilm').classList.toggle('on',m==='film');
+  $('#reset').hidden=m!=='film'||!TLCORE.edited();
+  if(m==='film')renderFilms();else counts();
+  bar();
 }
 async function saveDb(){
   if(!dbh||!ready){ $('#save').textContent=dbh?'Sauvegarde en attente':'Enregistré sur cet appareil'; return}
@@ -188,6 +253,11 @@ async function saveDb(){
   catch(e){$('#save').textContent='Enregistré sur cet appareil'}
 }
 function insertPool(c){
+  if(c.classList.contains('film')){
+    const o=forder.get(+c.dataset.id);
+    const next=[...fpool.children].find(x=>x!==c&&forder.get(+x.dataset.id)>o);
+    fpool.insertBefore(c,next||null);return;
+  }
   const o=order.get(c.dataset.id);
   const next=[...pool.children].find(x=>x!==c&&order.get(x.dataset.id)>o);
   pool.insertBefore(c,next||null);
@@ -205,15 +275,20 @@ function applyState(s){
 function filmLine(f){return f[1]+' ('+f[3]+')'}
 function bar(){
   const b=$('#bar');b.innerHTML='';
-  if(!sel){b.className='';b.textContent='Survole un réalisateur (ou touche-le) pour voir ses films. Touche ensuite un rang, ou fais-le glisser dans un rang (appui long sur téléphone).';return}
-  const d=byKey.get(sel.dataset.id);b.className='on';
-  const w=document.createElement('div');
-  const t=document.createElement('div');t.className='t';t.textContent=d.n;
-  const c=document.createElement('div');c.className='c';c.textContent=summary(d);
+  if(!sel){b.className='';b.textContent=mode==='film'?'Survole un film (ou touche-le) pour lire sa fiche. Touche ensuite un rang, ou fais-le glisser (appui long sur téléphone) pour le placer ou le remonter dans l’ordre.':'Survole un réalisateur (ou touche-le) pour voir ses films. Touche ensuite un rang, ou fais-le glisser dans un rang (appui long sur téléphone).';return}
+  const w=document.createElement('div');b.className='on';
+  const t=document.createElement('div');t.className='t';
+  const c=document.createElement('div');c.className='c';
+  const nn=document.createElement('div');nn.className='nt';
+  if(sel.classList.contains('film')){
+    const f=fById.get(+sel.dataset.id);t.textContent=f[1];c.textContent=fmeta(f);nn.textContent=f[7]||'';
+  }else{
+    const d=byKey.get(sel.dataset.id);t.textContent=d.n;c.textContent=summary(d);
+    nn.textContent=filmsOf(d).map(f=>(seenOf(f[0])?'✓ ':'')+filmLine(f)).join(' · ');
+  }
   w.append(t,c);
   const hint=document.createElement('div');hint.className='c hint';hint.textContent='Touche un rang pour le placer';w.appendChild(hint);
-  const nn=document.createElement('div');nn.className='nt';
-  nn.textContent=filmsOf(d).map(f=>(seenOf(f[0])?'✓ ':'')+filmLine(f)).join(' · ');w.appendChild(nn);
+  w.appendChild(nn);
   const x=document.createElement('button');x.className='x';x.type='button';x.textContent='Annuler';x.addEventListener('click',e=>{e.stopPropagation();select(null)});
   w.style.flex='1';w.style.minWidth='0';
   b.append(w,x);
@@ -230,11 +305,17 @@ function nextInPool(c){
   return n;
 }
 function place(c,list){
-  const wasPool=c.parentNode===pool;
+  const bd=board();
+  const wasPool=c.parentNode===bd.pool;
   const nxt=wasPool?nextInPool(c):null;
-  if(list===pool)insertPool(c);else list.appendChild(c);
-  changed();
-  if(auto&&wasPool&&list!==pool&&nxt){select(nxt);nxt.scrollIntoView({block:'nearest'})}else select(null);
+  if(list===bd.pool)insertPool(c);
+  else if(mode==='film'){
+    /* un film qu'on monte (ou qu'on sort de « hors programme ») passe en tête du rang ; un film qu'on descend, en queue */
+    const fi=wasPool?-1:bd.lists.indexOf(c.parentNode),ti=bd.lists.indexOf(list);
+    if(fi<0||ti<fi)list.insertBefore(c,list.firstChild);else list.appendChild(c);
+  }else list.appendChild(c);
+  if(mode==='film')filmsChanged();else changed();
+  if(auto&&wasPool&&list!==bd.pool&&nxt){select(nxt);nxt.scrollIntoView({block:'nearest'})}else select(null);
 }
 document.addEventListener('click',e=>{
   if(Date.now()-lastDrag<350)return;
@@ -243,24 +324,34 @@ document.addEventListener('click',e=>{
   if(chip){select(chip===sel?null:chip);return}
   const tier=e.target.closest('.tier');
   if(tier&&sel){place(sel,tier.querySelector('.list'));return}
-  if(sel&&e.target.closest('#poolwrap')&&!e.target.closest('input,button')){
-    if(sel.parentNode===pool)select(null);else place(sel,pool);
+  if(sel&&e.target.closest('.pw')&&!e.target.closest('input,button')){
+    if(sel.parentNode===board().pool)select(null);else place(sel,board().pool);
   }
 });
-const opts={group:'films',animation:140,delay:220,delayOnTouchOnly:true,touchStartThreshold:6,forceFallback:true,fallbackOnBody:true,fallbackTolerance:4,ghostClass:'ghost',dragClass:'dragging',scroll:true,bubbleScroll:true,scrollSensitivity:70,scrollSpeed:14,
-  onStart:()=>{hideTip();select(null)},onEnd:()=>{lastDrag=Date.now();changed()}};
-[pool,...lists].forEach(l=>Sortable.create(l,opts));
+const sopts=g=>({group:g,animation:140,delay:220,delayOnTouchOnly:true,touchStartThreshold:6,forceFallback:true,fallbackOnBody:true,fallbackTolerance:4,ghostClass:'ghost',dragClass:'dragging',scroll:true,bubbleScroll:true,scrollSensitivity:70,scrollSpeed:14,
+  onStart:()=>{hideTip();select(null)},onEnd:()=>{lastDrag=Date.now();if(mode==='film')filmsChanged();else changed()}});
+[pool,...lists].forEach(l=>Sortable.create(l,sopts('dirs')));
+[fpool,...flists].forEach(l=>Sortable.create(l,sopts('films')));
 
 const tip=$('#tip');
 function hideTip(){tip.classList.remove('on')}
 function showTip(chip){
-  const d=byKey.get(chip.dataset.id);if(!d)return;
   tip.innerHTML='';
-  const a=document.createElement('div');a.className='tt';a.textContent=d.n;
-  const b=document.createElement('div');b.className='tm';b.textContent=summary(d);
-  const ul=document.createElement('ol');ul.className='tl';if(d.f.length>12)ul.classList.add('two');
-  filmsOf(d).forEach(f=>{const li=document.createElement('li');if(seenOf(f[0]))li.className='sn';li.textContent=(seenOf(f[0])?'✓ ':'')+filmLine(f);ul.appendChild(li)});
-  tip.append(a,b,ul);tip.classList.add('on');
+  if(chip.classList.contains('film')){
+    const f=fById.get(+chip.dataset.id);if(!f)return;
+    const a=document.createElement('div');a.className='tt';a.textContent=f[1];
+    const b=document.createElement('div');b.className='tm';b.textContent=fmeta(f);
+    const c=document.createElement('div');c.className='tn';c.textContent=f[7]||'Pas de fiche pour ce film.';
+    tip.append(a,b,c);
+  }else{
+    const d=byKey.get(chip.dataset.id);if(!d)return;
+    const a=document.createElement('div');a.className='tt';a.textContent=d.n;
+    const b=document.createElement('div');b.className='tm';b.textContent=summary(d);
+    const ul=document.createElement('ol');ul.className='tl';if(d.f.length>12)ul.classList.add('two');
+    filmsOf(d).forEach(f=>{const li=document.createElement('li');if(seenOf(f[0]))li.className='sn';li.textContent=(seenOf(f[0])?'✓ ':'')+filmLine(f);ul.appendChild(li)});
+    tip.append(a,b,ul);
+  }
+  tip.classList.add('on');
   const r=chip.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;
   let x=Math.min(Math.max(8,r.left),innerWidth-w-8);
   let y=r.bottom+8;if(y+hh>innerHeight-8)y=Math.max(8,r.top-hh-8);
@@ -271,12 +362,31 @@ if(matchMedia('(hover:hover)').matches){
   document.addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('.chip');if(c)hideTip()});
   document.addEventListener('scroll',hideTip,true);
 }
-$('#q').addEventListener('input',e=>{
+const qin=(inp,pl)=>inp.addEventListener('input',e=>{
   const v=e.target.value.trim().toLowerCase();
-  pool.querySelectorAll('.chip').forEach(c=>c.classList.toggle('hide',!!v&&!c.dataset.q.includes(v)));
+  pl.querySelectorAll('.chip').forEach(c=>c.classList.toggle('hide',!!v&&!c.dataset.q.includes(v)));
 });
+qin($('#q'),pool);qin($('#fq'),fpool);
+$('#mdDir').addEventListener('click',()=>setMode('dir'));
+$('#mdFilm').addEventListener('click',()=>setMode('film'));
+{let t=null;$('#reset').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  if(!t){b.textContent='Confirmer : tout remettre en auto ?';t=setTimeout(()=>{b.textContent='Revenir à l’ordre automatique';t=null},3500);return}
+  clearTimeout(t);t=null;b.textContent='Revenir à l’ordre automatique';TLCORE.reset();renderFilms();
+})}
+window.addEventListener('tl-state',()=>{if(mode==='film')renderFilms()});
 
+function exportFilms(){
+  let n=0;const out=[];
+  out.push('ORDRE DES FILMS — '+$('#done').textContent+' films au programme');out.push('Dans un rang, l’ordre va de gauche à droite : c’est l’ordre de visionnage.');out.push('');
+  flists.forEach((l,i)=>{
+    const a=[...l.children].map(c=>fById.get(+c.dataset.id));out.push('== '+(i+1)+' · '+TIERS[i][0]+' ('+a.length+') ==');
+    a.forEach(f=>{n++;out.push(n+'. '+f[1]+' ('+f[2]+', '+f[3]+')')});out.push('');
+  });
+  return out.join('\n');
+}
 function exportText(){
+  if(mode==='film')return exportFilms();
   let n=0;const out=[];
   out.push('TIERLIST DES RÉALISATEURS — '+$('#done').textContent+' classés sur '+DIRS.length);
   out.push('Plus un réalisateur est haut, plus tôt ses films passent au calendrier. Dans un rang, l’ordre va de gauche à droite.');out.push('');
@@ -319,6 +429,6 @@ counts();bar();
   }catch(e){$('#save').textContent='Enregistré sur cet appareil'}
 })();
 </script>
-<script src="../programme.js?v=202612311539"></script>
+<script src="../programme.js?v=202612311550"></script>
 </body>
 </html>
