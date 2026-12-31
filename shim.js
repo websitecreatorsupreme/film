@@ -15,7 +15,7 @@
       Object.keys(d.planning||{}).forEach(k=>{store['planning/'+k]=d.planning[k]});
       if(d.tierlist)store['tierlist/state']={tiers:d.tierlist.tiers,n:d.tierlist.n,at:Date.now()};
       if(d.tierlistDir)store['tierlist/dir']={tiers:d.tierlistDir.tiers,n:d.tierlistDir.n,at:Date.now()};
-      if(d.tierlistFilms)store['tierlist/films']={seq:d.tierlistFilms.seq,moves:d.tierlistFilms.moves||{},at:d.tierlistFilms.at||Date.now()};
+      if(d.tierlistFilms)store['tierlist/films']={seq:d.tierlistFilms.seq,moves:d.tierlistFilms.moves||{},at:d.tierlistFilms.at||Date.now(),period:d.tierlistFilms.period||{from:null,to:null}};
       if(d.top&&Array.isArray(d.top.ids))store['top/state']={ids:d.top.ids,at:Date.now()};
       if(d.posters&&!localStorage.getItem('posters-v1'))localStorage.setItem('posters-v1',JSON.stringify(d.posters));
       persist();
