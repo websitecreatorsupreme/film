@@ -1694,7 +1694,7 @@ function renderCal(){
     h('b',{id:'p-year',class:'p-year'},first.slice(0,4)),
     h('button',{type:'button',class:'p-soft p-todaybtn',onclick:()=>{calScroll();updateYear()}},'Aujourd’hui'),h('span',{class:'p-sp'}),
     h('button',{type:'button',class:'p-soft',onclick:()=>{const q=()=>{const e=body()&&body().querySelector('.p-cal.today');return e?e.getBoundingClientRect().top:null};const t0=q();if(calAll){calAll=false;calOpen=null;calHide.clear()}else{calAll=true;calHide.clear()}render();const t1=q();if(t0!=null&&t1!=null)body().scrollTop+=t1-t0}},calAll?'Tout replier':'Tout déplier'),
-    h('div',{class:'p-calact'},h('button',{type:'button',onclick:openSync},'Synchroniser'),h('button',{type:'button',onclick:openBackup},'Sauvegarde'),MPA?h('button',{type:'button',onclick:openPublish},'Publier',ghDirty()?h('span',{class:'p-dot'}):null):null,h('button',{type:'button',class:icsDone()===icsSig()?'':'primary',onclick:openExport},'Exporter'))));
+    h('div',{class:'p-calact'},h('button',{type:'button',title:'Repousse tout le programme d’un jour, à partir de demain',onclick:()=>{const d=addDays(today(),1);if(Object.keys(plan).some(x=>x>=d))shiftFrom(d,1);else toast('Rien à décaler à partir de demain.')}},'Décaler d’un jour'),h('button',{type:'button',onclick:openSync},'Synchroniser'),h('button',{type:'button',onclick:openBackup},'Sauvegarde'),MPA?h('button',{type:'button',onclick:openPublish},'Publier',ghDirty()?h('span',{class:'p-dot'}):null):null,h('button',{type:'button',class:icsDone()===icsSig()?'':'primary',onclick:openExport},'Exporter'))));
   const list=h('div');
   for(let day=s;day<=e;day=addDays(day,1)){
     const n=plan[day];
