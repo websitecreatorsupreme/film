@@ -84,7 +84,7 @@ window.__filmSeen=id=>{try{return !!filmState(id).seen}catch(e){return false}};
 async function tlLoad(){
   try{
     const f=await db.doc('tierlist/films').get();
-    if(f.exists){const d=f.data();if(d&&(d.at||0)>(tlf.at||0)){tlf={seq:(d.seq||[]).map(a=>String(a).split(',').filter(Boolean).map(Number)),moves:d.moves||{},at:d.at||0};if(!tlf.seq.some(a=>a.length)&&!Object.keys(tlf.moves).length)tlf.seq=null;try{localStorage.setItem(TLF_LS,JSON.stringify(tlf))}catch(e){}}}
+    if(f.exists){const d=f.data();if(d&&(d.at||0)>(tlf.at||0)){tlf={seq:(d.seq||[]).map(a=>String(a).split(',').filter(Boolean).map(Number)),moves:d.moves||{},at:d.at||0,period:perClean(d.period)};syncPeriodInputs();if(!tlf.seq.some(a=>a.length)&&!Object.keys(tlf.moves).length)tlf.seq=null;try{localStorage.setItem(TLF_LS,JSON.stringify(tlf))}catch(e){}}}
     const o=await db.doc('tierlist/state').get();if(o.exists){const d=o.data();if(d&&d.tiers)oldTier={tiers:d.tiers,n:d.n}}
     const n=await db.doc('tierlist/dir').get();
     if(n.exists){
@@ -106,9 +106,14 @@ function computeRanks(){
 /* ---------- ordre des films : calculé à partir des réalisateurs, puis retouché à la main ---------- */
 const dirOfFilm=new Map();DIRS.forEach(d=>d.f.forEach(id=>{if(!dirOfFilm.has(id))dirOfFilm.set(id,d)}));
 const TLF_LS='tierlist-films-v1';
-let tlf={seq:null,moves:{},at:0};   // seq : id des films par rang, enregistré seulement après une retouche ; moves : film → rang (-1 = hors programme)
-function tlfLoad(){try{const l=JSON.parse(localStorage.getItem(TLF_LS)||'null');if(l)tlf={seq:Array.isArray(l.seq)?l.seq.map(a=>Array.isArray(a)?a.map(Number):String(a).split(',').filter(Boolean).map(Number)):null,moves:l.moves||{},at:l.at||0}}catch(e){}}
+let tlf={seq:null,moves:{},at:0,period:{from:null,to:null}};   // seq : id des films par rang, enregistré seulement après une retouche ; moves : film → rang (-1 = hors programme)
+function perClean(p){const n=v=>{v=parseInt(v,10);return Number.isFinite(v)&&v>1800&&v<2200?v:null};return {from:n(p&&p.from),to:n(p&&p.to)}}
+/* période de sortie choisie dans la Tierlist : les films hors période restent listés chez le réalisateur, mais ne sont ni classés ni programmés */
+function inPeriod(id){const f=byId.get(id);if(!f)return false;const p=tlf.period||{};return !((p.from&&f[3]<p.from)||(p.to&&f[3]>p.to))}
+function syncPeriodInputs(){const a=document.getElementById('pfrom'),b=document.getElementById('pto');const p=tlf.period||{};if(a&&document.activeElement!==a)a.value=p.from||'';if(b&&document.activeElement!==b)b.value=p.to||''}
+function tlfLoad(){try{const l=JSON.parse(localStorage.getItem(TLF_LS)||'null');if(l)tlf={seq:Array.isArray(l.seq)?l.seq.map(a=>Array.isArray(a)?a.map(Number):String(a).split(',').filter(Boolean).map(Number)):null,moves:l.moves||{},at:l.at||0,period:perClean(l.period)}}catch(e){}}
 tlfLoad();
+syncPeriodInputs();
 function dirTiers(){
   const s=readTierState();
   const out=Array.from({length:10},()=>[]);
@@ -123,9 +128,9 @@ function dirTierMap(dt){
 function tlfAuto(dt,moves){
   const dk=new Map(DIRS.map(d=>[d.k,d]));const own=dirTierMap(dt);
   const A=Array.from({length:10},()=>[]),up=Array.from({length:10},()=>[]),down=Array.from({length:10},()=>[]);
-  dt.forEach((a,t)=>a.forEach(k=>{const d=dk.get(k);if(d)d.f.forEach(id=>{if(!(id in moves)&&!A[t].includes(id))A[t].push(id)})}));
+  dt.forEach((a,t)=>a.forEach(k=>{const d=dk.get(k);if(d)d.f.forEach(id=>{if(!(id in moves)&&!A[t].includes(id)&&inPeriod(id))A[t].push(id)})}));
   Object.keys(moves).map(Number).sort((a,b)=>a-b).forEach(id=>{
-    const t=moves[id];if(!(t>=0&&t<10)||!dirOfFilm.has(id))return;
+    const t=moves[id];if(!(t>=0&&t<10)||!dirOfFilm.has(id)||!inPeriod(id))return;
     (own.has(id)&&t>own.get(id)?down:up)[t].push(id);
   });
   return A.map((a,t)=>[...up[t],...a,...down[t]]);
@@ -146,12 +151,12 @@ function tlfMerge(auto,seq){
 let tlfCache=null,tlfKey='';
 function tlfView(){
   const dt=dirTiers();
-  const key=JSON.stringify([dt,tlf.seq,tlf.moves]);
+  const key=JSON.stringify([dt,tlf.seq,tlf.moves,tlf.period]);
   if(tlfCache&&key===tlfKey)return tlfCache;
   const moves={};Object.keys(tlf.moves||{}).forEach(k=>{moves[+k]=+tlf.moves[k]});
   const seq=tlfMerge(tlfAuto(dt,moves),tlf.seq);
   const placed=new Set(seq.flat());
-  const pool=[];DIRS.forEach(d=>d.f.forEach(id=>{if(!placed.has(id)&&byId.has(id)&&!pool.includes(id))pool.push(id)}));
+  const pool=[];DIRS.forEach(d=>d.f.forEach(id=>{if(!placed.has(id)&&byId.has(id)&&inPeriod(id)&&!pool.includes(id))pool.push(id)}));
   tlfKey=key;tlfCache={seq,pool,own:dirTierMap(dt)};
   return tlfCache;
 }
@@ -160,22 +165,28 @@ function tlfSave(){
   clearTimeout(tlfTimer);
   tlfTimer=setTimeout(async()=>{
     if(!db)return;
-    try{await db.doc('tierlist/films').set({seq:(tlf.seq||[]).map(a=>a.join(',')),moves:tlf.moves,at:tlf.at})}catch(e){}
+    try{await db.doc('tierlist/films').set({seq:(tlf.seq||[]).map(a=>a.join(',')),moves:tlf.moves,at:tlf.at,period:tlf.period})}catch(e){}
   },300);
 }
-window.addEventListener('pagehide',()=>{if(tlfTimer){clearTimeout(tlfTimer);tlfTimer=null;try{db&&db.doc('tierlist/films').set({seq:(tlf.seq||[]).map(a=>a.join(',')),moves:tlf.moves,at:tlf.at})}catch(e){}}});
+window.addEventListener('pagehide',()=>{if(tlfTimer){clearTimeout(tlfTimer);tlfTimer=null;try{db&&db.doc('tierlist/films').set({seq:(tlf.seq||[]).map(a=>a.join(',')),moves:tlf.moves,at:tlf.at,period:tlf.period})}catch(e){}}});
 function tlfCommit(seq,moves){
-  tlf={seq:seq.map(a=>a.slice()),moves,at:Date.now()};
+  tlf={seq:seq.map(a=>a.slice()),moves,at:Date.now(),period:tlf.period};
   try{localStorage.setItem(TLF_LS,JSON.stringify(tlf))}catch(e){}
   computeRanks();tlfSave();
   try{window.dispatchEvent(new Event('tl-films'))}catch(e){}
 }
 function tlfReset(){
-  tlf={seq:null,moves:{},at:Date.now()};
+  tlf={seq:null,moves:{},at:Date.now(),period:tlf.period};
   try{localStorage.setItem(TLF_LS,JSON.stringify(tlf))}catch(e){}
   computeRanks();tlfSave();
 }
-window.TLCORE={view:tlfView,commit:tlfCommit,reset:tlfReset,dirOf:id=>dirOfFilm.get(id)||null,edited:()=>!!(tlf.seq||Object.keys(tlf.moves||{}).length)};
+function tlfSetPeriod(from,to){
+  tlf={...tlf,period:perClean({from,to}),at:Date.now()};
+  try{localStorage.setItem(TLF_LS,JSON.stringify(tlf))}catch(e){}
+  computeRanks();tlfSave();
+  try{window.dispatchEvent(new Event('tl-period'));window.dispatchEvent(new Event('tl-films'))}catch(e){}
+}
+window.TLCORE={view:tlfView,commit:tlfCommit,reset:tlfReset,setPeriod:tlfSetPeriod,period:()=>({...tlf.period}),inPeriod,dirOf:id=>dirOfFilm.get(id)||null,edited:()=>!!(tlf.seq||Object.keys(tlf.moves||{}).length)};
 
 /* ---------- planning : accès ---------- */
 function nightOf(day,create){
@@ -667,11 +678,12 @@ async function openSync(){
       h('div',{class:'p-panel',style:'display:grid;gap:10px'},
         h('label',{style:'display:flex;align-items:center;gap:10px;flex-wrap:wrap'},h('span',null,'À partir du'),date),
         h('div',{style:'display:flex;align-items:center;gap:10px;flex-wrap:wrap'},h('span',null,'Films par soir'),seg),
-        opts.per==null?h('div',{class:'p-mute'},'Auto : un ou deux films selon leur durée, un documentaire avec une fiction.'):null),
+        opts.per==null?h('div',{class:'p-mute'},'Auto : un ou deux films selon leur durée, un documentaire avec une fiction.'):null,
+        (()=>{const p=tlf.period||{};return p.from||p.to?h('div',{class:'p-mute'},'Période de sortie (Tierlist) : '+(p.from?'de '+p.from+' ':'')+(p.to?'à '+p.to:'')):null})()),
       h('div',null,
         h('div',null,s.films.length+' films, répartis sur '+s.nights.length+' soirées'+(s.dates.length?', du '+dayLabel(s.dates[0],true)+' au '+dayLabel(last,true):'')+'.'),
         s.added.length?h('div',{class:'p-mute',style:'margin-top:6px'},s.added.length+' film'+(s.added.length>1?'s':'')+' classé'+(s.added.length>1?'s':'')+' pas encore au calendrier : '+names(s.added)+'.'):h('div',{class:'p-mute',style:'margin-top:6px'},'Aucun nouveau film à ajouter.'),
-        s.dropped.length?h('div',{class:'p-warn p-panel',style:'margin-top:8px'},s.dropped.length+' film'+(s.dropped.length>1?'s':'')+' du calendrier ne sont pas dans un réalisateur classé et seront retiré'+(s.dropped.length>1?'s':'')+' : '+names(s.dropped)+'.'):null),
+        s.dropped.length?h('div',{class:'p-warn p-panel',style:'margin-top:8px'},s.dropped.length+' film'+(s.dropped.length>1?'s':'')+' du calendrier ne sont pas dans un réalisateur classé (ou sont hors de la période choisie) et seront retiré'+(s.dropped.length>1?'s':'')+' : '+names(s.dropped)+'.'):null),
       h('div',{class:'p-mute'},'Ne bougent pas : les films vus, les soirées avant cette date, les séances programmées à la main ou verrouillées'+(lockedN?' ('+lockedN+' soirée'+(lockedN>1?'s':'')+' à partir de cette date)':'')+'. Dans le calendrier, tu pourras ensuite déplacer ce que tu veux, sans limite par soir.'),
       h('div',{class:'p-mute'},'Tu pourras annuler juste après.'),
       h('div',{class:'p-row'},h('span',{class:'p-sp'}),
@@ -1762,7 +1774,7 @@ function backupData(){
   const tl=window.__tlState?window.__tlState():null;
   const months=[...new Set(Object.keys(plan).map(d=>d.slice(0,7)))].sort();
   const planning={};months.forEach(mk=>{planning[mk]=monthDoc(mk)});
-  return {kind:'cine-backup',v:3,at:Date.now(),tierlistDir:tl?{tiers:tl.tiers.map(a=>a.join(',')),n:tl.n}:null,tierlistFilms:(tlf.seq||Object.keys(tlf.moves||{}).length)?{seq:(tlf.seq||[]).map(a=>a.join(',')),moves:tlf.moves,at:tlf.at}:null,tierlist:oldTier,top:{ids:topIds.slice()},planning,posters};
+  return {kind:'cine-backup',v:3,at:Date.now(),tierlistDir:tl?{tiers:tl.tiers.map(a=>a.join(',')),n:tl.n}:null,tierlistFilms:(tlf.seq||Object.keys(tlf.moves||{}).length||tlf.period.from||tlf.period.to)?{seq:(tlf.seq||[]).map(a=>a.join(',')),moves:tlf.moves,at:tlf.at,period:tlf.period}:null,tierlist:oldTier,top:{ids:topIds.slice()},planning,posters};
 }
 function backupPanel(out){
   const msg=h('div',{class:'p-mute',style:'margin-top:8px'});
@@ -1797,7 +1809,7 @@ async function restoreBackup(d,msg){
     for(const mk of Object.keys(d.planning))await db.doc('planning/'+mk).set(d.planning[mk]);
     for(const mk of old)if(!d.planning[mk])await db.doc('planning/'+mk).set({nights:{},v:1});
     if(d.tierlist)await db.doc('tierlist/state').set({tiers:d.tierlist.tiers,n:d.tierlist.n,at:Date.now()});
-    await db.doc('tierlist/films').set(d.tierlistFilms?{seq:d.tierlistFilms.seq,moves:d.tierlistFilms.moves||{},at:Date.now()}:{seq:[],moves:{},at:Date.now()});
+    await db.doc('tierlist/films').set(d.tierlistFilms?{seq:d.tierlistFilms.seq,moves:d.tierlistFilms.moves||{},at:Date.now(),period:d.tierlistFilms.period||{from:null,to:null}}:{seq:[],moves:{},at:Date.now(),period:{from:null,to:null}});
     if(d.tierlistDir)await db.doc('tierlist/dir').set({tiers:d.tierlistDir.tiers,n:d.tierlistDir.n,at:Date.now()});
     if(d.top&&Array.isArray(d.top.ids))await db.doc('top/state').set({ids:topClean(d.top.ids),at:Date.now()});
     try{if(d.posters&&Object.keys(d.posters).length)localStorage.setItem('posters-v1',JSON.stringify(Object.assign({},posters,d.posters)))}catch(e){}

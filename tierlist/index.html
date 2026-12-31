@@ -9,7 +9,7 @@
 <link rel="icon" href="../icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tierlist et programme cinéma</title>
-<link rel="stylesheet" href="../programme.css?v=202612311634">
+<link rel="stylesheet" href="../programme.css?v=202612311757">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -48,6 +48,10 @@ button.primary{background:var(--accent);color:#241a05;border-color:var(--accent)
 #bar .hint{font-size:12.5px;color:var(--accent);margin-top:3px}
 #bar .x{margin-left:auto;flex:none}
 #save{font-size:13px}
+#per{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+#per input{width:72px;padding:6px 8px;background:transparent;color:inherit;border:1px solid var(--line);border-radius:3px;font:inherit}
+#tip .tl li.out{opacity:.4}
+#tip .tl li .hp{font-size:11.5px;font-style:italic}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .seg button{border:0;border-radius:0;background:transparent}
 .seg button.on{background:var(--ink);color:var(--bg)}
@@ -61,6 +65,7 @@ body.v-programme #fwrap{display:none!important}
   <div class="top">
     <div class="meta"><span class="seg"><button id="mdDir" type="button" class="on">Réalisateurs</button><button id="mdFilm" type="button">Ordre des films</button></span>
       <span id="cnt"><span id="cntlab">Réalisateurs classés</span> <b id="done">0</b> / <b id="total">0</b></span><span id="save" hidden></span>
+      <span id="per" title="Seuls les films sortis dans cette période sont classés et programmés"><span>Sorties de</span><input id="pfrom" type="number" inputmode="numeric" min="1890" max="2100" placeholder="début"><span>à</span><input id="pto" type="number" inputmode="numeric" min="1890" max="2100" placeholder="fin"></span>
       <button id="hidesn" type="button">Masquer les films vus</button>
       <button id="reset" type="button" hidden>Revenir à l’ordre automatique</button>
       <button id="sync" type="button" title="Reconstruit le programme à venir à partir de ton classement des réalisateurs">Synchroniser avec le calendrier</button>
@@ -140,10 +145,10 @@ input[type=search]{font:inherit;font-size:15.5px;background:var(--panel);color:v
   <div class="row"><span class="msg" id="cmsg"></span><button id="cp" class="primary" type="button">Copier</button></div>
 </div></div>
 
-<script src="../shim.js?v=202612311634"></script>
+<script src="../shim.js?v=202612311757"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-<link rel="stylesheet" href="../theme.css?v=202612311634">
-<script src="../catalog.js?v=202612311634"></script>
+<link rel="stylesheet" href="../theme.css?v=202612311757">
+<script src="../catalog.js?v=202612311757"></script>
 <script>
 if(typeof FILMS==='undefined'||typeof DIRS==='undefined'){document.body.textContent='Catalogue introuvable (catalog.js). Recharge la page.';throw new Error('catalog')}
 const TIERS=[["Tout de suite","#c8553d"],["Très envie","#d9803f"],["Envie","#dba94a"],["Plutôt envie","#b3b04d"],["Curieuse","#7fae6a"],["Neutre","#58a39a"],["Plus tard","#4f8fb5"],["Un jour","#6a7bb8"],["Peu envie","#8a71a8"],["Tout au fond","#6e6a78"]];
@@ -157,9 +162,10 @@ function lum(h){const v=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<
 function fmtDur(d){if(!d)return '';const h=Math.floor(d/60),m=d%60;return h?(h+' h'+(m?' '+String(m).padStart(2,'0'):'')):(m+' min')}
 function seenOf(id){try{return !!(window.__filmSeen&&window.__filmSeen(id))}catch(e){return false}}
 function filmsOf(d){return d.f.map(id=>fById.get(id)).filter(Boolean)}
+function inPer(id){try{return window.TLCORE?TLCORE.inPeriod(id):true}catch(e){return true}}
 function summary(d){
-  const fs=filmsOf(d),n=fs.length,s=fs.filter(f=>seenOf(f[0])).length;
-  return n+' film'+(n>1?'s':'')+(s?' · '+s+' vu'+(s>1?'s':''):'');
+  const fs=filmsOf(d),n=fs.length,s=fs.filter(f=>seenOf(f[0])).length,o=fs.filter(f=>!inPer(f[0])).length;
+  return n+' film'+(n>1?'s':'')+(s?' · '+s+' vu'+(s>1?'s':''):'')+(o?' · '+o+' hors période':'');
 }
 function mk(d){
   const c=document.createElement('div');c.className='chip dir';c.dataset.id=d.k;c.textContent=d.n;
@@ -284,7 +290,7 @@ function bar(){
     const f=fById.get(+sel.dataset.id);t.textContent=f[1];c.textContent=fmeta(f);nn.textContent=f[7]||'';
   }else{
     const d=byKey.get(sel.dataset.id);t.textContent=d.n;c.textContent=summary(d);
-    nn.textContent=filmsOf(d).map(f=>(seenOf(f[0])?'✓ ':'')+filmLine(f)).join(' · ');
+    nn.textContent=filmsOf(d).map(f=>(seenOf(f[0])?'✓ ':'')+filmLine(f)+(inPer(f[0])?'':' — hors période')).join(' · ');
   }
   w.append(t,c);
   const hint=document.createElement('div');hint.className='c hint';hint.textContent='Touche un rang pour le placer';w.appendChild(hint);
@@ -348,7 +354,8 @@ function showTip(chip){
     const a=document.createElement('div');a.className='tt';a.textContent=d.n;
     const b=document.createElement('div');b.className='tm';b.textContent=summary(d);
     const ul=document.createElement('ol');ul.className='tl';if(d.f.length>12)ul.classList.add('two');
-    filmsOf(d).forEach(f=>{const li=document.createElement('li');if(seenOf(f[0]))li.className='sn';li.textContent=(seenOf(f[0])?'✓ ':'')+filmLine(f);ul.appendChild(li)});
+    filmsOf(d).forEach(f=>{const li=document.createElement('li');const out=!inPer(f[0]);li.className=(seenOf(f[0])?'sn':'')+(out?' out':'');li.textContent=(seenOf(f[0])?'✓ ':'')+filmLine(f);
+      if(out){const hp=document.createElement('span');hp.className='hp';hp.textContent=' — hors période';li.appendChild(hp)}ul.appendChild(li)});
     tip.append(a,b,ul);
   }
   tip.classList.add('on');
@@ -375,6 +382,12 @@ $('#mdFilm').addEventListener('click',()=>setMode('film'));
   clearTimeout(t);t=null;b.textContent='Revenir à l’ordre automatique';TLCORE.reset();renderFilms();
 })}
 window.addEventListener('tl-state',()=>{if(mode==='film')renderFilms()});
+window.addEventListener('tl-period',()=>{if(mode==='film')renderFilms();if(sel&&sel.classList.contains('dir'))bar()});
+{const apply=()=>{
+  const g=id=>{const v=parseInt($(id).value,10);return Number.isFinite(v)?v:null};
+  if(window.TLCORE)TLCORE.setPeriod(g('#pfrom'),g('#pto'));
+};
+['#pfrom','#pto'].forEach(id=>$(id).addEventListener('change',apply))}
 
 function exportFilms(){
   let n=0;const out=[];
@@ -429,6 +442,6 @@ counts();bar();
   }catch(e){$('#save').textContent='Enregistré sur cet appareil'}
 })();
 </script>
-<script src="../programme.js?v=202612311634"></script>
+<script src="../programme.js?v=202612311757"></script>
 </body>
 </html>
