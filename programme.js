@@ -510,12 +510,33 @@ function unscheduledRanked(){
 /* ---------- synchronisation avec le classement ---------- */
 const HEAVY=new Set(["Les Enfants du paradis","Le Plaisir","Le Quai des brumes","Le Septième Sceau","La Source","Ordet","Un condamné à mort s'est échappé","Les Sentiers de la gloire","Les Fraises sauvages","Fanny et Alexandre","Le Silence de la mer","Brève Rencontre","Le Signe du lion","Sur les quais","La Grande Illusion"]);
 function isLocked(it){return !!(it.raw||it.seen||it.pin)}
-function mkUnits(films){
+/* parties d'un film déjà posées à la main (épinglées, vues ou séances libres verrouillées) : id → {p:Set, d1:date de la partie 1} */
+function lockedParts(){
+  const cov=new Map();
+  Object.keys(plan).sort().forEach(d=>plan[d].items.forEach(it=>{
+    if(it.f==null||!(it.seen||it.pin))return;
+    let c=cov.get(it.f);if(!c){c={p:new Set()};cov.set(it.f,c)}
+    const p=it.p||0;c.p.add(p);if(p<=1&&!c.d1)c.d1=d;
+  }));
+  return cov;
+}
+/* parties restant à programmer pour un film (les parties déjà verrouillées ou vues ne sont pas reprogrammées) */
+function missingParts(f,cov){
+  const c=cov&&cov.get(f[0]);
+  if(!f[5])return c?[]:[0];
+  if(c&&c.p.has(0))return [];
+  return [1,2].filter(p=>!(c&&c.p.has(p)));
+}
+function mkUnits(films,cov){
   const Q=[];
   films.forEach(f=>{
-    const r=ranks.get(f[0]);
-    if(f[5]){Q.push({f,part:1,parts:2,dur:filmDur(f,1),doc:!!f[4],pos:r.pos});Q.push({f,part:2,parts:2,dur:filmDur(f,2),doc:!!f[4],pos:r.pos})}
-    else Q.push({f,part:0,parts:1,dur:filmDur(f),doc:!!f[4],pos:r.pos});
+    const r=ranks.get(f[0]);const c=cov&&cov.get(f[0]);
+    const miss=missingParts(f,cov);
+    miss.forEach(p=>{
+      const u={f,part:p,parts:f[5]?2:1,dur:filmDur(f,p||undefined),doc:!!f[4],pos:r.pos};
+      if(p===2&&c&&c.d1&&c.p.has(1)){u.after=c.d1;u.at=addDays(c.d1,1)}   // la partie 2 doit passer après la partie 1 déjà placée
+      Q.push(u);
+    });
   });
   return Q;
 }
@@ -547,6 +568,7 @@ function schedule(queue,start,sortByRank,strict,per){
   const canHost=day=>info(day).ok;
   const takePartner=u=>{const j=q.findIndex(x=>x.f[0]===u.f[0]&&x.part===2);return j>=0?q.splice(j,1)[0]:null};
   const isP1=u=>u.parts===2&&u.part===1;
+  const okAt=(u,day)=>!u.after||day>u.after;   // partie 2 : jamais avant le soir de la partie 1
   while((q.length||carry)&&guard++<900){
     const inf=info(d);
     if(!inf.ok){d=addDays(d,1);continue}
@@ -555,8 +577,10 @@ function schedule(queue,start,sortByRank,strict,per){
     if(carry){night.push(carry);carry=null}
     if(inf.slots==null){
       if(!night.length){
-        let i=0;
-        if(isP1(q[0])&&!canHost(next)){i=q.findIndex(u=>!isP1(u));if(i<0)i=0}
+        let i=q.findIndex(u=>u.at&&u.at<=d);
+        if(i<0)i=q.findIndex(u=>okAt(u,d));
+        if(i<0){d=addDays(d,1);continue}
+        if(isP1(q[i])&&!canHost(next)){const k=q.findIndex(u=>!isP1(u)&&okAt(u,d));if(k>=0)i=k}
         const A=q.splice(i,1)[0];night=[A];
         if(isP1(A)){carry=takePartner(A)}
         else{
@@ -584,14 +608,15 @@ function schedule(queue,start,sortByRank,strict,per){
     }else{
       let remaining=inf.slots-night.length;
       while(remaining>0&&q.length){
-        let idx=-1;
-        for(let k=0;k<Math.min(10,q.length);k++){
+        let idx=q.findIndex(u=>u.at&&u.at<=d&&!night.length);
+        for(let k=0;idx<0&&k<Math.min(10,q.length);k++){
           const u=q[k];
+          if(!okAt(u,d))continue;
           if(isP1(u)&&(carry||!canHost(next)))continue;
           if(u.doc&&remaining===1&&!night.some(x=>!x.doc))continue;
           idx=k;break;
         }
-        if(idx<0){if(!night.length)idx=0;else break}
+        if(idx<0){if(!night.length){idx=q.findIndex(u=>okAt(u,d));if(idx<0)break}else break}
         const u=q.splice(idx,1)[0];night.push(u);remaining--;
         if(isP1(u))carry=takePartner(u);
       }
@@ -601,7 +626,7 @@ function schedule(queue,start,sortByRank,strict,per){
       }
     }
     if(sortByRank)night.sort((a,b)=>a.pos-b.pos);
-    res.push({day:d,units:night});
+    if(night.length)res.push({day:d,units:night});
     d=next;
   }
   return res;
@@ -622,13 +647,17 @@ function computeSync(mode,startDay,reorder,per){
   if(mode==='rank'){
     const ids=new Set();
     free.forEach(x=>{if(ranks.has(x.it.f))ids.add(x.it.f);else dropped.push(x.it.f)});
+    const cov=lockedParts();
     FILMS.forEach(f=>{
       if(!ranks.has(f[0])||ids.has(f[0]))return;
-      if(filmState(f[0]).any)return;
+      if(filmState(f[0]).any&&!(f[5]&&cov.has(f[0])&&missingParts(f,cov).length))return;
       ids.add(f[0]);added.push(f[0]);
     });
     films=[...ids].map(id=>byId.get(id)).sort((a,b)=>ranks.get(a[0]).pos-ranks.get(b[0]).pos);
-    queue=spaceUnits(mkUnits(films),4);
+    const units=mkUnits(films,cov);
+    const keep=new Set(units.map(u=>u.f[0]));
+    films=films.filter(f=>keep.has(f[0]));
+    queue=spaceUnits(units,4);
     dropped=[...new Set(dropped)];
   }else{
     queue=free.map(x=>unitFromItem(x.it));
@@ -1693,7 +1722,7 @@ function renderCal(){
     h('b',{id:'p-year',class:'p-year'},first.slice(0,4)),
     h('button',{type:'button',class:'p-soft p-todaybtn',onclick:()=>{calScroll();updateYear()}},'Aujourd’hui'),h('span',{class:'p-sp'}),
     h('button',{type:'button',class:'p-soft',onclick:()=>{const q=()=>{const e=body()&&body().querySelector('.p-cal.today');return e?e.getBoundingClientRect().top:null};const t0=q();if(calAll){calAll=false;calOpen=null;calHide.clear()}else{calAll=true;calHide.clear()}render();const t1=q();if(t0!=null&&t1!=null)body().scrollTop+=t1-t0}},calAll?'Tout replier':'Tout déplier'),
-    h('div',{class:'p-calact'},h('button',{type:'button',onclick:openSync},'Synchroniser'),h('button',{type:'button',onclick:openBackup},'Sauvegarde'),MPA?h('button',{type:'button',onclick:openPublish},'Publier',ghDirty()?h('span',{class:'p-dot'}):null):null,h('button',{type:'button',class:icsDone()===icsSig()?'':'primary',onclick:openExport},'Exporter'))));
+    h('div',{class:'p-calact'},h('button',{type:'button',onclick:openSync},'Synchroniser'),h('button',{type:'button',onclick:openBackup},'Sauvegarde'),h('button',{type:'button',onclick:openExport},'Exporter'),MPA?h('button',{type:'button','data-pub':'1',class:ghDirty()?'primary':'',onclick:openPublish},'Publier',ghDirty()?h('span',{class:'p-dot'}):null):null)));
   const list=h('div');
   for(let day=s;day<=e;day=addDays(day,1)){
     const n=plan[day];
@@ -1828,6 +1857,17 @@ const ghTok=()=>{try{return localStorage.getItem('gh-token')||''}catch(e){return
 const ghNum=k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}};
 const ghSet=(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,String(v))}catch(e){}};
 const ghDirty=()=>{try{return localStorage.getItem('sync-dirty')==='1'}catch(e){return false}};
+/* met à jour le bouton « Publier » (blanc + point) dès que l'état « non publié » change */
+function refreshPubBtn(){
+  document.querySelectorAll('[data-pub]').forEach(btn=>{
+    const d=ghDirty();btn.classList.toggle('primary',d);
+    const dot=btn.querySelector('.p-dot');
+    if(d&&!dot){const sp=document.createElement('span');sp.className='p-dot';btn.append(sp)}
+    else if(!d&&dot)dot.remove();
+  });
+}
+window.addEventListener('sync-dirty',refreshPubBtn);
+setInterval(refreshPubBtn,1500);
 const ghUrlOf=f=>'https://api.github.com/repos/'+GH.repo+'/contents/'+f;
 const ghUrl=ghUrlOf(GH.file);
 const GH_FEED='programme.ics',FEED_URL='https://websitecreatorsupreme.github.io/film/'+GH_FEED;

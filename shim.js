@@ -32,7 +32,7 @@
         const sig=x=>{if(x&&typeof x==='object'){const y=Object.assign({},x);delete y.at;return JSON.stringify(y)}return JSON.stringify(x)};
         const changed=sig(store[path])!==sig(d);
         store[path]=copy(d);persist();
-        if(changed&&(/^planning\//.test(path)||/^top\//.test(path)||(/^tierlist\//.test(path)&&Date.now()-t0>5000))){try{localStorage.setItem('sync-dirty','1')}catch(e){}}
+        if(changed&&(/^planning\//.test(path)||/^top\//.test(path)||(/^tierlist\//.test(path)&&Date.now()-t0>5000))){try{localStorage.setItem('sync-dirty','1');window.dispatchEvent(new Event('sync-dirty'))}catch(e){}}
         subs.slice().forEach(f=>f())},
       onSnapshot(next){const f=()=>next(mk(path));subs.push(f);f();return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}}}},
     collection(c){
