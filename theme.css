@@ -71,8 +71,8 @@ body.hide-seen .chip.seen{display:none}
 #bar .hint{color:#fff;opacity:.8}
 .list:empty::before{color:var(--mute)}
 .armed .lab{outline:2px solid #fff}
-.p-capbar{gap:6px}
-.p-capbar .p-mood{padding:6px 12px;min-width:38px;text-align:center}
+.p-capbar{gap:6px;flex-wrap:wrap}
+.p-capbar .p-mood{padding:6px 10px;min-width:36px;text-align:center}
 
 /* ---- tierlist : films en lice à gauche, rangs à droite ---- */
 body.v-programme #tlwrap,body.v-programme #fwrap{display:none!important}

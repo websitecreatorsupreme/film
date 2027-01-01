@@ -699,7 +699,7 @@ async function openSync(){
     const last=s.dates.length?s.dates[s.dates.length-1]:null;
     const lockedN=Object.keys(plan).filter(d=>d>=s.start&&plan[d].items.some(isLocked)).length;
     const seg=h('div',{class:'p-capbar'});
-    [[null,'Auto'],[1,'1'],[2,'2'],[3,'3']].forEach(([v,l])=>seg.append(h('button',{type:'button',class:'p-mood'+(opts.per===v?' on':''),'aria-pressed':opts.per===v?'true':'false',onclick:()=>{opts.per=v;try{localStorage.setItem('sync-per',v==null?'':String(v))}catch(e){}draw()}},l)));
+    [[null,'Auto'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']].forEach(([v,l])=>seg.append(h('button',{type:'button',class:'p-mood'+(opts.per===v?' on':''),'aria-pressed':opts.per===v?'true':'false',onclick:()=>{opts.per=v;try{localStorage.setItem('sync-per',v==null?'':String(v))}catch(e){}draw()}},l)));
     const date=h('input',{type:'date',value:opts.start,min:tomorrow,onchange:e=>{const v=e.target.value;if(/^\d{4}-\d\d-\d\d$/.test(v)){opts.start=v<tomorrow?tomorrow:v;draw()}}});
     box.textContent='';
     box.append(h('h3',null,'Synchroniser avec le calendrier'),
